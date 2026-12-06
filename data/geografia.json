@@ -1388,6 +1388,7 @@
     {
       "id": 1,
       "type": "multiple",
+      "pack": "Italia — Capoluoghi regionali",
       "question": "Qual è il capoluogo della regione Piemonte?",
       "options": [
         "Cuneo",
@@ -1409,6 +1410,7 @@
     {
       "id": 2,
       "type": "multiple",
+      "pack": "Italia — Capoluoghi regionali",
       "question": "Qual è il capoluogo della regione Valle d’Aosta?",
       "options": [
         "Biella",
@@ -1430,6 +1432,7 @@
     {
       "id": 3,
       "type": "multiple",
+      "pack": "Italia — Capoluoghi regionali",
       "question": "Qual è il capoluogo della regione Lombardia?",
       "options": [
         "Pavia",
@@ -1451,6 +1454,7 @@
     {
       "id": 4,
       "type": "multiple",
+      "pack": "Italia — Capoluoghi regionali",
       "question": "Qual è il capoluogo della regione Trentino-Alto Adige/Südtirol?",
       "options": [
         "Trento e Bolzano congiuntamente",
@@ -1473,6 +1477,7 @@
     {
       "id": 5,
       "type": "multiple",
+      "pack": "Italia — Capoluoghi regionali",
       "question": "Qual è il capoluogo della regione Veneto?",
       "options": [
         "Verona",
@@ -1494,6 +1499,7 @@
     {
       "id": 6,
       "type": "multiple",
+      "pack": "Italia — Capoluoghi regionali",
       "question": "Qual è il capoluogo della regione Friuli-Venezia Giulia?",
       "options": [
         "Trieste",
@@ -1515,6 +1521,7 @@
     {
       "id": 7,
       "type": "multiple",
+      "pack": "Italia — Capoluoghi regionali",
       "question": "Qual è il capoluogo della regione Liguria?",
       "options": [
         "Genova",
@@ -1536,6 +1543,7 @@
     {
       "id": 8,
       "type": "multiple",
+      "pack": "Italia — Capoluoghi regionali",
       "question": "Qual è il capoluogo della regione Emilia-Romagna?",
       "options": [
         "Bologna",
@@ -1557,6 +1565,7 @@
     {
       "id": 9,
       "type": "multiple",
+      "pack": "Italia — Capoluoghi regionali",
       "question": "Qual è il capoluogo della regione Toscana?",
       "options": [
         "Siena",
@@ -1578,6 +1587,7 @@
     {
       "id": 10,
       "type": "multiple",
+      "pack": "Italia — Capoluoghi regionali",
       "question": "Qual è il capoluogo della regione Umbria?",
       "options": [
         "Foligno",
@@ -1599,6 +1609,7 @@
     {
       "id": 11,
       "type": "multiple",
+      "pack": "Italia — Capoluoghi regionali",
       "question": "Qual è il capoluogo della regione Marche?",
       "options": [
         "Ascoli Piceno",
@@ -1620,6 +1631,7 @@
     {
       "id": 12,
       "type": "multiple",
+      "pack": "Italia — Capoluoghi regionali",
       "question": "Qual è il capoluogo della regione Lazio?",
       "options": [
         "Viterbo",
@@ -1641,6 +1653,7 @@
     {
       "id": 13,
       "type": "multiple",
+      "pack": "Italia — Capoluoghi regionali",
       "question": "Qual è il capoluogo della regione Abruzzo?",
       "options": [
         "Teramo",
@@ -1663,6 +1676,7 @@
     {
       "id": 14,
       "type": "multiple",
+      "pack": "Italia — Capoluoghi regionali",
       "question": "Qual è il capoluogo della regione Molise?",
       "options": [
         "Isernia",
@@ -1684,6 +1698,7 @@
     {
       "id": 15,
       "type": "multiple",
+      "pack": "Italia — Capoluoghi regionali",
       "question": "Qual è il capoluogo della regione Campania?",
       "options": [
         "Avellino",
@@ -1705,6 +1720,7 @@
     {
       "id": 16,
       "type": "multiple",
+      "pack": "Italia — Capoluoghi regionali",
       "question": "Qual è il capoluogo della regione Puglia?",
       "options": [
         "Foggia",
@@ -1726,6 +1742,7 @@
     {
       "id": 17,
       "type": "multiple",
+      "pack": "Italia — Capoluoghi regionali",
       "question": "Qual è il capoluogo della regione Basilicata?",
       "options": [
         "Potenza",
@@ -1747,6 +1764,7 @@
     {
       "id": 18,
       "type": "multiple",
+      "pack": "Italia — Capoluoghi regionali",
       "question": "Qual è il capoluogo della regione Calabria?",
       "options": [
         "Reggio Calabria",
@@ -1769,6 +1787,7 @@
     {
       "id": 19,
       "type": "multiple",
+      "pack": "Italia — Capoluoghi regionali",
       "question": "Qual è il capoluogo della regione Sicilia?",
       "options": [
         "Siracusa",
@@ -1790,6 +1809,7 @@
     {
       "id": 20,
       "type": "multiple",
+      "pack": "Italia — Capoluoghi regionali",
       "question": "Qual è il capoluogo della regione Sardegna?",
       "options": [
         "Sassari",
@@ -1811,6 +1831,7 @@
     {
       "id": 21,
       "type": "multiple",
+      "pack": "Italia — Geografia fisica",
       "question": "In quale area nasce il Po?",
       "options": [
         "Sul Monte Falterona",
@@ -1831,6 +1852,7 @@
     {
       "id": 22,
       "type": "multiple",
+      "pack": "Italia — Geografia fisica",
       "question": "In quale mare sfocia il Po con il suo delta?",
       "options": [
         "Nel Mar Tirreno",
@@ -1851,6 +1873,7 @@
     {
       "id": 23,
       "type": "multiple",
+      "pack": "Italia — Geografia fisica",
       "question": "Quale fiume esce dal Lago Maggiore e confluisce nel Po presso Pavia?",
       "options": [
         "Il Mincio",
@@ -1871,6 +1894,7 @@
     {
       "id": 24,
       "type": "multiple",
+      "pack": "Italia — Geografia fisica",
       "question": "Quale fiume attraversa la Valtellina, entra nel Lago di Como e ne esce presso Lecco?",
       "options": [
         "Il Brenta",
@@ -1891,6 +1915,7 @@
     {
       "id": 25,
       "type": "multiple",
+      "pack": "Italia — Geografia fisica",
       "question": "Quale fiume attraversa sia Trento sia Verona?",
       "options": [
         "Il Piave",
@@ -1911,6 +1936,7 @@
     {
       "id": 26,
       "type": "multiple",
+      "pack": "Italia — Geografia fisica",
       "question": "Quale fiume nasce presso il Passo della Mauria e attraversa il Friuli prima di raggiungere l’Adriatico?",
       "options": [
         "Il Tagliamento",
@@ -1931,6 +1957,7 @@
     {
       "id": 27,
       "type": "multiple",
+      "pack": "Italia — Geografia fisica",
       "question": "Quale fiume attraversa Firenze e Pisa prima di sfociare nel Mar Ligure?",
       "options": [
         "L’Arno",
@@ -1951,6 +1978,7 @@
     {
       "id": 28,
       "type": "multiple",
+      "pack": "Italia — Geografia fisica",
       "question": "Quale fiume nasce sul Monte Fumaiolo e attraversa Roma?",
       "options": [
         "Il Tevere",
@@ -1971,6 +1999,7 @@
     {
       "id": 29,
       "type": "multiple",
+      "pack": "Italia — Geografia fisica",
       "question": "Quale fra questi fiumi è un importante affluente di sinistra del Tevere?",
       "options": [
         "Il Serchio",
@@ -1991,6 +2020,7 @@
     {
       "id": 30,
       "type": "multiple",
+      "pack": "Italia — Geografia fisica",
       "question": "Quale grande fiume della Campania sfocia nel Tirreno presso Castel Volturno?",
       "options": [
         "Il Biferno",
@@ -2011,6 +2041,7 @@
     {
       "id": 31,
       "type": "multiple",
+      "pack": "Italia — Geografia fisica",
       "question": "Quale fiume lucano attraversa Potenza e sfocia nel Golfo di Taranto presso Metaponto?",
       "options": [
         "Il Sinni",
@@ -2031,6 +2062,7 @@
     {
       "id": 32,
       "type": "multiple",
+      "pack": "Italia — Geografia fisica",
       "question": "Quale fiume della Sardegna sfocia nel Golfo di Oristano?",
       "options": [
         "Il Coghinas",
@@ -2051,6 +2083,7 @@
     {
       "id": 33,
       "type": "multiple",
+      "pack": "Italia — Geografia fisica",
       "question": "Quale fiume scorre nella piana di Catania e sfocia nello Ionio a sud della città?",
       "options": [
         "Il Platani",
@@ -2071,6 +2104,7 @@
     {
       "id": 34,
       "type": "multiple",
+      "pack": "Italia — Geografia fisica",
       "question": "In quale settore delle Alpi si trova il massiccio del Monte Bianco?",
       "options": [
         "Nelle Alpi Carniche",
@@ -2091,6 +2125,7 @@
     {
       "id": 35,
       "type": "multiple",
+      "pack": "Italia — Geografia fisica",
       "question": "Quale massiccio delle Alpi Graie dà il nome a un parco nazionale fra Piemonte e Valle d’Aosta?",
       "options": [
         "L’Ortles",
@@ -2111,6 +2146,7 @@
     {
       "id": 36,
       "type": "multiple",
+      "pack": "Italia — Geografia fisica",
       "question": "Quale passo è usato convenzionalmente per segnare il confine fra Alpi e Appennini?",
       "options": [
         "Il Passo del Tonale",
@@ -2131,6 +2167,7 @@
     {
       "id": 37,
       "type": "multiple",
+      "pack": "Italia — Geografia fisica",
       "question": "In quale parte dell’Italia si trovano le Dolomiti?",
       "options": [
         "Nel settore nord-orientale delle Alpi",
@@ -2151,6 +2188,7 @@
     {
       "id": 38,
       "type": "multiple",
+      "pack": "Italia — Geografia fisica",
       "question": "Quale gruppo montuoso comprende il Corno Grande, vetta più alta degli Appennini per quota sul livello del mare?",
       "options": [
         "La Majella",
@@ -2171,6 +2209,7 @@
     {
       "id": 39,
       "type": "multiple",
+      "pack": "Italia — Geografia fisica",
       "question": "In quale massiccio abruzzese si trova il Monte Amaro?",
       "options": [
         "Nel Velino-Sirente",
@@ -2191,6 +2230,7 @@
     {
       "id": 40,
       "type": "multiple",
+      "pack": "Italia — Geografia fisica",
       "question": "Quali due regioni condividono il massiccio del Pollino?",
       "options": [
         "Campania e Puglia",
@@ -2211,6 +2251,7 @@
     {
       "id": 41,
       "type": "multiple",
+      "pack": "Italia — Geografia fisica",
       "question": "In quale isola si trova il Gennargentu, con la Punta La Marmora?",
       "options": [
         "All’Elba",
@@ -2231,6 +2272,7 @@
     {
       "id": 42,
       "type": "multiple",
+      "pack": "Italia — Geografia fisica",
       "question": "Quale vulcano domina il settore orientale della Sicilia presso Catania?",
       "options": [
         "Il Vesuvio",
@@ -2251,6 +2293,7 @@
     {
       "id": 43,
       "type": "multiple",
+      "pack": "Italia — Geografia fisica",
       "question": "Presso quale golfo si trova il complesso vulcanico Somma-Vesuvio?",
       "options": [
         "Il Golfo di Gaeta",
@@ -2271,6 +2314,7 @@
     {
       "id": 44,
       "type": "multiple",
+      "pack": "Italia — Geografia fisica",
       "question": "Quale lago italiano ha la maggiore superficie, considerando l’intero specchio d’acqua?",
       "options": [
         "Il Lago Maggiore",
@@ -2292,6 +2336,7 @@
     {
       "id": 45,
       "type": "multiple",
+      "pack": "Italia — Geografia fisica",
       "question": "Quale lago italiano è il più profondo, considerando la profondità massima dello specchio d’acqua?",
       "options": [
         "Il Lago di Garda",
@@ -2312,6 +2357,7 @@
     {
       "id": 46,
       "type": "multiple",
+      "pack": "Italia — Geografia fisica",
       "question": "In quale regione si trova il Lago Trasimeno?",
       "options": [
         "Nel Lazio",
@@ -2332,6 +2378,7 @@
     {
       "id": 47,
       "type": "multiple",
+      "pack": "Italia — Geografia fisica",
       "question": "Quale lago del Lazio occupa una conca di origine vulcanica nell’area dei Monti Volsini?",
       "options": [
         "Il Lago di Piediluco",
@@ -2352,6 +2399,7 @@
     {
       "id": 48,
       "type": "multiple",
+      "pack": "Italia — Geografia fisica",
       "question": "Dove si trovano i laghi costieri di Lesina e Varano?",
       "options": [
         "Sul versante settentrionale del Gargano, in Puglia",
@@ -2372,6 +2420,7 @@
     {
       "id": 49,
       "type": "multiple",
+      "pack": "Italia — Geografia fisica",
       "question": "Quale mare bagna Genova e gran parte della costa ligure?",
       "options": [
         "Il Mar Ionio",
@@ -2392,6 +2441,7 @@
     {
       "id": 50,
       "type": "multiple",
+      "pack": "Italia — Geografia fisica",
       "question": "Su quale mare si apre il Golfo di Taranto?",
       "options": [
         "Sul Mare Adriatico",
@@ -2412,6 +2462,7 @@
     {
       "id": 51,
       "type": "multiple",
+      "pack": "Italia — Geografia fisica",
       "question": "Quale mare si trova fra la costa occidentale della penisola italiana, la Sardegna e la Sicilia?",
       "options": [
         "Il Mar Ionio",
@@ -2432,6 +2483,7 @@
     {
       "id": 52,
       "type": "multiple",
+      "pack": "Italia — Geografia fisica",
       "question": "Quale mare separa gran parte della costa orientale italiana dalla penisola balcanica?",
       "options": [
         "Il Mar Tirreno",
@@ -2452,6 +2504,7 @@
     {
       "id": 53,
       "type": "multiple",
+      "pack": "Italia — Geografia fisica",
       "question": "A quale arcipelago appartiene l’Isola d’Elba?",
       "options": [
         "All’Arcipelago Toscano",
@@ -2472,6 +2525,7 @@
     {
       "id": 54,
       "type": "multiple",
+      "pack": "Italia — Geografia fisica",
       "question": "Quale arcipelago a nord della Sicilia comprende Lipari, Vulcano e Stromboli?",
       "options": [
         "Le Isole Egadi",
@@ -2492,6 +2546,7 @@
     {
       "id": 55,
       "type": "multiple",
+      "pack": "Italia — Geografia fisica",
       "question": "Dove si trova l’arcipelago delle Egadi?",
       "options": [
         "A ovest della Sicilia, presso Trapani",
@@ -2512,6 +2567,7 @@
     {
       "id": 56,
       "type": "multiple",
+      "pack": "Italia — Geografia fisica",
       "question": "In quale mare si trova l’arcipelago delle Tremiti, al largo del Gargano?",
       "options": [
         "Nel Mar Tirreno",
@@ -2532,6 +2588,7 @@
     {
       "id": 57,
       "type": "multiple",
+      "pack": "Italia — Geografia fisica",
       "question": "Presso quale parte della Sardegna si trova l’arcipelago della Maddalena?",
       "options": [
         "La costa centro-occidentale",
@@ -2552,6 +2609,7 @@
     {
       "id": 58,
       "type": "multiple",
+      "pack": "Italia — Geografia fisica",
       "question": "Quali territori separa lo Stretto di Messina?",
       "options": [
         "Sardegna e Corsica",
@@ -2572,6 +2630,7 @@
     {
       "id": 59,
       "type": "multiple",
+      "pack": "Italia — Geografia fisica",
       "question": "Quali isole separano le Bocche di Bonifacio?",
       "options": [
         "Favignana e Marettimo",
@@ -2592,6 +2651,7 @@
     {
       "id": 60,
       "type": "multiple",
+      "pack": "Italia — Geografia fisica",
       "question": "Quali mari mette in comunicazione il Canale d’Otranto?",
       "options": [
         "Ionio e Mar Nero",
@@ -2613,6 +2673,7 @@
     {
       "id": 61,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Afghanistan?",
       "options": [
         "Sri Jayewardenepura Kotte",
@@ -2636,6 +2697,7 @@
     {
       "id": 62,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Albania?",
       "options": [
         "Città del Vaticano",
@@ -2659,6 +2721,7 @@
     {
       "id": 63,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Algeria?",
       "options": [
         "Rabat",
@@ -2682,6 +2745,7 @@
     {
       "id": 64,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Andorra?",
       "options": [
         "Tirana",
@@ -2705,6 +2769,7 @@
     {
       "id": 65,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Angola?",
       "options": [
         "Kinshasa",
@@ -2728,6 +2793,7 @@
     {
       "id": 66,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Antigua e Barbuda?",
       "options": [
         "Saint John's",
@@ -2751,6 +2817,7 @@
     {
       "id": 67,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Argentina?",
       "options": [
         "Buenos Aires",
@@ -2774,6 +2841,7 @@
     {
       "id": 68,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Armenia?",
       "options": [
         "Erevan",
@@ -2797,6 +2865,7 @@
     {
       "id": 69,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Australia?",
       "options": [
         "Canberra",
@@ -2820,6 +2889,7 @@
     {
       "id": 70,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Austria?",
       "options": [
         "Lussemburgo",
@@ -2843,6 +2913,7 @@
     {
       "id": 71,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Azerbaigian?",
       "options": [
         "Mascate",
@@ -2866,6 +2937,7 @@
     {
       "id": 72,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Bahamas?",
       "options": [
         "Kingstown",
@@ -2889,6 +2961,7 @@
     {
       "id": 73,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Bahrein?",
       "options": [
         "Abu Dhabi",
@@ -2912,6 +2985,7 @@
     {
       "id": 74,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Bangladesh?",
       "options": [
         "Thimphu",
@@ -2935,6 +3009,7 @@
     {
       "id": 75,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Barbados?",
       "options": [
         "Basseterre",
@@ -2958,6 +3033,7 @@
     {
       "id": 76,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Bielorussia?",
       "options": [
         "Mosca",
@@ -2981,6 +3057,7 @@
     {
       "id": 77,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Belgio?",
       "options": [
         "Bruxelles",
@@ -3004,6 +3081,7 @@
     {
       "id": 78,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Belize?",
       "options": [
         "Città di Panama",
@@ -3027,6 +3105,7 @@
     {
       "id": 79,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale ufficiale del Benin, distinta da Cotonou, sede del governo?",
       "options": [
         "Abomey",
@@ -3051,6 +3130,7 @@
     {
       "id": 80,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Bhutan?",
       "options": [
         "Nuova Delhi",
@@ -3074,6 +3154,7 @@
     {
       "id": 81,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale costituzionale della Bolivia, distinta dalla sede del governo?",
       "options": [
         "Cochabamba",
@@ -3098,6 +3179,7 @@
     {
       "id": 82,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Bosnia ed Erzegovina?",
       "options": [
         "Atene",
@@ -3121,6 +3203,7 @@
     {
       "id": 83,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Botswana?",
       "options": [
         "Mbabane e Lobamba",
@@ -3144,6 +3227,7 @@
     {
       "id": 84,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Brasile?",
       "options": [
         "Rio de Janeiro",
@@ -3167,6 +3251,7 @@
     {
       "id": 85,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Brunei?",
       "options": [
         "Dili",
@@ -3190,6 +3275,7 @@
     {
       "id": 86,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Bulgaria?",
       "options": [
         "Kyiv",
@@ -3213,6 +3299,7 @@
     {
       "id": 87,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Burkina Faso?",
       "options": [
         "Accra",
@@ -3236,6 +3323,7 @@
     {
       "id": 88,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale politica del Burundi dal 2019?",
       "options": [
         "Gitega",
@@ -3259,6 +3347,7 @@
     {
       "id": 89,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Capo Verde?",
       "options": [
         "Dakar",
@@ -3282,6 +3371,7 @@
     {
       "id": 90,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Cambogia?",
       "options": [
         "Manila",
@@ -3305,6 +3395,7 @@
     {
       "id": 91,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Camerun?",
       "options": [
         "Libreville",
@@ -3328,6 +3419,7 @@
     {
       "id": 92,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Canada?",
       "options": [
         "Toronto",
@@ -3351,6 +3443,7 @@
     {
       "id": 93,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Repubblica Centrafricana?",
       "options": [
         "Bangui",
@@ -3374,6 +3467,7 @@
     {
       "id": 94,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Ciad?",
       "options": [
         "Brazzaville",
@@ -3397,6 +3491,7 @@
     {
       "id": 95,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Cile?",
       "options": [
         "Santiago",
@@ -3420,6 +3515,7 @@
     {
       "id": 96,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Cina?",
       "options": [
         "Shanghai",
@@ -3443,6 +3539,7 @@
     {
       "id": 97,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Colombia?",
       "options": [
         "Santiago",
@@ -3466,6 +3563,7 @@
     {
       "id": 98,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Comore?",
       "options": [
         "Antananarivo",
@@ -3489,6 +3587,7 @@
     {
       "id": 99,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Repubblica del Congo?",
       "options": [
         "Bangui",
@@ -3512,6 +3611,7 @@
     {
       "id": 100,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Costa Rica?",
       "options": [
         "San Salvador",
@@ -3535,6 +3635,7 @@
     {
       "id": 101,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale politica della Costa d’Avorio, distinta da Abidjan?",
       "options": [
         "San-Pédro",
@@ -3558,6 +3659,7 @@
     {
       "id": 102,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Croazia?",
       "options": [
         "Zagabria",
@@ -3581,6 +3683,7 @@
     {
       "id": 103,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Cuba?",
       "options": [
         "Castries",
@@ -3604,6 +3707,7 @@
     {
       "id": 104,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Cipro?",
       "options": [
         "Amman",
@@ -3627,6 +3731,7 @@
     {
       "id": 105,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Cechia?",
       "options": [
         "Praga",
@@ -3650,6 +3755,7 @@
     {
       "id": 106,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Corea del Nord?",
       "options": [
         "Pechino",
@@ -3673,6 +3779,7 @@
     {
       "id": 107,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Repubblica Democratica del Congo?",
       "options": [
         "Libreville",
@@ -3696,6 +3803,7 @@
     {
       "id": 108,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Danimarca?",
       "options": [
         "Copenaghen",
@@ -3719,6 +3827,7 @@
     {
       "id": 109,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Gibuti?",
       "options": [
         "Kampala",
@@ -3742,6 +3851,7 @@
     {
       "id": 110,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Dominica?",
       "options": [
         "Santo Domingo",
@@ -3765,6 +3875,7 @@
     {
       "id": 111,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Repubblica Dominicana?",
       "options": [
         "Kingstown",
@@ -3788,6 +3899,7 @@
     {
       "id": 112,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Ecuador?",
       "options": [
         "Sucre",
@@ -3811,6 +3923,7 @@
     {
       "id": 113,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Quale città è la capitale dell’Egitto secondo la Costituzione, distinta dalla nuova capitale amministrativa?",
       "options": [
         "Luxor",
@@ -3834,6 +3947,7 @@
     {
       "id": 114,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: El Salvador?",
       "options": [
         "Città del Guatemala",
@@ -3857,6 +3971,7 @@
     {
       "id": 115,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Quale città è stata dichiarata capitale della Guinea Equatoriale con il decreto del 2 gennaio 2026?",
       "options": [
         "Ebebiyín",
@@ -3880,6 +3995,7 @@
     {
       "id": 116,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Eritrea?",
       "options": [
         "Dodoma",
@@ -3903,6 +4019,7 @@
     {
       "id": 117,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Estonia?",
       "options": [
         "Oslo",
@@ -3926,6 +4043,7 @@
     {
       "id": 118,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Quali città svolgono rispettivamente i ruoli di capitale amministrativa e capitale reale e legislativa dell’Eswatini?",
       "options": [
         "Mbabane e Lobamba",
@@ -3949,6 +4067,7 @@
     {
       "id": 119,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Etiopia?",
       "options": [
         "Giuba",
@@ -3972,6 +4091,7 @@
     {
       "id": 120,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Figi?",
       "options": [
         "Honiara",
@@ -3995,6 +4115,7 @@
     {
       "id": 121,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Finlandia?",
       "options": [
         "Stoccolma",
@@ -4018,6 +4139,7 @@
     {
       "id": 122,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Francia?",
       "options": [
         "Vienna",
@@ -4041,6 +4163,7 @@
     {
       "id": 123,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Gabon?",
       "options": [
         "Libreville",
@@ -4064,6 +4187,7 @@
     {
       "id": 124,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Gambia?",
       "options": [
         "Yamoussoukro",
@@ -4087,6 +4211,7 @@
     {
       "id": 125,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Georgia?",
       "options": [
         "Mascate",
@@ -4110,6 +4235,7 @@
     {
       "id": 126,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Germania?",
       "options": [
         "Bruxelles",
@@ -4133,6 +4259,7 @@
     {
       "id": 127,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Ghana?",
       "options": [
         "Monrovia",
@@ -4156,6 +4283,7 @@
     {
       "id": 128,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Grecia?",
       "options": [
         "San Marino",
@@ -4179,6 +4307,7 @@
     {
       "id": 129,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Grenada?",
       "options": [
         "L’Avana",
@@ -4202,6 +4331,7 @@
     {
       "id": 130,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Guatemala?",
       "options": [
         "Tegucigalpa",
@@ -4225,6 +4355,7 @@
     {
       "id": 131,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Guinea?",
       "options": [
         "Nouakchott",
@@ -4248,6 +4379,7 @@
     {
       "id": 132,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Guinea-Bissau?",
       "options": [
         "Conakry",
@@ -4271,6 +4403,7 @@
     {
       "id": 133,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Guyana?",
       "options": [
         "Buenos Aires",
@@ -4294,6 +4427,7 @@
     {
       "id": 134,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Haiti?",
       "options": [
         "Nassau",
@@ -4317,6 +4451,7 @@
     {
       "id": 135,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Honduras?",
       "options": [
         "Città del Messico",
@@ -4340,6 +4475,7 @@
     {
       "id": 136,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Ungheria?",
       "options": [
         "Chișinău",
@@ -4363,6 +4499,7 @@
     {
       "id": 137,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Islanda?",
       "options": [
         "Stoccolma",
@@ -4386,6 +4523,7 @@
     {
       "id": 138,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: India?",
       "options": [
         "Calcutta",
@@ -4409,6 +4547,7 @@
     {
       "id": 139,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Quale città mantiene il ruolo di capitale dell’Indonesia al 14 novembre 2026, in attesa del decreto presidenziale di trasferimento a Nusantara?",
       "options": [
         "Surabaya",
@@ -4433,6 +4572,7 @@
     {
       "id": 140,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Iran?",
       "options": [
         "Kabul",
@@ -4456,6 +4596,7 @@
     {
       "id": 141,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Iraq?",
       "options": [
         "Baghdad",
@@ -4479,6 +4620,7 @@
     {
       "id": 142,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Irlanda?",
       "options": [
         "Londra",
@@ -4502,6 +4644,7 @@
     {
       "id": 143,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Quale città Israele dichiara propria capitale e ospita la Knesset?",
       "options": [
         "Tel Aviv",
@@ -4526,6 +4669,7 @@
     {
       "id": 144,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Italia?",
       "options": [
         "Andorra la Vella",
@@ -4549,6 +4693,7 @@
     {
       "id": 145,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Giamaica?",
       "options": [
         "Kingstown",
@@ -4572,6 +4717,7 @@
     {
       "id": 146,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Giappone?",
       "options": [
         "Tokyo",
@@ -4595,6 +4741,7 @@
     {
       "id": 147,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Giordania?",
       "options": [
         "Manama",
@@ -4618,6 +4765,7 @@
     {
       "id": 148,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Kazakistan?",
       "options": [
         "Astana",
@@ -4641,6 +4789,7 @@
     {
       "id": 149,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Kenya?",
       "options": [
         "Addis Abeba",
@@ -4664,6 +4813,7 @@
     {
       "id": 150,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Quale area urbana dell’atollo di Tarawa svolge il ruolo di capitale di Kiribati?",
       "options": [
         "Abaiang",
@@ -4688,6 +4838,7 @@
     {
       "id": 151,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Kuwait?",
       "options": [
         "Manama",
@@ -4711,6 +4862,7 @@
     {
       "id": 152,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Kirghizistan?",
       "options": [
         "Tashkent",
@@ -4734,6 +4886,7 @@
     {
       "id": 153,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Laos?",
       "options": [
         "Bandar Seri Begawan",
@@ -4757,6 +4910,7 @@
     {
       "id": 154,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Lettonia?",
       "options": [
         "Vilnius",
@@ -4780,6 +4934,7 @@
     {
       "id": 155,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Libano?",
       "options": [
         "Beirut",
@@ -4803,6 +4958,7 @@
     {
       "id": 156,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Lesotho?",
       "options": [
         "Maseru",
@@ -4826,6 +4982,7 @@
     {
       "id": 157,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Liberia?",
       "options": [
         "Bamako",
@@ -4849,6 +5006,7 @@
     {
       "id": 158,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Libia?",
       "options": [
         "Tripoli",
@@ -4872,6 +5030,7 @@
     {
       "id": 159,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Liechtenstein?",
       "options": [
         "Vaduz",
@@ -4895,6 +5054,7 @@
     {
       "id": 160,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Lituania?",
       "options": [
         "Oslo",
@@ -4918,6 +5078,7 @@
     {
       "id": 161,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Lussemburgo?",
       "options": [
         "Monaco",
@@ -4941,6 +5102,7 @@
     {
       "id": 162,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Madagascar?",
       "options": [
         "Maputo",
@@ -4964,6 +5126,7 @@
     {
       "id": 163,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Malawi?",
       "options": [
         "Victoria",
@@ -4987,6 +5150,7 @@
     {
       "id": 164,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale nazionale della Malaysia, distinta dal centro amministrativo federale di Putrajaya?",
       "options": [
         "George Town",
@@ -5010,6 +5174,7 @@
     {
       "id": 165,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Maldive?",
       "options": [
         "Malé",
@@ -5033,6 +5198,7 @@
     {
       "id": 166,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Mali?",
       "options": [
         "Monrovia",
@@ -5056,6 +5222,7 @@
     {
       "id": 167,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Malta?",
       "options": [
         "Città del Vaticano",
@@ -5079,6 +5246,7 @@
     {
       "id": 168,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Isole Marshall?",
       "options": [
         "Yaren",
@@ -5102,6 +5270,7 @@
     {
       "id": 169,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Mauritania?",
       "options": [
         "Niamey",
@@ -5125,6 +5294,7 @@
     {
       "id": 170,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Mauritius?",
       "options": [
         "Nairobi",
@@ -5148,6 +5318,7 @@
     {
       "id": 171,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Messico?",
       "options": [
         "Belmopan",
@@ -5171,6 +5342,7 @@
     {
       "id": 172,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Stati Federati di Micronesia?",
       "options": [
         "Tarawa Sud",
@@ -5194,6 +5366,7 @@
     {
       "id": 173,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Monaco?",
       "options": [
         "Bruxelles",
@@ -5217,6 +5390,7 @@
     {
       "id": 174,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Mongolia?",
       "options": [
         "Seul",
@@ -5240,6 +5414,7 @@
     {
       "id": 175,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale del Montenegro, distinta dalla capitale storica e reale Cetinje?",
       "options": [
         "Nikšić",
@@ -5264,6 +5439,7 @@
     {
       "id": 176,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Marocco?",
       "options": [
         "Casablanca",
@@ -5287,6 +5463,7 @@
     {
       "id": 177,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Mozambico?",
       "options": [
         "Moroni",
@@ -5310,6 +5487,7 @@
     {
       "id": 178,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Myanmar?",
       "options": [
         "Mandalay",
@@ -5333,6 +5511,7 @@
     {
       "id": 179,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Namibia?",
       "options": [
         "Gaborone",
@@ -5356,6 +5535,7 @@
     {
       "id": 180,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "In quale distretto ha sede il governo di Nauru, paese privo di capitale ufficiale?",
       "options": [
         "Aiwo",
@@ -5379,6 +5559,7 @@
     {
       "id": 181,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Nepal?",
       "options": [
         "Katmandu",
@@ -5402,6 +5583,7 @@
     {
       "id": 182,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dei Paesi Bassi, distinta dalla sede del governo e del parlamento?",
       "options": [
         "Rotterdam",
@@ -5425,6 +5607,7 @@
     {
       "id": 183,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Nuova Zelanda?",
       "options": [
         "Christchurch",
@@ -5448,6 +5631,7 @@
     {
       "id": 184,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Nicaragua?",
       "options": [
         "Managua",
@@ -5471,6 +5655,7 @@
     {
       "id": 185,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Niger?",
       "options": [
         "Niamey",
@@ -5494,6 +5679,7 @@
     {
       "id": 186,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Nigeria?",
       "options": [
         "Ibadan",
@@ -5517,6 +5703,7 @@
     {
       "id": 187,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Macedonia del Nord?",
       "options": [
         "Podgorica",
@@ -5540,6 +5727,7 @@
     {
       "id": 188,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Norvegia?",
       "options": [
         "Stoccolma",
@@ -5563,6 +5751,7 @@
     {
       "id": 189,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Oman?",
       "options": [
         "Amman",
@@ -5586,6 +5775,7 @@
     {
       "id": 190,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Pakistan?",
       "options": [
         "Islamabad",
@@ -5609,6 +5799,7 @@
     {
       "id": 191,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale di Palau, trasferita nel 2006 da Koror nello Stato di Melekeok?",
       "options": [
         "Ngerulmud",
@@ -5632,6 +5823,7 @@
     {
       "id": 192,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Panama?",
       "options": [
         "Managua",
@@ -5655,6 +5847,7 @@
     {
       "id": 193,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Papua Nuova Guinea?",
       "options": [
         "Suva",
@@ -5678,6 +5871,7 @@
     {
       "id": 194,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Paraguay?",
       "options": [
         "Buenos Aires",
@@ -5701,6 +5895,7 @@
     {
       "id": 195,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Perù?",
       "options": [
         "Lima",
@@ -5724,6 +5919,7 @@
     {
       "id": 196,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Filippine?",
       "options": [
         "Singapore",
@@ -5747,6 +5943,7 @@
     {
       "id": 197,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Polonia?",
       "options": [
         "Sofia",
@@ -5770,6 +5967,7 @@
     {
       "id": 198,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Portogallo?",
       "options": [
         "Lisbona",
@@ -5793,6 +5991,7 @@
     {
       "id": 199,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Qatar?",
       "options": [
         "Doha",
@@ -5816,6 +6015,7 @@
     {
       "id": 200,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Corea del Sud?",
       "options": [
         "Tokyo",
@@ -5839,6 +6039,7 @@
     {
       "id": 201,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Moldova?",
       "options": [
         "Chișinău",
@@ -5862,6 +6063,7 @@
     {
       "id": 202,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Romania?",
       "options": [
         "Minsk",
@@ -5885,6 +6087,7 @@
     {
       "id": 203,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Russia?",
       "options": [
         "Varsavia",
@@ -5908,6 +6111,7 @@
     {
       "id": 204,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Ruanda?",
       "options": [
         "Kigali",
@@ -5931,6 +6135,7 @@
     {
       "id": 205,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Saint Kitts e Nevis?",
       "options": [
         "Port of Spain",
@@ -5954,6 +6159,7 @@
     {
       "id": 206,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Saint Lucia?",
       "options": [
         "Castries",
@@ -5977,6 +6183,7 @@
     {
       "id": 207,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Saint Vincent e Grenadine?",
       "options": [
         "Roseau",
@@ -6000,6 +6207,7 @@
     {
       "id": 208,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Samoa?",
       "options": [
         "Palikir",
@@ -6023,6 +6231,7 @@
     {
       "id": 209,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: San Marino?",
       "options": [
         "Atene",
@@ -6046,6 +6255,7 @@
     {
       "id": 210,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: São Tomé e Príncipe?",
       "options": [
         "Luanda",
@@ -6069,6 +6279,7 @@
     {
       "id": 211,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Arabia Saudita?",
       "options": [
         "Città del Kuwait",
@@ -6092,6 +6303,7 @@
     {
       "id": 212,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Senegal?",
       "options": [
         "Dakar",
@@ -6115,6 +6327,7 @@
     {
       "id": 213,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Serbia?",
       "options": [
         "San Marino",
@@ -6138,6 +6351,7 @@
     {
       "id": 214,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Seychelles?",
       "options": [
         "Victoria",
@@ -6161,6 +6375,7 @@
     {
       "id": 215,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Sierra Leone?",
       "options": [
         "Bamako",
@@ -6184,6 +6399,7 @@
     {
       "id": 216,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Singapore?",
       "options": [
         "Vientiane",
@@ -6207,6 +6423,7 @@
     {
       "id": 217,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Slovacchia?",
       "options": [
         "Praga",
@@ -6230,6 +6447,7 @@
     {
       "id": 218,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Slovenia?",
       "options": [
         "Roma",
@@ -6253,6 +6471,7 @@
     {
       "id": 219,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Isole Salomone?",
       "options": [
         "Suva",
@@ -6276,6 +6495,7 @@
     {
       "id": 220,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Somalia?",
       "options": [
         "Mogadiscio",
@@ -6299,6 +6519,7 @@
     {
       "id": 221,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Quale gruppo indica le tre capitali del Sudafrica, nell’ordine amministrativa, legislativa e giudiziaria?",
       "options": [
         "Johannesburg, Pretoria e Durban",
@@ -6322,6 +6543,7 @@
     {
       "id": 222,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Sud Sudan?",
       "options": [
         "Moroni",
@@ -6345,6 +6567,7 @@
     {
       "id": 223,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Spagna?",
       "options": [
         "Madrid",
@@ -6368,6 +6591,7 @@
     {
       "id": 224,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale legislativa dello Sri Lanka, sede del Parlamento?",
       "options": [
         "Colombo",
@@ -6391,6 +6615,7 @@
     {
       "id": 225,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Sudan?",
       "options": [
         "Tripoli",
@@ -6414,6 +6639,7 @@
     {
       "id": 226,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Suriname?",
       "options": [
         "Montevideo",
@@ -6437,6 +6663,7 @@
     {
       "id": 227,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Svezia?",
       "options": [
         "Londra",
@@ -6460,6 +6687,7 @@
     {
       "id": 228,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Quale città svizzera è sede del governo e del parlamento federali ed è comunemente considerata capitale de facto?",
       "options": [
         "Zurigo",
@@ -6483,6 +6711,7 @@
     {
       "id": 229,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Siria?",
       "options": [
         "Nicosia",
@@ -6506,6 +6735,7 @@
     {
       "id": 230,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Tagikistan?",
       "options": [
         "Astana",
@@ -6529,6 +6759,7 @@
     {
       "id": 231,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Thailandia?",
       "options": [
         "Dili",
@@ -6552,6 +6783,7 @@
     {
       "id": 232,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Timor Est?",
       "options": [
         "Manila",
@@ -6575,6 +6807,7 @@
     {
       "id": 233,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Togo?",
       "options": [
         "Freetown",
@@ -6598,6 +6831,7 @@
     {
       "id": 234,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Tonga?",
       "options": [
         "Kuala Lumpur",
@@ -6621,6 +6855,7 @@
     {
       "id": 235,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Trinidad e Tobago?",
       "options": [
         "Nassau",
@@ -6644,6 +6879,7 @@
     {
       "id": 236,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Tunisia?",
       "options": [
         "Il Cairo",
@@ -6667,6 +6903,7 @@
     {
       "id": 237,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Turchia?",
       "options": [
         "Ankara",
@@ -6690,6 +6927,7 @@
     {
       "id": 238,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Turkmenistan?",
       "options": [
         "Astana",
@@ -6713,6 +6951,7 @@
     {
       "id": 239,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Quale atollo è la capitale di Tuvalu?",
       "options": [
         "Funafuti",
@@ -6736,6 +6975,7 @@
     {
       "id": 240,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Uganda?",
       "options": [
         "Kampala",
@@ -6759,6 +6999,7 @@
     {
       "id": 241,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Ucraina?",
       "options": [
         "Kyiv",
@@ -6782,6 +7023,7 @@
     {
       "id": 242,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Emirati Arabi Uniti?",
       "options": [
         "Abu Dhabi",
@@ -6805,6 +7047,7 @@
     {
       "id": 243,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Regno Unito?",
       "options": [
         "Helsinki",
@@ -6828,6 +7071,7 @@
     {
       "id": 244,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale ufficiale della Tanzania, distinta da Dar es Salaam?",
       "options": [
         "Dodoma",
@@ -6851,6 +7095,7 @@
     {
       "id": 245,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Stati Uniti d’America?",
       "options": [
         "Boston",
@@ -6874,6 +7119,7 @@
     {
       "id": 246,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Uruguay?",
       "options": [
         "Lima",
@@ -6897,6 +7143,7 @@
     {
       "id": 247,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Uzbekistan?",
       "options": [
         "Aşgabat",
@@ -6920,6 +7167,7 @@
     {
       "id": 248,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Vanuatu?",
       "options": [
         "Port Moresby",
@@ -6943,6 +7191,7 @@
     {
       "id": 249,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Venezuela?",
       "options": [
         "Buenos Aires",
@@ -6966,6 +7215,7 @@
     {
       "id": 250,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Vietnam?",
       "options": [
         "Naypyidaw",
@@ -6989,6 +7239,7 @@
     {
       "id": 251,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale costituzionale dello Yemen?",
       "options": [
         "Sana’a",
@@ -7013,6 +7264,7 @@
     {
       "id": 252,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Zambia?",
       "options": [
         "Lusaka",
@@ -7036,6 +7288,7 @@
     {
       "id": 253,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Qual è la capitale dello Stato seguente: Zimbabwe?",
       "options": [
         "Antananarivo",
@@ -7059,6 +7312,7 @@
     {
       "id": 254,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Quale città-stato ospita la Santa Sede, osservatore permanente presso l’ONU?",
       "options": [
         "Città del Vaticano",
@@ -7082,6 +7336,7 @@
     {
       "id": 255,
       "type": "multiple",
+      "pack": "Mondo — Capitali",
       "question": "Quale città è indicata come capitale dallo Stato di Palestina, distinguendola dalla sede amministrativa di Ramallah?",
       "options": [
         "Gaza",
@@ -7106,6 +7361,7 @@
     {
       "id": 256,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "Quali due grandi rami del Nilo confluiscono a Khartoum?",
       "options": [
         "Zambesi e Kafue",
@@ -7126,6 +7382,7 @@
     {
       "id": 257,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "In quale oceano sfocia il fiume Congo?",
       "options": [
         "Nell’Oceano Pacifico",
@@ -7146,6 +7403,7 @@
     {
       "id": 258,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "In quale paese il Niger forma il grande delta interno della regione di Mopti?",
       "options": [
         "In Guinea",
@@ -7167,6 +7425,7 @@
     {
       "id": 259,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "In quale paese si trova il Kilimangiaro, massima vetta africana per quota sul livello del mare?",
       "options": [
         "In Uganda",
@@ -7187,6 +7446,7 @@
     {
       "id": 260,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "In quale parte dell’Africa si sviluppa la catena dell’Atlante?",
       "options": [
         "Nell’Africa australe",
@@ -7207,6 +7467,7 @@
     {
       "id": 261,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "Quale lago africano raggiunge la maggiore profondità massima?",
       "options": [
         "Il Tanganica",
@@ -7227,6 +7488,7 @@
     {
       "id": 262,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "Quale deserto caldo si estende attraverso gran parte dell’Africa settentrionale?",
       "options": [
         "Il Sahara",
@@ -7247,6 +7509,7 @@
     {
       "id": 263,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "Quale braccio di mare separa il Madagascar dalla costa africana?",
       "options": [
         "Il Canale di Mozambico",
@@ -7267,6 +7530,7 @@
     {
       "id": 264,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "In quale mare sfocia il Chang Jiang, o Yangtze?",
       "options": [
         "Nel Mar Cinese Meridionale",
@@ -7287,6 +7551,7 @@
     {
       "id": 265,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "In quale golfo termina il grande sistema deltizio del Gange e del Brahmaputra?",
       "options": [
         "Nel Golfo di Oman",
@@ -7307,6 +7572,7 @@
     {
       "id": 266,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "Quale grande fiume attraversa Laos e Cambogia e forma un delta nel Vietnam meridionale?",
       "options": [
         "Il Saluen",
@@ -7327,6 +7593,7 @@
     {
       "id": 267,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "In quale catena si trova l’Everest, vetta più alta della Terra misurata sul livello del mare?",
       "options": [
         "Nel Kunlun",
@@ -7347,6 +7614,7 @@
     {
       "id": 268,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "Quale lago detiene il primato mondiale di profondità massima?",
       "options": [
         "Il Lago d’Aral",
@@ -7367,6 +7635,7 @@
     {
       "id": 269,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "Quale bacino chiuso è il più esteso della Terra per superficie, pur essendo chiamato mare?",
       "options": [
         "Il Mar Nero",
@@ -7387,6 +7656,7 @@
     {
       "id": 270,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "Fra quali paesi si estende gran parte del deserto del Gobi?",
       "options": [
         "Iran e Afghanistan",
@@ -7407,6 +7677,7 @@
     {
       "id": 271,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "Quali terre separa lo Stretto di Malacca?",
       "options": [
         "Taiwan e Luzon",
@@ -7427,6 +7698,7 @@
     {
       "id": 272,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "Quale isola è divisa fra Indonesia, Malaysia e Brunei?",
       "options": [
         "Il Borneo",
@@ -7447,6 +7719,7 @@
     {
       "id": 273,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "In quale mare sfocia il Danubio?",
       "options": [
         "Nel Mar Baltico",
@@ -7467,6 +7740,7 @@
     {
       "id": 274,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "In quale mare termina il sistema del Reno?",
       "options": [
         "Nel Mare Adriatico",
@@ -7487,6 +7761,7 @@
     {
       "id": 275,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "A quale catena montuosa appartiene il Cervino, al confine fra Italia e Svizzera?",
       "options": [
         "Ai Pirenei",
@@ -7507,6 +7782,7 @@
     {
       "id": 276,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "Quale grande fiume europeo termina nel Mar Caspio?",
       "options": [
         "Il Dnepr",
@@ -7527,6 +7803,7 @@
     {
       "id": 277,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "Quale mare si trova fra la penisola scandinava e le coste di Polonia e paesi baltici?",
       "options": [
         "Il Mar Bianco",
@@ -7547,6 +7824,7 @@
     {
       "id": 278,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "Quale stretto collega il Mediterraneo all’Atlantico fra Europa e Africa?",
       "options": [
         "Lo Stretto del Bosforo",
@@ -7567,6 +7845,7 @@
     {
       "id": 279,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "In quale bacino marino sfocia il sistema Mississippi-Missouri?",
       "options": [
         "Nella Baia di Hudson",
@@ -7587,6 +7866,7 @@
     {
       "id": 280,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "Quale fiume ha inciso il Grand Canyon nell’Arizona?",
       "options": [
         "Il Columbia",
@@ -7607,6 +7887,7 @@
     {
       "id": 281,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "Quale catena si estende attraverso il Canada occidentale e gli Stati Uniti occidentali?",
       "options": [
         "La Sierra Madre Orientale",
@@ -7627,6 +7908,7 @@
     {
       "id": 282,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "Quale dei Grandi Laghi nordamericani ha la maggiore superficie?",
       "options": [
         "Il Lago Erie",
@@ -7647,6 +7929,7 @@
     {
       "id": 283,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "Quale isola è la più estesa della Terra se si escludono le masse considerate continenti, come l’Australia?",
       "options": [
         "La Groenlandia",
@@ -7667,6 +7950,7 @@
     {
       "id": 284,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "Quali oceani mette in comunicazione il Canale di Panama?",
       "options": [
         "Pacifico e Artico",
@@ -7687,6 +7971,7 @@
     {
       "id": 285,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "Quale stretto separa l’Alaska dalla Siberia orientale?",
       "options": [
         "Lo Stretto di Danimarca",
@@ -7707,6 +7992,7 @@
     {
       "id": 286,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "In quale oceano sfocia il Rio delle Amazzoni?",
       "options": [
         "Nell’Oceano Indiano",
@@ -7727,6 +8013,7 @@
     {
       "id": 287,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "Lungo quale lato dell’America meridionale si estendono le Ande?",
       "options": [
         "Il lato orientale, lungo l’Atlantico",
@@ -7747,6 +8034,7 @@
     {
       "id": 288,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "In quale paese si trova l’Aconcagua, massima vetta delle Ande per quota sul livello del mare?",
       "options": [
         "In Argentina",
@@ -7767,6 +8055,7 @@
     {
       "id": 289,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "Quali due paesi condividono il Lago Titicaca?",
       "options": [
         "Bolivia e Cile",
@@ -7787,6 +8076,7 @@
     {
       "id": 290,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "Lungo quale paese si trova il nucleo del deserto di Atacama?",
       "options": [
         "Il Cile",
@@ -7807,6 +8097,7 @@
     {
       "id": 291,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "Quale grande fiume del Venezuela forma un delta sull’Atlantico?",
       "options": [
         "Il Paraná",
@@ -7827,6 +8118,7 @@
     {
       "id": 292,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "Quale passaggio separa la Terra del Fuoco dalla parte continentale dell’America meridionale?",
       "options": [
         "Il Canale di Beagle",
@@ -7847,6 +8139,7 @@
     {
       "id": 293,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "In quale parte dell’Australia si estende il bacino Murray-Darling?",
       "options": [
         "Nel settore nord-occidentale tropicale",
@@ -7867,6 +8160,7 @@
     {
       "id": 294,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "Lungo quale margine australiano si sviluppa la Grande Catena Divisoria?",
       "options": [
         "Attraverso il centro desertico",
@@ -7887,6 +8181,7 @@
     {
       "id": 295,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "In quale mare si trova la Grande Barriera Corallina australiana?",
       "options": [
         "Nel Mar degli Arafura",
@@ -7907,6 +8202,7 @@
     {
       "id": 296,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "Quale stretto separa le due principali isole della Nuova Zelanda?",
       "options": [
         "Lo Stretto di Foveaux",
@@ -7927,6 +8223,7 @@
     {
       "id": 297,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "Quale isola è divisa fra Indonesia e Papua Nuova Guinea?",
       "options": [
         "La Nuova Guinea",
@@ -7947,6 +8244,7 @@
     {
       "id": 298,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "Quale mare si trova fra Australia e Nuova Zelanda?",
       "options": [
         "Il Mar delle Salomone",
@@ -7967,6 +8265,7 @@
     {
       "id": 299,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "In quale oceano si trova l’arcipelago vulcanico delle Hawaii?",
       "options": [
         "Nell’Oceano Artico",
@@ -7987,6 +8286,7 @@
     {
       "id": 300,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "Quale continente è in gran parte un deserto polare, per la scarsità di precipitazioni?",
       "options": [
         "L’Antartide",
@@ -8007,6 +8307,7 @@
     {
       "id": 301,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "Qual è la vetta più alta dell’Antartide per quota sul livello del mare?",
       "options": [
         "Il Monte Kirkpatrick",
@@ -8027,6 +8328,7 @@
     {
       "id": 302,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "Quale oceano circonda l’Antartide nella classificazione che distingue cinque oceani?",
       "options": [
         "L’Oceano Artico",
@@ -8047,6 +8349,7 @@
     {
       "id": 303,
       "type": "multiple",
+      "pack": "Mondo — Geografia fisica",
       "question": "Dove si trova il Passaggio di Drake?",
       "options": [
         "Fra Capo Horn e la Penisola Antartica",
