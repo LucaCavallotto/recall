@@ -59,14 +59,16 @@
     box-shadow: none;
 }
 
-/* Special hover effect for key action buttons (Start Quiz & Quiz Workshop) */
+/* Special hover effect for key action buttons */
 #btn-start-quiz,
-#btn-workshop {
+#btn-workshop,
+#btn-shuffle {
     transition: background-color 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease, text-shadow 0.2s ease;
 }
 
 #btn-start-quiz:hover,
-#btn-workshop:hover {
+#btn-workshop:hover,
+#btn-shuffle:hover:not(:disabled) {
     background: var(--primary-dark) !important;
     filter: brightness(1.2) contrast(1.05);
     /* Vibrant, theme-aware outer glow and a subtle inset highlight for a premium, non-moving hover feedback */
