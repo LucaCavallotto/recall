@@ -1,5 +1,5 @@
-import { PACK_DIRECTIVE, parseWorkshopText, validateQuestions } from './modules/workshopFormat.js';
-import { getSubQuizName, getSubQuizzes, validateQuizFile } from './modules/dataLoader.js';
+import { getPackDirective, parseWorkshopText, validateQuestions } from './modules/workshopFormat.js';
+import { GENERAL_SUB_QUIZ, getPackTag, getSubQuizName, getSubQuizzes, validateQuizFile } from './modules/dataLoader.js';
 import { CONFIG } from './modules/config.js';
 import { getInitialWorkshopState } from './modules/state.js';
 import { checkNonLinearIds, reverseGenerate, wrapQuestionsWithMetadata } from './modules/utils.js';
@@ -298,6 +298,14 @@ const WorkshopManager = (() => {
     const SmartSuggestion = (() => {
         let _textarea, _overlay, _bar;
         const HINTS = {
+            newBlock: { icon: '💬', label: 'Question text or @pack Sub-quiz name', cls: '' },
+            packBlock: { icon: '📁', label: `@pack Sub-quiz name, or question text for ${GENERAL_SUB_QUIZ}`, cls: '' },
+            generalQuestion: { icon: '📁', label: `Question text · ${GENERAL_SUB_QUIZ} without @pack`, cls: '' },
+            generalJson: { icon: '📁', label: `Question JSON · ${GENERAL_SUB_QUIZ} without a named pack`, cls: '' },
+            packName: { icon: '📁', label: 'Use @pack followed by the sub-quiz name', cls: '' },
+            packQuestion: { icon: '📁', label: 'Add the sub-quiz question on the next line', cls: 'hint-pill-next' },
+            packAnswers: { icon: '📁', label: 'Add the type marker or first option on the next line', cls: 'hint-pill-next' },
+            json: { icon: '📝', label: 'Lossless question JSON; keep all fields. Use JSON view for indented editing.', cls: '' },
             question: { icon: '💬', label: 'Question text', cls: '' },
             optionFirst: { icon: '🅰️', label: 'Option A, or marker b / o / m / match; imported @json blocks preserve all fields', cls: '' },
             optionNext: { icon: '➕', label: 'Another option', cls: '' },
@@ -318,34 +326,79 @@ const WorkshopManager = (() => {
             const cursorLineIdx = value.slice(0, cursorPos).split('\n').length - 1;
             let blockStart = cursorLineIdx;
             while (blockStart > 0 && allLines[blockStart - 1].trim() !== '') blockStart--;
-            const blockLines = allLines.slice(blockStart, cursorLineIdx + 1);
-            const cursorIndexInBlock = cursorLineIdx - blockStart;
-            return { blockLines, cursorIndexInBlock };
+            return { allLines, blockStart, cursorLineIdx };
         };
 
-        const getHint = (blockLines, cursorIndexInBlock) => {
-            if (PACK_DIRECTIVE.test(blockLines[0]?.trim())) {
-                if (cursorIndexInBlock === 0) return { icon: '📁', label: '@pack followed by the sub-quiz name', cls: '' };
-                blockLines = blockLines.slice(1);
+        const getBlockPackName = (allLines, index) => {
+            if (allLines[index].trim() !== '@json') {
+                return getPackDirective(allLines.slice(index, index + 2))?.name ?? '';
+            }
+
+            let end = index + 1;
+            while (allLines[end]?.trim()) end++;
+            try {
+                return getPackTag(JSON.parse(allLines.slice(index + 1, end).join('\n')));
+            } catch {
+                return '';
+            }
+        };
+
+        const getOtherPackNames = (allLines, blockStart) => {
+            const names = new Set();
+            for (const [index, line] of allLines.entries()) {
+                if (!line.trim() || index === blockStart || (index > 0 && allLines[index - 1].trim())) continue;
+                const name = getBlockPackName(allLines, index);
+                if (name) names.add(name);
+            }
+            return names;
+        };
+
+        const getHint = ({ allLines, blockStart, cursorLineIdx }) => {
+            const blockLines = allLines.slice(blockStart, cursorLineIdx + 1);
+            let cursorIndexInBlock = cursorLineIdx - blockStart;
+            const firstLine = blockLines[0].trim();
+            const directive = getPackDirective(blockLines);
+            const cursorLine = blockLines[cursorIndexInBlock].trim();
+            const typingDirective = !directive && firstLine !== '@json' && cursorIndexInBlock <= 1
+                && cursorLine.startsWith('@') && '@pack'.startsWith(cursorLine);
+            const isUntaggedInPack = () => !getBlockPackName(allLines, blockStart)
+                && getOtherPackNames(allLines, blockStart).size > 0;
+
+            if (firstLine === '@json') return isUntaggedInPack() ? HINTS.generalJson : HINTS.json;
+
+            if (cursorIndexInBlock === 0) {
+                if (!firstLine) return getOtherPackNames(allLines, blockStart).size ? HINTS.packBlock : HINTS.newBlock;
+                if (!directive && !typingDirective) return isUntaggedInPack() ? HINTS.generalQuestion : HINTS.question;
+            }
+
+            if (cursorIndexInBlock === directive?.index || typingDirective) {
+                const name = directive?.name;
+                if (!name) return HINTS.packName;
+                const names = getOtherPackNames(allLines, blockStart);
+                const existing = [...names].find(other => other.toLowerCase().startsWith(name.toLowerCase()));
+                if (!names.has(name) && existing) {
+                    return { ...HINTS.packName, label: `Reuse @pack ${existing}` };
+                }
+                return directive.index === 0 ? HINTS.packQuestion : HINTS.packAnswers;
+            }
+
+            if (directive) {
+                blockLines.splice(directive.index, 1);
                 cursorIndexInBlock--;
             }
-            if (blockLines[0]?.trim() === '@json') return { icon: '📝', label: 'Lossless question JSON; keep all fields. Use JSON view for indented editing.', cls: '' };
+            if (blockLines[0].trim() === '@json') return HINTS.json;
+            if (cursorIndexInBlock === 0) return HINTS.question;
             const trimmed = (i) => (blockLines[i] !== undefined ? blockLines[i].trim() : '');
             const isBoolean = trimmed(1).toLowerCase() === 'b';
             const isOpen = trimmed(1).toLowerCase() === 'o';
             const isMultiselect = trimmed(1).toLowerCase() === 'm';
             const isMatch = trimmed(1).toLowerCase() === 'match';
             if (isBoolean) {
-                if (cursorIndexInBlock === 0) return HINTS.question;
                 if (cursorIndexInBlock === 1 || cursorIndexInBlock === 2) return HINTS.boolAnswer;
                 return HINTS.explanation;
             }
-            if (isOpen) {
-                if (cursorIndexInBlock === 0) return HINTS.question;
-                return HINTS.openExpl;
-            }
+            if (isOpen) return HINTS.openExpl;
             if (isMultiselect) {
-                if (cursorIndexInBlock === 0) return HINTS.question;
                 if (cursorIndexInBlock === 1) return HINTS.optionFirst;
                 let answerLineIdx = -1;
                 for (let i = blockLines.length - 1; i >= 1; i--) {
@@ -359,7 +412,6 @@ const WorkshopManager = (() => {
                 return HINTS.multiAnswer;
             }
             if (isMatch) {
-                if (cursorIndexInBlock === 0) return HINTS.question;
                 let sepIdx = blockLines.findIndex(l => l.trim() === '--');
                 if (sepIdx !== -1 && cursorIndexInBlock >= sepIdx) {
                     if (cursorIndexInBlock === sepIdx) return HINTS.matchPair;
@@ -374,7 +426,6 @@ const WorkshopManager = (() => {
                     return HINTS.matchSeparator;
                 }
             }
-            if (cursorIndexInBlock === 0) return HINTS.question;
             if (cursorIndexInBlock === 1) return HINTS.optionFirst;
             let answerLineIdx = -1;
             for (let i = blockLines.length - 1; i >= 1; i--) {
@@ -407,32 +458,25 @@ const WorkshopManager = (() => {
 
         const renderBar = (hint) => {
             if (!_bar) return;
-            _bar.innerHTML = `<span class="hint-pill ${hint.cls}">${hint.icon} ${hint.label}</span>`;
+            const pill = document.createElement('span');
+            pill.className = `hint-pill ${hint.cls}`;
+            pill.textContent = `${hint.icon} ${hint.label}`;
+            _bar.replaceChildren(pill);
         };
 
         const update = () => {
             const value = _textarea.value;
+            if (_bar) _bar.classList.remove('hidden');
             if (!value) {
                 if (_overlay) _overlay.innerHTML = '';
-                if (_bar) _bar.classList.add('hidden');
+                renderBar(HINTS.newBlock);
                 return;
             }
-            if (_bar) _bar.classList.remove('hidden');
             const cursorPos = _textarea.selectionStart;
-            const { blockLines, cursorIndexInBlock } = parseBlock(value, cursorPos);
-            const lines = value.split('\n');
-            const cursorLineIdx = value.slice(0, cursorPos).split('\n').length - 1;
-            const cursorLineContent = lines[cursorLineIdx] || '';
-            if (cursorLineContent.trim() === '' && blockLines.every(l => l.trim() === '')) {
-                const restartHint = HINTS.question;
-                renderBar(restartHint);
-                renderOverlay(value, cursorPos, '  ← ' + restartHint.icon + ' ' + restartHint.label);
-                return;
-            }
-            const hint = getHint(blockLines, cursorIndexInBlock);
-            const afterCursor = cursorPos - value.lastIndexOf('\n', cursorPos - 1) - 1;
-            const lineLen = cursorLineContent.length;
-            const ghostText = (afterCursor >= lineLen) ? '  ← ' + hint.icon + ' ' + hint.label : '';
+            const block = parseBlock(value, cursorPos);
+            const hint = getHint(block);
+            const atEndOfLine = cursorPos === value.length || value[cursorPos] === '\n';
+            const ghostText = atEndOfLine ? '  ← ' + hint.icon + ' ' + hint.label : '';
             renderOverlay(value, cursorPos, ghostText);
             renderBar(hint);
         };
@@ -440,8 +484,8 @@ const WorkshopManager = (() => {
         const init = (textarea, overlay, bar) => {
             _textarea = textarea; _overlay = overlay; _bar = bar;
             if (!_textarea) return;
-            if (_bar) _bar.classList.add('hidden');
             ['input', 'keyup', 'mouseup', 'click', 'focus', 'selectionchange'].forEach(ev => _textarea.addEventListener(ev, update));
+            update();
         };
         return { init, update };
     })();
@@ -594,8 +638,11 @@ const WorkshopManager = (() => {
             }
             let expHtml = q.explanation ? `<div class="callout" style="margin-top: 12px; font-size: 0.85rem;"><span class="callout-icon">💡</span>${q.explanation}</div>` : '';
             html += `<div class="question-card workshop-preview-card" style="margin-bottom: 24px; transform: none; box-shadow: var(--shadow-sm);">
-                <div class="question-meta" style="margin-bottom: 12px;"><span class="q-number">Preview Item ${idx + 1}</span><span class="q-id">ID <span class="id-val">${q.id}</span></span></div>
-                ${isPack ? packBadge.outerHTML : ''}
+                <div class="question-meta workshop-preview-meta">
+                    <span class="q-number">Preview Item ${idx + 1}</span>
+                    ${isPack ? packBadge.outerHTML : ''}
+                    <span class="q-id">ID <span class="id-val">${q.id}</span></span>
+                </div>
                 <h2 class="question-text" style="font-size: 1.1rem; margin-bottom: 16px;">${q.question}</h2>
                 <div class="answer-options">${optionsHtml}</div>${expHtml}</div>`;
         });

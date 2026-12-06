@@ -6,7 +6,7 @@ export function validateQuestions(questions) {
         if (!q || typeof q !== 'object') fail('Expected a question object.');
         if (!Number.isInteger(q.id) || q.id < 0) fail('id must be a non-negative integer.');
         if (typeof q.question !== 'string' || !q.question.trim()) fail('Missing question text.');
-        if (q.pack !== undefined && (typeof q.pack !== 'string' || !q.pack.trim())) fail('pack must be a non-empty name.');
+        if (q.pack !== undefined && typeof q.pack !== 'string') fail('pack must be text.');
         if (!['multiple', 'multiselect', 'boolean', 'open', 'match'].includes(q.type)) fail('Unknown question type.');
         if (q.explanation !== undefined && typeof q.explanation !== 'string') fail('explanation must be text.');
         if (q.type === 'multiple' || q.type === 'multiselect') {
@@ -28,6 +28,15 @@ export function validateQuestions(questions) {
 
 export const PACK_DIRECTIVE = /^@pack(?:\s+(.*))?$/;
 
+export function getPackDirective(lines) {
+    const firstLine = lines[0]?.trim();
+    if (!firstLine || firstLine === '@json') return null;
+    const leading = firstLine.match(PACK_DIRECTIVE);
+    if (leading) return { index: 0, name: leading[1] };
+    const following = lines[1]?.trim().match(PACK_DIRECTIVE);
+    return following ? { index: 1, name: following[1] } : null;
+}
+
 // Keep explicit JSON blocks for lossless editing. Use a directive where the tag fits on one line.
 export const serializeWorkshop = questions => questions.map(question => {
     const { pack } = question;
@@ -45,11 +54,12 @@ export function parseWorkshopText(input, startId = 1) {
     const questions = blocks.map((block, i) => {
         const lines = block.split(/\r?\n/).map(l => l.trim());
         const fail = message => { throw new Error(`Q${i + 1}: ${message}`); };
-        const directive = lines[0].match(PACK_DIRECTIVE);
-        const pack = directive?.[1];
+        const directive = getPackDirective(lines);
+        const pack = directive?.name;
         if (directive) {
             if (!pack) fail('Add a sub-quiz name after @pack.');
-            lines.shift();
+            lines.splice(directive.index, 1);
+            if (getPackDirective(lines)) fail('Use one @pack line per question.');
         }
         if (lines[0] === '@json') {
             let question;

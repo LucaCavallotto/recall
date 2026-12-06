@@ -798,12 +798,12 @@ class QuizApp {
         }
 
         document.getElementById(CONFIG.SELECTORS.QUESTION_TEXT).innerHTML = qText;
-        if (question.origin) {
+        const sourceName = this.activePack?.subject.name ?? question.origin?.quiz_name;
+        const subQuizName = this.activePack ? getSubQuizName(question) : question.origin?.sub_quiz_name;
+        if (sourceName) {
             const origin = document.createElement('div');
             origin.className = 'question-origin';
-            origin.textContent = question.origin.sub_quiz_name
-                ? `${question.origin.quiz_name} › ${question.origin.sub_quiz_name}`
-                : question.origin.quiz_name;
+            origin.textContent = subQuizName ? `${sourceName} › ${subQuizName}` : sourceName;
             document.getElementById(CONFIG.SELECTORS.QUESTION_TEXT).prepend(origin);
         }
 

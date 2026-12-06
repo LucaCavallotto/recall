@@ -157,7 +157,7 @@ The engine supports exactly five question types: `multiple`, `boolean`, `open`, 
 
 There is no five-option limit in the engine or Workshop parser. Prefer distinct option text because the engine maps shuffled choices back by their text. Question text and explanations can contain newlines and fenced code; use JSON for faithful multiline editing. No extra grading fields are required for these types.
 
-An optional non-empty string `pack` on a question assigns it to a sub-quiz. One tagged question makes the file a pack. Names are grouped by their trimmed, case-sensitive values in order of first appearance. Untagged questions are grouped under `General` in a pack.
+An optional string `pack` on a question assigns it to a sub-quiz. One non-blank tag makes the file a pack. Names are grouped by their trimmed, case-sensitive values in order of first appearance. A missing or blank tag belongs to `General` in a pack and stays untagged when saved. An explicit `General` tag joins the same group. A file with only untagged questions remains a single quiz.
 
 For catalog metadata, use `id` matching the filename, `name`, `icon`, `color`, `bg`, `language` (`EN` or `IT`) and `category`. Legacy arrays get fallback metadata from the filename. Imported metadata is retained on export; editing the filename does not rewrite its identity or display name. Edit metadata by pasting the complete object into the JSON editor.
 
@@ -172,13 +172,13 @@ Home fetches the manifest, then loads its quiz files in parallel. Each card appe
 
 Adding a file without updating the manifest does not register it. Local imports and Workshop exports do not modify the manifest or the catalog cache.
 
-Packs use a single catalog file. The pack screen opens before setup and offers the full file or a named group. Edit always loads the complete pack. Global Shuffle includes every question from catalog packs and shows both the pack and sub-quiz name as the source.
+Packs use a single catalog file. The pack screen opens before setup and offers the full file or a named group, with `General` available when it has questions. Edit always loads the complete pack. Play and Global Shuffle show both the pack and sub-quiz name as the source, including `General`. Catalog links can open setup for `General` directly.
 
 # Workshop Format and File Lifecycle
 
 ## Short text parser
 
-Separate questions with blank lines. A block can start with `@pack Sub-quiz name` immediately before the question text. An optional case-insensitive marker below the question text selects the type.
+Separate questions with blank lines. Use at most one `@pack Sub-quiz name` line immediately before or after the question text. An optional case-insensitive marker after the question text and pack directive selects the type. Use JSON for a literal first answer option that starts with `@pack`.
 
 | Type | Marker and remaining lines |
 | --- | --- |

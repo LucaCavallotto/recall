@@ -41,9 +41,11 @@ export const parseQuizData = (data, fileId) => {
     return { metadata, questions };
 };
 
-const getPackTag = question => typeof question?.pack === 'string' ? question.pack.trim() : '';
+export const GENERAL_SUB_QUIZ = 'General';
 
-export const getSubQuizName = question => getPackTag(question) || 'General';
+export const getPackTag = question => typeof question?.pack === 'string' ? question.pack.trim() : '';
+
+export const getSubQuizName = question => getPackTag(question) || GENERAL_SUB_QUIZ;
 
 export const getSubQuizzes = questions => {
     if (!questions.some(getPackTag)) return new Map();

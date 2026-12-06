@@ -50,6 +50,8 @@ test('pack directives work with all text types and preserve question data throug
     const blocks = examples.at(-1).split('\n\n');
     const tags = ['Places', 'Space', 'Space', 'Art', 'Programming'];
     const questions = parseWorkshopText(blocks.map((block, index) => `@pack ${tags[index]}\n${block}`).join('\n\n'), 8);
+    const afterQuestion = blocks.map((block, index) => block.replace(/^.+\n/, line => `${line}@pack ${tags[index]}\n`));
+    assert.deepEqual(parseWorkshopText(afterQuestion.join('\n\n'), 8), questions);
     assert.deepEqual(questions.map(question => question.pack), tags);
     assert.deepEqual(questions.map(question => question.id), [8, 9, 10, 11, 12]);
     assert.deepEqual(questions.map(({ pack, ...question }) => question), parseWorkshopText(examples.at(-1), 8));
@@ -62,14 +64,15 @@ test('pack directives work with all text types and preserve question data throug
     assert.deepEqual(validateQuizFile(JSON.parse(JSON.stringify(exported))), questions);
 });
 
-test('only the first line is a directive and invalid pack tags identify the question', () => {
-    const [question] = parseWorkshopText('Question\n@pack An option\nAnother option\n0\n@pack An explanation');
+test('pack directives stay in the question header and invalid tags identify the question', () => {
+    const [question] = parseWorkshopText('Question\nFirst option\n@pack An option\n1\n@pack An explanation');
     assert.equal(question.pack, undefined);
-    assert.equal(question.options[0], '@pack An option');
+    assert.equal(question.options[1], '@pack An option');
     assert.equal(question.explanation, '@pack An explanation');
     assert.throws(() => parseWorkshopText('@pack\nQuestion\nb\n1'), /Q1.*sub-quiz name/);
+    assert.throws(() => parseWorkshopText('Question\n@pack\nb\n1'), /Q1.*sub-quiz name/);
+    assert.throws(() => parseWorkshopText('@pack A\nQuestion\n@pack B\nb\n1'), /Q1.*one @pack/);
     assert.throws(() => validateQuizFile([{ ...question, pack: 42 }]), /Q1.*pack must/);
-    assert.throws(() => validateQuizFile([{ ...question, pack: ' ' }]), /Q1.*pack must/);
     assert.throws(() => parseWorkshopText('@pack A\n@json\n' + JSON.stringify({ ...question, pack: 'B' })), /Q1.*either/);
 });
 
@@ -80,14 +83,16 @@ test('catalog grouping keeps order, includes untagged questions, and leaves sing
         { ...question, id: 2, pack: ' Space ' },
         { ...question, id: 3, pack: 'Space' },
         { ...question, id: 4, pack: 'General' },
-        { ...question, id: 5, pack: 'Physics' }
+        { ...question, id: 5, pack: 'Physics' },
+        { ...question, id: 6, pack: '' },
+        { ...question, id: 7, pack: '  ' }
     ];
-    assert.equal(getSubQuizzes([question]).size, 0);
-    assert.deepEqual(Array.from(getSubQuizzes(questions), ([name, group]) => [name, group.map(item => item.id)]), [
-        ['General', [1, 4]],
+    assert.equal(getSubQuizzes([question, ...questions.slice(-2)]).size, 0);
+    const roundTrip = parseWorkshopText(serializeWorkshop(validateQuizFile({ questions })));
+    assert.deepEqual(Array.from(getSubQuizzes(roundTrip), ([name, group]) => [name, group.map(item => item.id)]), [
+        ['General', [1, 4, 6, 7]],
         ['Space', [2, 3]],
         ['Physics', [5]]
     ]);
-    assert.equal(questions[0].pack, undefined);
-    assert.equal(questions[1].pack, ' Space ');
+    assert.deepEqual(roundTrip, questions);
 });

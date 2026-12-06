@@ -13,6 +13,8 @@ Practice quizzes across different subjects, mix questions with Shuffle, or creat
 
 A quiz pack is a single JSON file with named sub-quizzes. Open a pack from Home or with **Load Quiz**, then select **Play All Questions** or choose a sub-quiz. Each choice opens the usual quiz setup with its own question count. The back arrow in setup returns to the pack.
 
+When at least one question has a tag, the pack groups every untagged question under **General**. You can play or share **General** like any other sub-quiz in the Home catalog. During play and Shuffle, the source label identifies the pack and its sub-quiz, including **General**.
+
 On Home, a folder icon and a quiz count identify the pack. **Formula 1** is an example with two sub-quizzes and 180 questions.
 
 Select **Edit** in the pack or in setup to edit the entire file in Quiz Workshop. The Preview labels each question with its sub-quiz, and **Play** opens the same pack view so you can test the whole file or one group.
@@ -113,7 +115,7 @@ For answers written as numbers, counting starts at **0**: the first option is `0
 
 ### Assign a question to a sub-quiz
 
-Put `@pack Sub-quiz name` on the first line of the question block, immediately above the question text. It works with every question type.
+Put `@pack Sub-quiz name` immediately above or below the question text, before any type marker or answer options. It works with every question type. Use JSON View for a literal first answer option that starts with `@pack`.
 
 ```text
 @pack Astronomy
@@ -122,7 +124,7 @@ b
 1
 ```
 
-In JSON View, the same tag is a string field on the question, such as `"pack": "Astronomy"`. A single tag turns the file into a pack. Questions without a tag appear under **General** in that pack. A file with no tags opens as a regular quiz.
+In JSON View, the same tag is a string field on the question, such as `"pack": "Astronomy"`. Omit the field or use an empty string to leave the question untagged. In a mixed pack, Quiz Workshop labels these questions **General** in Preview and keeps them untagged in the saved file. A file with no named tags opens as a regular quiz.
 
 ### Single choice
 

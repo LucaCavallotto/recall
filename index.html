@@ -450,12 +450,13 @@
                             <div class="ide-gutter" id="workshop-editor-gutter"></div>
                             <div class="ide-textarea-wrap">
                                 <div class="hint-overlay" id="workshop-hint-overlay" aria-hidden="true"></div>
-                                <textarea class="ide-textarea" id="workshop-editor-input"
+                                <textarea class="ide-textarea" id="workshop-editor-input" aria-describedby="workshop-hint-bar"
                                     placeholder="// MULTIPLE CHOICE&#10;Question Text&#10;Option A&#10;Option B&#10;0&#10;Explanation (Optional)&#10;&#10;// TRUE/FALSE&#10;Question Text&#10;b&#10;1&#10;&#10;// OPEN-ENDED&#10;Question Text&#10;o&#10;Ideal Answer&#10;&#10;// MULTISELECT&#10;Question Text&#10;m&#10;Option A&#10;Option B&#10;Option C&#10;0,2&#10;&#10;// MATCH&#10;Question Text&#10;match&#10;[a] Option A&#10;[b] Option B&#10;--&#10;Left = a&#10;Right = b"
                                     spellcheck="false" autocomplete="off" autocorrect="off"
                                     autocapitalize="off"></textarea>
                             </div>
                         </div>
+                        <div class="hint-bar hidden" id="workshop-hint-bar"></div>
                         <div id="workshop-status" class="workshop-status hidden"></div>
                     </div>
                 </div>

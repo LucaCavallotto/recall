@@ -255,10 +255,19 @@
     overflow-y: auto;
 }
 
+.workshop-preview-meta {
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    margin-bottom: 12px;
+}
+
+.workshop-preview-meta .q-id {
+    margin-inline-start: auto;
+}
+
 .workshop-pack-badge {
     display: inline-block;
     max-width: 100%;
-    margin-bottom: 12px;
     padding: 3px 10px;
     border: 1px solid var(--border);
     border-radius: var(--radius-s);
@@ -570,12 +579,9 @@
 
 /* ── Hint Bar ── */
 .hint-bar {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
     display: flex;
     align-items: center;
+    flex-shrink: 0;
     min-height: 32px;
     padding: 4px 12px;
     background: var(--bg-body);
@@ -585,7 +591,6 @@
     border-top: 1px solid var(--border);
     gap: 6px;
     flex-wrap: wrap;
-    z-index: 10;
     transition: opacity 0.2s ease;
 }
 
@@ -605,7 +610,7 @@
     background: var(--primary-light);
     color: var(--primary);
     border: 1px solid var(--border);
-    white-space: nowrap;
+    overflow-wrap: anywhere;
 }
 
 .hint-pill.hint-pill-next {
