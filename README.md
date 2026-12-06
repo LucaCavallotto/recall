@@ -23,6 +23,8 @@ Select **Edit** in the pack or in setup to edit the entire file in Quiz Workshop
 
 Select **Copy quiz link** in the setup header on desktop or above **Edit Questions** and **Start Quiz** at the bottom of setup on mobile. You can also copy the browser address. For a pack, first choose **Play All Questions** or the sub-quiz you want to share. The link opens that setup directly, where the recipient can choose their settings and start. Share links are available for the Home catalog. For a local quiz or a Workshop draft, send the JSON file.
 
+Pack links use the same path for all views. For example, `#/pack/f1` opens the Formula 1 pack, `#/pack/f1/all` opens setup for the whole pack, and `#/pack/f1/campioni-del-mondo-piloti` opens setup for that sub-quiz. Single quizzes use links such as `#/quiz/james-bond`.
+
 ### Shuffle across subjects
 
 Select **Shuffle** in the Home banner to practice questions from all quizzes available on Home. Choose your question count and settings as usual.
@@ -190,7 +192,7 @@ Use different wording for each answer option. If your questions need blank lines
 
 ### Complete quiz example
 
-Copy this entire block into an empty Workshop:
+Copy this entire block into an empty Workshop. It creates a pack with the **Science** sub-quiz and a **General** group for the untagged questions.
 
 ```text
 Capital of France?
@@ -199,10 +201,12 @@ Rome
 0
 Paris is the capital.
 
+@pack Science
 Earth orbits the Sun.
 b
 1
 
+@pack Science
 Explain gravity.
 o
 Compare your answer with gravitational attraction.

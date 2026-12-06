@@ -1,6 +1,7 @@
 const quizHashPrefix = /^#\/(?:quiz|pack)(?:\/|$)/;
 
 export const isQuizHash = hash => quizHashPrefix.test(hash);
+export const ALL_PACK_QUESTIONS = 'all';
 
 export function makeQuizHash(fileId, { pack = false, subQuizSlug } = {}) {
     const root = `#/${pack ? 'pack' : 'quiz'}/${encodeURIComponent(fileId)}`;
@@ -12,7 +13,6 @@ export function parseQuizHash(hash) {
     if (!match) return null;
 
     const [, kind, fileId, subQuizSlug] = match;
-    if (kind === 'pack' && subQuizSlug) return null;
     try {
         return {
             fileId: decodeURIComponent(fileId),
@@ -29,13 +29,15 @@ const slugify = name => name.normalize('NFKD').toLowerCase()
     .replace(/[^\p{Letter}\p{Number}]+/gu, '-')
     .replace(/^-|-$/g, '');
 
-export function getSubQuizLinks(subQuizzes) {
+export function getSubQuizLinks(subQuizzes, { legacy = false } = {}) {
     const groups = new Map([...subQuizzes.keys()].map(name => [name, slugify(name)]));
     const counts = new Map();
     for (const slug of groups.values()) counts.set(slug, (counts.get(slug) ?? 0) + 1);
     for (const [name, slug] of groups) {
-        // Encode the original name if a slug is empty or shared by multiple groups.
-        if (!slug || counts.get(slug) > 1) groups.set(name, `~${name}`);
+        // Encode the original name if the slug is empty, shared, or reserved for Play All.
+        if (!slug || counts.get(slug) > 1 || (!legacy && slug === ALL_PACK_QUESTIONS)) {
+            groups.set(name, `~${name}`);
+        }
     }
     return groups;
 }

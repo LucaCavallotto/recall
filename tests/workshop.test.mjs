@@ -47,14 +47,17 @@ test('numeric explanations are not mistaken for answers; no five-option limit', 
 });
 
 test('pack directives work with all text types and preserve question data through export', () => {
-    const blocks = examples.at(-1).split('\n\n');
+    const example = examples.at(-1);
+    assert.deepEqual([...getSubQuizzes(parseWorkshopText(example)).keys()], ['General', 'Science']);
+    const untagged = example.replace(/^@pack .+\n/gm, '');
+    const blocks = untagged.split('\n\n');
     const tags = ['Places', 'Space', 'Space', 'Art', 'Programming'];
     const questions = parseWorkshopText(blocks.map((block, index) => `@pack ${tags[index]}\n${block}`).join('\n\n'), 8);
     const afterQuestion = blocks.map((block, index) => block.replace(/^.+\n/, line => `${line}@pack ${tags[index]}\n`));
     assert.deepEqual(parseWorkshopText(afterQuestion.join('\n\n'), 8), questions);
     assert.deepEqual(questions.map(question => question.pack), tags);
     assert.deepEqual(questions.map(question => question.id), [8, 9, 10, 11, 12]);
-    assert.deepEqual(questions.map(({ pack, ...question }) => question), parseWorkshopText(examples.at(-1), 8));
+    assert.deepEqual(questions.map(({ pack, ...question }) => question), parseWorkshopText(untagged, 8));
 
     questions[0].extra = { description: 'Preserve arbitrary fields' };
     questions[4].pack = 'Multi\nline';

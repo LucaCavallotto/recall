@@ -4,7 +4,7 @@ import { shuffleArray, formatTime } from './modules/utils.js';
 import { fetchManifest, fetchQuiz, getSubQuizName, getSubQuizzes, parseQuizData, validateQuizFile } from './modules/dataLoader.js';
 import { formatQuestionCount, formatSubQuizCount, showScreen, renderSubjectCard, updateProgressBar } from './modules/ui.js';
 import { setupNavigationProtection, initGrillResizer, setupKeyboardSupport } from './modules/events.js';
-import { getSubQuizLinks, isQuizHash, makeQuizHash, parseQuizHash } from './modules/quizLinks.js';
+import { ALL_PACK_QUESTIONS, getSubQuizLinks, isQuizHash, makeQuizHash, parseQuizHash } from './modules/quizLinks.js';
 
 /**
  * Main Quiz Application Class
@@ -199,9 +199,14 @@ class QuizApp {
         const quiz = route && this.catalogQuestions.get(route.fileId);
         if (!quiz && !this.catalogReady) return;
 
-        const subQuizName = route?.subQuizSlug && [...(quiz?.subQuizLinks ?? [])]
-            .find(([, slug]) => route.subQuizSlug === slug)?.[0];
-        if (!quiz || (route.pack && !quiz.subQuizzes.size) || (route.subQuizSlug && !subQuizName)) {
+        const slug = route?.subQuizSlug;
+        const isSubQuiz = slug && (!route.pack || slug !== ALL_PACK_QUESTIONS);
+        let subQuizName;
+        if (quiz && isSubQuiz) {
+            const links = route.pack ? quiz.subQuizLinks : getSubQuizLinks(quiz.subQuizzes, { legacy: true });
+            subQuizName = [...links].find(([, candidate]) => candidate === slug)?.[0];
+        }
+        if (!quiz || (route.pack && !quiz.subQuizzes.size) || (isSubQuiz && !subQuizName)) {
             this.showScreen(CONFIG.SCREENS.HOME);
             document.getElementById('quiz-link-status').textContent = 'This quiz link is unavailable.';
             return;
@@ -214,7 +219,7 @@ class QuizApp {
                 fileId: route.fileId,
                 subQuizzes: quiz.subQuizzes,
                 subQuizLinks: quiz.subQuizLinks,
-                selection: route.pack ? null : { subQuizName }
+                selection: route.pack && !slug ? null : { subQuizName }
             }
         );
     }
@@ -359,8 +364,8 @@ class QuizApp {
         this.prepareQuiz({ id: 'shuffle', name: 'Shuffle', icon: '🔀', language: 'EN', lang: 'EN', category: 'Mixed' }, questions);
     }
 
-    prepareQuiz(subject, questions, { title = subject.name, fileId, subQuizSlug } = {}) {
-        this.setupHash = fileId ? makeQuizHash(fileId, { subQuizSlug }) : '';
+    prepareQuiz(subject, questions, { title = subject.name, setupHash = '' } = {}) {
+        this.setupHash = setupHash;
         for (const button of document.querySelectorAll('.setup-share-button')) {
             button.classList.toggle('hidden', !this.setupHash);
             button.textContent = 'Copy quiz link';
@@ -408,7 +413,7 @@ class QuizApp {
         this.activePack = null;
         document.getElementById('quiz-link-status').textContent = '';
         if (!subQuizzes.size) {
-            this.prepareQuiz(subject, questions, { fileId });
+            this.prepareQuiz(subject, questions, { setupHash: fileId ? makeQuizHash(fileId) : '' });
             return;
         }
 
@@ -431,11 +436,11 @@ class QuizApp {
 
     playPack(name) {
         const { subject, questions, fileId, subQuizzes, subQuizLinks } = this.activePack;
-        if (!name) this.prepareQuiz(subject, questions, { fileId });
-        else this.prepareQuiz(subject, subQuizzes.get(name), {
-            title: `${subject.name} › ${name}`,
-            fileId,
-            subQuizSlug: subQuizLinks?.get(name)
+        const subQuizSlug = name ? subQuizLinks?.get(name) : ALL_PACK_QUESTIONS;
+        const setupHash = fileId ? makeQuizHash(fileId, { pack: true, subQuizSlug }) : '';
+        this.prepareQuiz(subject, name ? subQuizzes.get(name) : questions, {
+            title: name ? `${subject.name} › ${name}` : subject.name,
+            setupHash
         });
     }
 
