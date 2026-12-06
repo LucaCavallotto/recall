@@ -4,6 +4,7 @@ import { shuffleArray, formatTime } from './modules/utils.js';
 import { fetchManifest, fetchQuiz, getSubQuizName, getSubQuizzes, parseQuizData, validateQuizFile } from './modules/dataLoader.js';
 import { formatQuestionCount, formatSubQuizCount, showScreen, renderSubjectCard, updateProgressBar } from './modules/ui.js';
 import { setupNavigationProtection, initGrillResizer, setupKeyboardSupport } from './modules/events.js';
+import { getSubQuizLinks, isQuizHash, makeQuizHash, parseQuizHash } from './modules/quizLinks.js';
 
 /**
  * Main Quiz Application Class
@@ -12,7 +13,10 @@ class QuizApp {
     constructor() {
         this.state = getInitialAppState();
         this.catalogQuestions = new Map();
+        this.catalogReady = false;
         this.activePack = null;
+        this.setupHash = '';
+        this.currentQuizHash = '';
         this.init();
     }
 
@@ -30,7 +34,10 @@ class QuizApp {
         if (window.WorkshopManager) {
             window.WorkshopManager.init();
         }
+        window.addEventListener('hashchange', () => this.openLinkedQuiz());
         await this.loadSubjects();
+        this.catalogReady = true;
+        this.openLinkedQuiz();
     }
 
     initGrillResizer() {
@@ -157,10 +164,59 @@ class QuizApp {
      */
     showScreen(screenId) {
         showScreen(screenId);
+        if (screenId === CONFIG.SCREENS.COUNT) {
+            this.setQuizHash(this.setupHash);
+        } else if (screenId === CONFIG.SCREENS.PACK) {
+            const fileId = this.activePack?.fileId;
+            this.setQuizHash(fileId ? makeQuizHash(fileId, { pack: true }) : '');
+        } else if (screenId === CONFIG.SCREENS.HOME || screenId === CONFIG.SCREENS.WORKSHOP) {
+            this.setQuizHash('');
+        }
         // Stop timer if leaving quiz screen (except to results)
         if (screenId !== CONFIG.SCREENS.QUIZ && screenId !== CONFIG.SCREENS.RESULTS) {
             this.stopTimer();
         }
+    }
+
+    setQuizHash(hash) {
+        this.currentQuizHash = hash;
+        const url = new URL(window.location.href);
+        if (url.hash !== hash && (hash || isQuizHash(url.hash))) {
+            url.hash = hash;
+            history.replaceState(history.state, '', url);
+        }
+    }
+
+    openLinkedQuiz() {
+        const hash = window.location.hash;
+        if (this.currentQuizHash === hash) return;
+        if (!isQuizHash(hash)) {
+            if (this.currentQuizHash) this.showScreen(CONFIG.SCREENS.HOME);
+            return;
+        }
+
+        const route = parseQuizHash(hash);
+        const quiz = route && this.catalogQuestions.get(route.fileId);
+        if (!quiz && !this.catalogReady) return;
+
+        const subQuizName = route?.subQuizSlug && [...(quiz?.subQuizLinks ?? [])]
+            .find(([, slug]) => route.subQuizSlug === slug)?.[0];
+        if (!quiz || (route.pack && !quiz.subQuizzes.size) || (route.subQuizSlug && !subQuizName)) {
+            this.showScreen(CONFIG.SCREENS.HOME);
+            document.getElementById('quiz-link-status').textContent = 'This quiz link is unavailable.';
+            return;
+        }
+
+        this.openQuiz(
+            { ...quiz.metadata, originalFileName: quiz.metadata.name },
+            quiz.questions,
+            {
+                fileId: route.fileId,
+                subQuizzes: quiz.subQuizzes,
+                subQuizLinks: quiz.subQuizLinks,
+                selection: route.pack ? null : { subQuizName }
+            }
+        );
     }
 
     /**
@@ -227,7 +283,7 @@ class QuizApp {
             }
 
             const subQuizzes = getSubQuizzes(questions);
-            this.catalogQuestions.set(fileId, { metadata, questions, subQuizzes });
+            this.catalogQuestions.set(fileId, { metadata, questions, subQuizzes, subQuizLinks: getSubQuizLinks(subQuizzes) });
             if (!this.state.subjects.find(subject => subject.id === metadata.id)) {
                 this.state.subjects.push(metadata);
             }
@@ -263,6 +319,7 @@ class QuizApp {
                     .find(element => Number(element.dataset.catalogIndex) > index);
                 container.insertBefore(section, nextSection ?? status);
             }
+            if (parseQuizHash(window.location.hash)?.fileId === fileId) this.openLinkedQuiz();
         }));
 
         const shuffleButton = document.getElementById('btn-shuffle');
@@ -302,7 +359,14 @@ class QuizApp {
         this.prepareQuiz({ id: 'shuffle', name: 'Shuffle', icon: '🔀', language: 'EN', lang: 'EN', category: 'Mixed' }, questions);
     }
 
-    prepareQuiz(subject, questions, title = subject.name) {
+    prepareQuiz(subject, questions, { title = subject.name, fileId, subQuizSlug } = {}) {
+        this.setupHash = fileId ? makeQuizHash(fileId, { subQuizSlug }) : '';
+        for (const button of document.querySelectorAll('.setup-share-button')) {
+            button.classList.toggle('hidden', !this.setupHash);
+            button.textContent = 'Copy quiz link';
+        }
+        document.getElementById('setup-share-status').textContent = '';
+        document.getElementById('setup-share-url').classList.add('hidden');
         this.state.currentSubject = { ...subject };
         this.state.allQuestions = structuredClone(questions);
         this.state.questions = [...this.state.allQuestions];
@@ -313,14 +377,42 @@ class QuizApp {
         this.showScreen(CONFIG.SCREENS.COUNT);
     }
 
-    openQuiz(subject, questions, { subQuizzes = getSubQuizzes(questions), returnScreen = CONFIG.SCREENS.HOME } = {}) {
+    async copyQuizLink() {
+        if (!this.setupHash) return;
+        const hash = this.setupHash;
+        const url = new URL(window.location.href);
+        url.hash = hash;
+        const status = document.getElementById('setup-share-status');
+        try {
+            await navigator.clipboard.writeText(url.href);
+            if (this.setupHash !== hash) return;
+            for (const button of document.querySelectorAll('.setup-share-button')) {
+                button.textContent = 'Link copied';
+            }
+            status.textContent = 'Quiz link copied.';
+        } catch {
+            if (this.setupHash !== hash) return;
+            const input = document.getElementById('setup-share-url');
+            input.value = url.href;
+            input.classList.remove('hidden');
+            input.focus();
+            input.select();
+            status.textContent = 'Copy the selected quiz link.';
+        }
+    }
+
+    openQuiz(subject, questions, {
+        fileId, subQuizzes = getSubQuizzes(questions), subQuizLinks, selection = null,
+        returnScreen = CONFIG.SCREENS.HOME
+    } = {}) {
         this.activePack = null;
+        document.getElementById('quiz-link-status').textContent = '';
         if (!subQuizzes.size) {
-            this.prepareQuiz(subject, questions);
+            this.prepareQuiz(subject, questions, { fileId });
             return;
         }
 
-        this.activePack = { subject, questions, subQuizzes, returnScreen };
+        this.activePack = { subject, questions, fileId, subQuizzes, subQuizLinks, returnScreen };
         document.getElementById('quizPackTitle').textContent = subject.name;
         document.getElementById('quizPackSummary').textContent = `${formatSubQuizCount(subQuizzes.size)} · ${formatQuestionCount(questions.length)}`;
         const grid = document.getElementById('quizPackSubQuizzes');
@@ -328,7 +420,8 @@ class QuizApp {
         for (const [name, group] of subQuizzes) {
             renderSubjectCard(grid, { ...subject, name, icon: '📝' }, group.length, () => this.playPack(name));
         }
-        this.showPack();
+        if (selection) this.playPack(selection.subQuizName);
+        else this.showPack();
     }
 
     showPack() {
@@ -337,12 +430,13 @@ class QuizApp {
     }
 
     playPack(name) {
-        const { subject, questions, subQuizzes } = this.activePack;
-        if (name === undefined) {
-            this.prepareQuiz(subject, questions);
-        } else {
-            this.prepareQuiz(subject, subQuizzes.get(name), `${subject.name} › ${name}`);
-        }
+        const { subject, questions, fileId, subQuizzes, subQuizLinks } = this.activePack;
+        if (!name) this.prepareQuiz(subject, questions, { fileId });
+        else this.prepareQuiz(subject, subQuizzes.get(name), {
+            title: `${subject.name} › ${name}`,
+            fileId,
+            subQuizSlug: subQuizLinks?.get(name)
+        });
     }
 
     leaveSetup() {
@@ -358,13 +452,15 @@ class QuizApp {
 
     async selectSubject(subjectId, fileId = subjectId) {
         try {
-            const data = this.catalogQuestions.get(fileId)
-                ?? Array.from(this.catalogQuestions.values()).find(quiz => quiz.metadata.id === subjectId)
-                ?? await fetchQuiz(fileId);
+            const catalogId = this.catalogQuestions.has(fileId) ? fileId : [...this.catalogQuestions]
+                .find(([, quiz]) => quiz.metadata.id === subjectId)?.[0];
+            const data = this.catalogQuestions.get(catalogId) ?? await fetchQuiz(fileId);
             if (!data) throw new Error('Failed to load questions');
 
             const { metadata, questions } = parseQuizData(data, fileId);
-            this.openQuiz({ ...metadata, originalFileName: metadata.name }, questions, { subQuizzes: data.subQuizzes });
+            this.openQuiz({ ...metadata, originalFileName: metadata.name }, questions, {
+                fileId: catalogId, subQuizzes: data.subQuizzes, subQuizLinks: data.subQuizLinks
+            });
         } catch (error) {
             console.error('Error selecting subject:', error);
             alert('Failed to load questions for this subject.');

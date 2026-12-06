@@ -53,6 +53,7 @@
                         Shuffle
                     </button>
                 </section>
+                <p id="quiz-link-status" class="catalog-status" role="status"></p>
                 <div id="subjectContainer"></div>
             </div>
         </div>
@@ -100,6 +101,8 @@
                     <h1 class="inner-page-title" id="selectedSubjectTitle">Subject</h1>
                 </div>
                 <div class="inner-navbar-actions">
+                    <button class="btn btn-secondary navbar-action-btn setup-share-button hidden" type="button"
+                        onclick="quizApp.copyQuizLink()">Copy quiz link</button>
                     <button class="btn btn-secondary navbar-action-btn" onclick="quizApp.editWorkshop()">
                         <span class="navbar-btn-label">Edit</span>
                     </button>
@@ -189,8 +192,13 @@
                     </div>
                 </div>
 
+                <input type="url" class="setup-share-url hidden" id="setup-share-url" aria-label="Quiz link" readonly>
+                <span class="visually-hidden" id="setup-share-status" role="status"></span>
+
                 <!-- Mobile-only actions (hidden on desktop) -->
                 <div class="setup-mobile-actions">
+                    <button class="btn btn-secondary full-width setup-share-button hidden" type="button"
+                        onclick="quizApp.copyQuizLink()">Copy quiz link</button>
                     <button class="btn btn-secondary full-width" onclick="quizApp.editWorkshop()">
                         Edit Questions
                     </button>

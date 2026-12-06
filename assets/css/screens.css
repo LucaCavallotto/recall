@@ -176,6 +176,10 @@
     font-weight: 600;
 }
 
+#quiz-link-status:empty {
+    display: none;
+}
+
 /* Category section */
 .category-section {
     margin-bottom: 40px;
@@ -322,6 +326,18 @@
     color: var(--text-secondary);
     margin-bottom: 32px;
     max-width: 520px;
+}
+
+.setup-share-url {
+    width: 100%;
+    max-width: 28rem;
+    margin-top: 16px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-s);
+    background: var(--bg-card);
+    color: var(--text-main);
+    font: inherit;
 }
 
 /* 3-equal-column grid on desktop */

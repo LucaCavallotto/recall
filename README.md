@@ -17,6 +17,10 @@ On Home, a folder icon and a quiz count identify the pack. **Formula 1** is an e
 
 Select **Edit** in the pack or in setup to edit the entire file in Quiz Workshop. The Preview labels each question with its sub-quiz, and **Play** opens the same pack view so you can test the whole file or one group.
 
+### Share a quiz
+
+Select **Copy quiz link** in the setup header on desktop or above **Edit Questions** and **Start Quiz** at the bottom of setup on mobile. You can also copy the browser address. For a pack, first choose **Play All Questions** or the sub-quiz you want to share. The link opens that setup directly, where the recipient can choose their settings and start. Share links are available for the Home catalog. For a local quiz or a Workshop draft, send the JSON file.
+
 ### Shuffle across subjects
 
 Select **Shuffle** in the Home banner to practice questions from all quizzes available on Home. Choose your question count and settings as usual.
