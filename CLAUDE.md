@@ -1,6 +1,6 @@
 # Project Overview
 
-**Active Recall Hub** is a high-performance, dynamic quiz application built with vanilla JavaScript. It offers a premium, interactive experience for testing knowledge across various subjects without the overhead of heavy frameworks. The app features real-time feedback, multiple timing modes (Stopwatch/Timer), an interactive **Review Mode** with open-ended self-assessment, a resizable desktop **Quiz Grill**, and a specialized **Quiz Workshop** for seamless content creation and validation. A dedicated **Shuffle** banner offers practice across the loaded catalog.
+**Recall** is a high-performance, dynamic quiz application built with vanilla JavaScript. It offers a premium, interactive experience for testing knowledge across various subjects without the overhead of heavy frameworks. The app features real-time feedback, multiple timing modes (Stopwatch/Timer), an interactive **Review Mode** with open-ended self-assessment, a resizable desktop **Quiz Grill**, and a specialized **Quiz Workshop** for seamless content creation and validation. A dedicated **Shuffle** banner offers practice across the loaded catalog.
 
 ---
 

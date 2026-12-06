@@ -1,4 +1,4 @@
-# Active Recall Hub
+# Recall
 
 Practice quizzes across different subjects, mix questions with Shuffle, or create your own quizzes in Quiz Workshop. Choose how many questions to answer, set your pace, and review your results.
 

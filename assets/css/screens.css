@@ -169,10 +169,6 @@
     white-space: nowrap;
 }
 
-.app-name-short {
-    display: none;
-}
-
 .navbar-btn-icon {
     font-size: 1rem;
     line-height: 1;
@@ -1696,13 +1692,6 @@
         box-shadow: none;
     }
 }
-/* Measured full brand + actions + gap + padding need about 552px.
-   Keep a little room for font rendering differences at the transition. */
-@media (max-width: 560px) {
-    .app-name-full { display: none; }
-    .app-name-short { display: inline; }
-}
-
 /* Let the action group move together to a second row at narrow widths. */
 .home-navbar-actions {
     flex-wrap: wrap;

@@ -328,7 +328,7 @@ class QuizApp {
         try {
             const [handle] = await window.showOpenFilePicker({
                 types: [{
-                    description: 'Active Recall Hub JSON Files',
+                    description: 'Recall JSON Files',
                     accept: { 'application/json': ['.json'] }
                 }],
                 multiple: false
