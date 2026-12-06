@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { parseWorkshopText, serializeWorkshop, validateQuestions } from '../assets/js/modules/workshopFormat.js';
-import { validateQuizFile } from '../assets/js/modules/dataLoader.js';
+import { getSubQuizzes, validateQuizFile } from '../assets/js/modules/dataLoader.js';
 import { wrapQuestionsWithMetadata } from '../assets/js/modules/utils.js';
 const readme = fs.readFileSync(new URL('../README.md', import.meta.url), 'utf8');
 const examples = [...readme.matchAll(/```text\n([\s\S]*?)```/g)].map(m => m[1]);
@@ -44,4 +44,50 @@ test('invalid inputs identify the question', () => {
 test('numeric explanations are not mistaken for answers; no five-option limit', () => {
     assert.equal(parseWorkshopText('Q\nA\nB\n0\n2026')[0].explanation, '2026');
     assert.equal(parseWorkshopText('Q\nA\nB\nC\nD\nE\nF\n5')[0].answer, 5);
+});
+
+test('pack directives work with all text types and preserve question data through export', () => {
+    const blocks = examples.at(-1).split('\n\n');
+    const tags = ['Places', 'Space', 'Space', 'Art', 'Programming'];
+    const questions = parseWorkshopText(blocks.map((block, index) => `@pack ${tags[index]}\n${block}`).join('\n\n'), 8);
+    assert.deepEqual(questions.map(question => question.pack), tags);
+    assert.deepEqual(questions.map(question => question.id), [8, 9, 10, 11, 12]);
+    assert.deepEqual(questions.map(({ pack, ...question }) => question), parseWorkshopText(examples.at(-1), 8));
+
+    questions[0].extra = { description: 'Preserve arbitrary fields' };
+    questions[4].pack = 'Multi\nline';
+    const editorText = serializeWorkshop(questions);
+    assert.match(editorText, /^@pack Places\n@json\n/);
+    const exported = wrapQuestionsWithMetadata(parseWorkshopText(editorText), null, 'Pack');
+    assert.deepEqual(validateQuizFile(JSON.parse(JSON.stringify(exported))), questions);
+});
+
+test('only the first line is a directive and invalid pack tags identify the question', () => {
+    const [question] = parseWorkshopText('Question\n@pack An option\nAnother option\n0\n@pack An explanation');
+    assert.equal(question.pack, undefined);
+    assert.equal(question.options[0], '@pack An option');
+    assert.equal(question.explanation, '@pack An explanation');
+    assert.throws(() => parseWorkshopText('@pack\nQuestion\nb\n1'), /Q1.*sub-quiz name/);
+    assert.throws(() => validateQuizFile([{ ...question, pack: 42 }]), /Q1.*pack must/);
+    assert.throws(() => validateQuizFile([{ ...question, pack: ' ' }]), /Q1.*pack must/);
+    assert.throws(() => parseWorkshopText('@pack A\n@json\n' + JSON.stringify({ ...question, pack: 'B' })), /Q1.*either/);
+});
+
+test('catalog grouping keeps order, includes untagged questions, and leaves singles intact', () => {
+    const [question] = parseWorkshopText('Earth orbits the Sun.\nb\n1');
+    const questions = [
+        question,
+        { ...question, id: 2, pack: ' Space ' },
+        { ...question, id: 3, pack: 'Space' },
+        { ...question, id: 4, pack: 'General' },
+        { ...question, id: 5, pack: 'Physics' }
+    ];
+    assert.equal(getSubQuizzes([question]).size, 0);
+    assert.deepEqual(Array.from(getSubQuizzes(questions), ([name, group]) => [name, group.map(item => item.id)]), [
+        ['General', [1, 4]],
+        ['Space', [2, 3]],
+        ['Physics', [5]]
+    ]);
+    assert.equal(questions[0].pack, undefined);
+    assert.equal(questions[1].pack, ' Space ');
 });

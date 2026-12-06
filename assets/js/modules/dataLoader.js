@@ -41,6 +41,22 @@ export const parseQuizData = (data, fileId) => {
     return { metadata, questions };
 };
 
+const getPackTag = question => typeof question?.pack === 'string' ? question.pack.trim() : '';
+
+export const getSubQuizName = question => getPackTag(question) || 'General';
+
+export const getSubQuizzes = questions => {
+    if (!questions.some(getPackTag)) return new Map();
+
+    const subQuizzes = new Map();
+    for (const question of questions) {
+        const name = getSubQuizName(question);
+        if (!subQuizzes.has(name)) subQuizzes.set(name, []);
+        subQuizzes.get(name).push(question);
+    }
+    return subQuizzes;
+};
+
 export const validateQuizFile = (data) => {
     const questions = data.questions || (Array.isArray(data) ? data : null);
     if (!questions || !Array.isArray(questions) || questions.length === 0) {

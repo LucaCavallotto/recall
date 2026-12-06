@@ -6,6 +6,7 @@ export function validateQuestions(questions) {
         if (!q || typeof q !== 'object') fail('Expected a question object.');
         if (!Number.isInteger(q.id) || q.id < 0) fail('id must be a non-negative integer.');
         if (typeof q.question !== 'string' || !q.question.trim()) fail('Missing question text.');
+        if (q.pack !== undefined && (typeof q.pack !== 'string' || !q.pack.trim())) fail('pack must be a non-empty name.');
         if (!['multiple', 'multiselect', 'boolean', 'open', 'match'].includes(q.type)) fail('Unknown question type.');
         if (q.explanation !== undefined && typeof q.explanation !== 'string') fail('explanation must be text.');
         if (q.type === 'multiple' || q.type === 'multiselect') {
@@ -25,8 +26,18 @@ export function validateQuestions(questions) {
     return questions;
 }
 
-// Imported questions use explicit JSON blocks: no inference, renumbering or loss of fields.
-export const serializeWorkshop = questions => questions.map(q => `@json\n${JSON.stringify(q)}`).join('\n\n');
+export const PACK_DIRECTIVE = /^@pack(?:\s+(.*))?$/;
+
+// Keep explicit JSON blocks for lossless editing. Use a directive where the tag fits on one line.
+export const serializeWorkshop = questions => questions.map(question => {
+    const { pack } = question;
+    if (typeof pack === 'string' && pack && pack === pack.trim() && !/[\r\n\u2028\u2029]/.test(pack)) {
+        const fields = { ...question };
+        delete fields.pack;
+        return `@pack ${pack}\n@json\n${JSON.stringify(fields)}`;
+    }
+    return `@json\n${JSON.stringify(question)}`;
+}).join('\n\n');
 
 export function parseWorkshopText(input, startId = 1) {
     if (!Number.isInteger(startId) || startId < 0) throw new Error('Invalid Starting ID.');
@@ -34,9 +45,22 @@ export function parseWorkshopText(input, startId = 1) {
     const questions = blocks.map((block, i) => {
         const lines = block.split(/\r?\n/).map(l => l.trim());
         const fail = message => { throw new Error(`Q${i + 1}: ${message}`); };
+        const directive = lines[0].match(PACK_DIRECTIVE);
+        const pack = directive?.[1];
+        if (directive) {
+            if (!pack) fail('Add a sub-quiz name after @pack.');
+            lines.shift();
+        }
         if (lines[0] === '@json') {
-            try { return JSON.parse(lines.slice(1).join('\n')); }
+            let question;
+            try { question = JSON.parse(lines.slice(1).join('\n')); }
             catch (e) { fail(`Invalid @json block: ${e.message}`); }
+            if (pack) {
+                if (!question || typeof question !== 'object' || Array.isArray(question)) fail('Expected a question object.');
+                if ('pack' in question) fail('Use either @pack or the JSON pack field.');
+                question.pack = pack;
+            }
+            return question;
         }
         if (lines.length < 2) fail('Incomplete block: add a type marker or options and an answer.');
         const markers = { b: 'boolean', o: 'open', m: 'multiselect', match: 'match' };
@@ -75,6 +99,7 @@ export function parseWorkshopText(input, startId = 1) {
             explanation = rest.slice(idx + 1);
         }
         if (explanation.length) q.explanation = explanation.join('\n');
+        if (pack) q.pack = pack;
         return q;
     });
     return validateQuestions(questions);

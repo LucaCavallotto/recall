@@ -57,11 +57,40 @@
             </div>
         </div>
 
+        <div id="quizPackScreen" class="screen-container hidden">
+            <nav class="inner-navbar">
+                <div class="inner-navbar-left">
+                    <button class="btn btn-icon-back" onclick="quizApp.closePack()" aria-label="Go Back">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M19 12H5M12 19l-7-7 7-7"></path>
+                        </svg>
+                    </button>
+                    <h1 class="inner-page-title" id="quizPackTitle" tabindex="-1"></h1>
+                </div>
+                <button class="btn btn-secondary" onclick="quizApp.editWorkshop()">Edit</button>
+            </nav>
+            <div class="inner-content quiz-pack-content">
+                <section class="shuffle-banner" aria-labelledby="quizPackAllTitle">
+                    <div>
+                        <h2 id="quizPackAllTitle">All Sub-quizzes</h2>
+                        <p id="quizPackSummary"></p>
+                    </div>
+                    <button class="btn btn-primary navbar-action-btn" onclick="quizApp.playPack()">Play All Questions</button>
+                </section>
+                <div class="category-header">
+                    <h2 class="category-title">Sub-quizzes</h2>
+                    <span class="section-line"></span>
+                </div>
+                <div class="subjects-grid" id="quizPackSubQuizzes"></div>
+            </div>
+        </div>
+
         <div id="questionCountScreen" class="screen-container hidden">
             <!-- Inner Navbar -->
             <nav class="inner-navbar">
                 <div class="inner-navbar-left">
-                    <button class="btn btn-icon-back" onclick="goHome()" aria-label="Go Back">
+                    <button class="btn btn-icon-back" onclick="quizApp.leaveSetup()" aria-label="Go Back">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M19 12H5"></path>

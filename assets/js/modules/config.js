@@ -7,6 +7,7 @@ export const CONFIG = {
     },
     SCREENS: {
         HOME: 'homeScreen',
+        PACK: 'quizPackScreen',
         COUNT: 'questionCountScreen',
         QUIZ: 'quizScreen',
         RESULTS: 'resultsScreen',

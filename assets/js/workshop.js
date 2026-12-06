@@ -1,4 +1,5 @@
-import { parseWorkshopText, validateQuestions } from './modules/workshopFormat.js';
+import { PACK_DIRECTIVE, parseWorkshopText, validateQuestions } from './modules/workshopFormat.js';
+import { getSubQuizName, getSubQuizzes, validateQuizFile } from './modules/dataLoader.js';
 import { CONFIG } from './modules/config.js';
 import { getInitialWorkshopState } from './modules/state.js';
 import { checkNonLinearIds, reverseGenerate, wrapQuestionsWithMetadata } from './modules/utils.js';
@@ -121,7 +122,7 @@ const WorkshopManager = (() => {
         });
 
         state.lastSavedMetadata = JSON.stringify(state.metadata);
-        state.lastSavedJSON = JSON.stringify(state.currentQuestions);
+        state.lastSavedQuestions = reverseGenerate(state.currentQuestions);
         state.lastSavedFileName = filenameInput ? filenameInput.value.trim() : null;
         state.lastSavedStartId = document.getElementById('workshopStartId')?.value || '1';
         updateSaveButtonState(state.currentQuestions);
@@ -278,15 +279,15 @@ const WorkshopManager = (() => {
 
     const updateSaveButtonState = (questions) => {
         if (!saveBtn) return;
-        const currentJSON = JSON.stringify(questions);
+        const currentQuestions = reverseGenerate(questions);
         const currentFileName = filenameInput ? filenameInput.value.trim() : null;
         const currentStartId = document.getElementById('workshopStartId')?.value || '1';
 
-        const isJSONDirty = currentJSON !== state.lastSavedJSON;
+        const areQuestionsDirty = currentQuestions !== state.lastSavedQuestions;
         const isFileNameDirty = currentFileName !== state.lastSavedFileName;
         const isStartIdDirty = currentStartId !== state.lastSavedStartId;
 
-        const isDirty = isJSONDirty || isFileNameDirty || isStartIdDirty || JSON.stringify(state.metadata) !== state.lastSavedMetadata;
+        const isDirty = areQuestionsDirty || isFileNameDirty || isStartIdDirty || JSON.stringify(state.metadata) !== state.lastSavedMetadata;
         const disabled = !isDirty || currentErrors.length > 0 || !questions.length;
         saveBtn.disabled = disabled;
         saveBtn.classList.toggle('btn-tool-disabled', disabled);
@@ -323,6 +324,11 @@ const WorkshopManager = (() => {
         };
 
         const getHint = (blockLines, cursorIndexInBlock) => {
+            if (PACK_DIRECTIVE.test(blockLines[0]?.trim())) {
+                if (cursorIndexInBlock === 0) return { icon: '📁', label: '@pack followed by the sub-quiz name', cls: '' };
+                blockLines = blockLines.slice(1);
+                cursorIndexInBlock--;
+            }
             if (blockLines[0]?.trim() === '@json') return { icon: '📝', label: 'Lossless question JSON; keep all fields. Use JSON view for indented editing.', cls: '' };
             const trimmed = (i) => (blockLines[i] !== undefined ? blockLines[i].trim() : '');
             const isBoolean = trimmed(1).toLowerCase() === 'b';
@@ -461,16 +467,12 @@ const WorkshopManager = (() => {
         state.metadata = null;
         state.originalFileName = null;
         state.currentFileHandle = null;
-        state.lastSavedJSON = null;
+        state.lastSavedQuestions = null;
         state.lastSavedFileName = null;
         state.lastSavedStartId = '1';
         const alertContainer = document.getElementById('workshop-alert-container');
         if (alertContainer) alertContainer.innerHTML = '';
         state.alertDismissed = false;
-        if (window.quizApp && window.quizApp.state.currentSubject) {
-            window.quizApp.state.currentSubject.fileHandle = null;
-            window.quizApp.state.currentSubject.originalFileName = null;
-        }
         SmartSuggestion.update();
     };
 
@@ -521,12 +523,15 @@ const WorkshopManager = (() => {
         renderPreview(state.currentQuestions);
     };
 
+    const getReorderStartId = () => {
+        const value = document.getElementById('workshopStartId')?.valueAsNumber;
+        return Number.isInteger(value) && value >= 0 ? value : 1;
+    };
+
     const renderPreview = (questions) => {
         const alertContainer = document.getElementById('workshop-alert-container');
         if (questions && questions.length > 0) {
-            const startIdEl = document.getElementById('workshopStartId');
-            const startId = startIdEl ? parseInt(startIdEl.value) || 1 : 1;
-            const isNonLinear = checkNonLinearIds(questions, startId);
+            const isNonLinear = checkNonLinearIds(questions, getReorderStartId());
             if (alertContainer) {
                 if (state.alertDismissed || !isNonLinear) alertContainer.innerHTML = '';
                 else if (isNonLinear && !alertContainer.querySelector('.reorder-alert')) showReorderSuggestion();
@@ -551,8 +556,12 @@ const WorkshopManager = (() => {
         previewPlaceholder.classList.add('hidden');
         if (jsonContainer) jsonContainer.classList.add('hidden');
         previewContent.classList.remove('hidden');
+        const isPack = getSubQuizzes(questions).size > 0;
+        const packBadge = document.createElement('span');
+        packBadge.className = 'workshop-pack-badge';
         let html = '';
         questions.forEach((q, idx) => {
+            if (isPack) packBadge.textContent = getSubQuizName(q);
             let optionsHtml = '';
             if (q.type === 'multiple') {
                 q.options.forEach((opt, i) => {
@@ -586,6 +595,7 @@ const WorkshopManager = (() => {
             let expHtml = q.explanation ? `<div class="callout" style="margin-top: 12px; font-size: 0.85rem;"><span class="callout-icon">💡</span>${q.explanation}</div>` : '';
             html += `<div class="question-card workshop-preview-card" style="margin-bottom: 24px; transform: none; box-shadow: var(--shadow-sm);">
                 <div class="question-meta" style="margin-bottom: 12px;"><span class="q-number">Preview Item ${idx + 1}</span><span class="q-id">ID <span class="id-val">${q.id}</span></span></div>
+                ${isPack ? packBadge.outerHTML : ''}
                 <h2 class="question-text" style="font-size: 1.1rem; margin-bottom: 16px;">${q.question}</h2>
                 <div class="answer-options">${optionsHtml}</div>${expHtml}</div>`;
         });
@@ -598,14 +608,12 @@ const WorkshopManager = (() => {
         if (state.currentQuestions.length === 0) return;
         const inputName = filenameInput ? filenameInput.value.trim() : "";
         const fileName = inputName || "Workshop Quiz";
-        window.quizApp.state.currentSubject = { id: 'workshop', name: fileName, icon: '🛠️', color: '#8b5cf6', bg: '#f3e8ff', lang: 'EN', ...(state.metadata || {}), fileHandle: state.currentFileHandle, originalFileName: state.originalFileName };
-        window.quizApp.state.flaggedQuestions.clear();
-        document.getElementById('selectedSubjectTitle').textContent = fileName;
-        document.getElementById('quizSubjectTitle').textContent = fileName;
-        window.quizApp.state.allQuestions = state.currentQuestions;
-        window.quizApp.state.questions = [...state.currentQuestions];
-        window.quizApp.setupSlider();
-        window.quizApp.showScreen('questionCountScreen');
+        const subject = {
+            id: 'workshop', icon: '🛠️', color: '#8b5cf6', bg: '#f3e8ff', lang: 'EN',
+            ...state.metadata, name: fileName,
+            fileHandle: state.currentFileHandle, originalFileName: state.originalFileName
+        };
+        window.quizApp.openQuiz(subject, state.currentQuestions, { returnScreen: CONFIG.SCREENS.WORKSHOP });
     };
 
     const copyJSON = async () => {
@@ -624,49 +632,40 @@ const WorkshopManager = (() => {
         if (!fileName.toLowerCase().endsWith('.json')) fileName += '.json';
         const a = document.createElement("a"); a.href = dataStr; a.download = fileName; document.body.appendChild(a); a.click(); document.body.removeChild(a);
         state.lastSavedMetadata = JSON.stringify(state.metadata);
-        state.lastSavedJSON = JSON.stringify(state.currentQuestions);
+        state.lastSavedQuestions = reverseGenerate(state.currentQuestions);
         state.lastSavedFileName = filenameInput ? filenameInput.value.trim() : null;
         state.lastSavedStartId = document.getElementById('workshopStartId')?.value || '1';
         updateSaveButtonState(state.currentQuestions);
         showStatus(statusPreviewEl, 'Download started!', 'success');
     };
 
-    const handleFileDrop = (file, handle = null) => {
+    const handleFileDrop = async (file, handle = null) => {
+        const workshopScreen = document.getElementById(CONFIG.SCREENS.WORKSHOP);
+        const isWorkshopVisible = workshopScreen && !workshopScreen.classList.contains('hidden');
         if (!file.name.toLowerCase().endsWith('.json')) {
-            const workshopScreen = document.getElementById('workshopScreen');
-            const isWorkshopVisible = workshopScreen && !workshopScreen.classList.contains('hidden');
             const msg = 'Rejected: Only .json files are admitted.';
             if (isWorkshopVisible) showStatus(statusPreviewEl, msg, 'error'); else alert(msg);
             return;
         }
-        const reader = new FileReader();
-        reader.onload = (e) => {
-            try {
-                const content = (e.target.result || "").trim();
-                if (!content) throw new Error("File is empty.");
+        try {
+            if (isWorkshopVisible) {
+                const content = (await file.text()).trim();
+                if (!content) throw new Error('File is empty.');
                 const parsed = JSON.parse(content);
-                const questions = parsed.questions || (Array.isArray(parsed) ? parsed : null);
-                if (!questions || !Array.isArray(questions)) throw new Error("File content must be a JSON array of questions or an object with a 'questions' array.");
-                validateQuestions(questions);
-                const metadata = parsed.metadata || null;
-                const workshopScreen = document.getElementById('workshopScreen');
-                const isWorkshopVisible = workshopScreen && !workshopScreen.classList.contains('hidden');
-                if (isWorkshopVisible) { loadQuestions(questions, file.name, handle, metadata); showStatus(statusPreviewEl, `File "${file.name}" opened in Workshop!`, 'success'); }
-                else if (window.quizApp) {
-                    const fileName = file.name.replace(/\.[^/.]+$/, "");
-                    window.quizApp.state.allQuestions = questions; window.quizApp.state.questions = [...questions];
-                    window.quizApp.state.currentSubject = metadata || { id: 'dropped', name: fileName, icon: '📂', color: '#6366f1', bg: '#eef2ff', lang: 'EN', originalFileName: fileName, fileHandle: handle };
-                    window.quizApp.setupSlider(); window.quizApp.showScreen('questionCountScreen');
-                }
-            } catch (err) { alert(`Invalid File Content: ${err.message}`); }
-        };
-        reader.readAsText(file);
+                loadQuestions(validateQuizFile(parsed), file.name, handle, parsed.metadata ?? null);
+                const name = file.name.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+                showStatus(statusPreviewEl, `File "${name}" opened in Workshop!`, 'success');
+            } else if (window.quizApp) {
+                await window.quizApp.openQuizFile(file, handle);
+            }
+        } catch (err) {
+            alert(`Invalid File Content: ${err.message}`);
+        }
     };
 
     const reorderIds = () => {
         if (!state.currentQuestions || state.currentQuestions.length === 0) return;
-        const startIdEl = document.getElementById('workshopStartId');
-        const startId = startIdEl ? parseInt(startIdEl.value) || 1 : 1;
+        const startId = getReorderStartId();
         state.currentQuestions = state.currentQuestions.map((q, idx) => ({ ...q, id: startId + idx }));
         state.alertDismissed = false;
         if (editorInput && !state.isJsonView) {
@@ -693,16 +692,12 @@ const WorkshopManager = (() => {
         currentErrors = []; state.alertDismissed = false;
         const displayName = (metadata && metadata.name) ? metadata.name : (fileName ? fileName.replace(/\.[^/.]+$/, "") : "Untitled Quiz");
         state.lastSavedMetadata = JSON.stringify(state.metadata);
-        state.lastSavedJSON = JSON.stringify(state.currentQuestions);
+        state.lastSavedQuestions = reverseGenerate(state.currentQuestions);
         state.lastSavedFileName = displayName; state.lastSavedStartId = document.getElementById('workshopStartId')?.value || '1';
         state.originalFileName = displayName; state.currentFileHandle = fileHandle;
         if (filenameInput) filenameInput.value = displayName || '';
         if (editorInput) { editorInput.value = reverseGenerate(state.currentQuestions); buildGutter(editorInput.value.split('\n').length, getActiveLine()); SmartSuggestion.update(); }
         renderPreview(state.currentQuestions); toggleActionButtons([playBtn, copyBtn], true);
-        if (window.quizApp && window.quizApp.state.currentSubject) {
-            window.quizApp.state.allQuestions = state.currentQuestions; window.quizApp.state.questions = [...state.currentQuestions];
-            window.quizApp.state.currentSubject.fileHandle = fileHandle; window.quizApp.state.currentSubject.originalFileName = state.originalFileName;
-        }
     };
 
     const saveJSON = async () => {
@@ -714,7 +709,6 @@ const WorkshopManager = (() => {
                 let suggestedName = (state.originalFileName || "untitled_quiz");
                 if (!suggestedName.toLowerCase().endsWith('.json')) suggestedName += '.json';
                 state.currentFileHandle = await window.showSaveFilePicker({ suggestedName: suggestedName, types: [{ description: 'JSON Files', accept: { 'application/json': ['.json'] } }] });
-                if (window.quizApp && window.quizApp.state.currentSubject) { window.quizApp.state.currentSubject.fileHandle = state.currentFileHandle; window.quizApp.state.currentSubject.originalFileName = state.currentFileHandle.name; }
             } catch (err) { if (err.name === 'AbortError') return; }
         }
         if (state.currentFileHandle) {
@@ -723,7 +717,7 @@ const WorkshopManager = (() => {
                 const jsonString = JSON.stringify(payload, null, 2);
                 const writable = await state.currentFileHandle.createWritable(); await writable.write(jsonString); await writable.close();
                 state.lastSavedMetadata = JSON.stringify(state.metadata);
-                state.lastSavedJSON = JSON.stringify(state.currentQuestions); state.lastSavedFileName = filenameInput ? filenameInput.value.trim() : null;
+                state.lastSavedQuestions = reverseGenerate(state.currentQuestions); state.lastSavedFileName = filenameInput ? filenameInput.value.trim() : null;
                 state.lastSavedStartId = document.getElementById('workshopStartId')?.value || '1'; updateSaveButtonState(state.currentQuestions);
                 showStatus(statusPreviewEl, 'File saved successfully!', 'success');
             } catch (err) { showStatus(statusPreviewEl, `Failed to save: ${err.message}`, 'error'); }

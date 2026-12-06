@@ -255,6 +255,20 @@
     overflow-y: auto;
 }
 
+.workshop-pack-badge {
+    display: inline-block;
+    max-width: 100%;
+    margin-bottom: 12px;
+    padding: 3px 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-s);
+    background: var(--bg-body);
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
 .preview-placeholder {
     display: flex;
     flex-direction: column;

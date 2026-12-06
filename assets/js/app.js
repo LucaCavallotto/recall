@@ -1,8 +1,8 @@
 import { CONFIG } from './modules/config.js';
 import { getInitialAppState } from './modules/state.js';
 import { shuffleArray, formatTime } from './modules/utils.js';
-import { fetchManifest, fetchQuiz, parseQuizData, validateQuizFile } from './modules/dataLoader.js';
-import { showScreen, renderSubjectCard, updateProgressBar } from './modules/ui.js';
+import { fetchManifest, fetchQuiz, getSubQuizName, getSubQuizzes, parseQuizData, validateQuizFile } from './modules/dataLoader.js';
+import { formatQuestionCount, formatSubQuizCount, showScreen, renderSubjectCard, updateProgressBar } from './modules/ui.js';
 import { setupNavigationProtection, initGrillResizer, setupKeyboardSupport } from './modules/events.js';
 
 /**
@@ -12,6 +12,7 @@ class QuizApp {
     constructor() {
         this.state = getInitialAppState();
         this.catalogQuestions = new Map();
+        this.activePack = null;
         this.init();
     }
 
@@ -166,6 +167,7 @@ class QuizApp {
      * Workshop Navigation
      */
     openWorkshop() {
+        this.activePack = null;
         this.showScreen(CONFIG.SCREENS.WORKSHOP);
         if (window.WorkshopManager) {
             window.WorkshopManager.init();
@@ -173,17 +175,15 @@ class QuizApp {
     }
 
     editWorkshop() {
-        if (!this.state.allQuestions || this.state.allQuestions.length === 0) return;
+        const questions = this.activePack?.questions ?? this.state.allQuestions;
+        const subject = this.activePack?.subject ?? this.state.currentSubject;
+        if (!questions.length || !window.WorkshopManager) return;
         this.showScreen(CONFIG.SCREENS.WORKSHOP);
-        if (window.WorkshopManager) {
-            window.WorkshopManager.init();
-            window.WorkshopManager.loadQuestions(
-                this.state.allQuestions,
-                this.state.currentSubject.originalFileName,
-                this.state.currentSubject.fileHandle,
-                Object.fromEntries(Object.entries(this.state.currentSubject).filter(([key]) => !['fileHandle', 'originalFileName'].includes(key)))
-            );
-        }
+        if (this.activePack?.returnScreen === CONFIG.SCREENS.WORKSHOP) return;
+
+        const { originalFileName, fileHandle, ...metadata } = subject;
+        window.WorkshopManager.init();
+        window.WorkshopManager.loadQuestions(questions, originalFileName, fileHandle, metadata);
     }
 
     attemptCloseWorkshop() {
@@ -226,7 +226,8 @@ class QuizApp {
                 return;
             }
 
-            this.catalogQuestions.set(fileId, { metadata, questions });
+            const subQuizzes = getSubQuizzes(questions);
+            this.catalogQuestions.set(fileId, { metadata, questions, subQuizzes });
             if (!this.state.subjects.find(subject => subject.id === metadata.id)) {
                 this.state.subjects.push(metadata);
             }
@@ -251,7 +252,7 @@ class QuizApp {
 
             // Keep the manifest order even when downloads finish out of order.
             const nextCard = Array.from(grid.children).find(card => Number(card.dataset.catalogIndex) > index);
-            const card = renderSubjectCard(grid, metadata, questions.length, () => this.selectSubject(metadata.id, fileId));
+            const card = renderSubjectCard(grid, metadata, questions.length, () => this.selectSubject(metadata.id, fileId), subQuizzes.size);
             card.dataset.catalogIndex = index;
             if (nextCard) grid.insertBefore(card, nextCard);
 
@@ -284,43 +285,86 @@ class QuizApp {
         const questions = [];
         for (const [fileId, quiz] of this.catalogQuestions) {
             for (const original of quiz.questions) {
-                const question = structuredClone(original);
+                const question = { ...original };
                 delete question._shuffledOptions;
-                question.origin = { quiz_id: fileId, quiz_name: quiz.metadata.name, question_id: original.id, language: quiz.metadata.language || quiz.metadata.lang || 'EN' };
+                question.origin = {
+                    quiz_id: fileId,
+                    quiz_name: quiz.metadata.name,
+                    question_id: original.id,
+                    language: quiz.metadata.language || quiz.metadata.lang || 'EN'
+                };
+                if (quiz.subQuizzes.size) question.origin.sub_quiz_name = getSubQuizName(original);
                 question.id = questions.length + 1;
                 questions.push(question);
             }
         }
-        this.state.currentSubject = { id: 'shuffle', name: 'Shuffle', icon: '🔀', language: 'EN', lang: 'EN', category: 'Mixed' };
-        this.state.allQuestions = questions;
-        this.state.questions = [...questions];
+        this.activePack = null;
+        this.prepareQuiz({ id: 'shuffle', name: 'Shuffle', icon: '🔀', language: 'EN', lang: 'EN', category: 'Mixed' }, questions);
+    }
+
+    prepareQuiz(subject, questions, title = subject.name) {
+        this.state.currentSubject = { ...subject };
+        this.state.allQuestions = structuredClone(questions);
+        this.state.questions = [...this.state.allQuestions];
         this.state.flaggedQuestions.clear();
-        document.getElementById(CONFIG.SELECTORS.SELECTED_SUBJECT_TITLE).textContent = 'Shuffle';
-        document.getElementById(CONFIG.SELECTORS.QUIZ_SUBJECT_TITLE).textContent = 'Shuffle';
+        document.getElementById(CONFIG.SELECTORS.SELECTED_SUBJECT_TITLE).textContent = title;
+        document.getElementById(CONFIG.SELECTORS.QUIZ_SUBJECT_TITLE).textContent = title;
         this.setupSlider();
         this.showScreen(CONFIG.SCREENS.COUNT);
     }
 
-    async selectSubject(subjectId, fileId = subjectId) {
-        this.state.currentSubject = this.state.subjects.find(s => s.id === subjectId);
-        if (this.state.currentSubject) {
-            this.state.currentSubject.originalFileName = this.state.currentSubject.name;
+    openQuiz(subject, questions, { subQuizzes = getSubQuizzes(questions), returnScreen = CONFIG.SCREENS.HOME } = {}) {
+        this.activePack = null;
+        if (!subQuizzes.size) {
+            this.prepareQuiz(subject, questions);
+            return;
         }
-        this.state.flaggedQuestions.clear();
 
-        // Update Titles
-        document.getElementById(CONFIG.SELECTORS.SELECTED_SUBJECT_TITLE).textContent = this.state.currentSubject.name;
-        document.getElementById(CONFIG.SELECTORS.QUIZ_SUBJECT_TITLE).textContent = this.state.currentSubject.name;
+        this.activePack = { subject, questions, subQuizzes, returnScreen };
+        document.getElementById('quizPackTitle').textContent = subject.name;
+        document.getElementById('quizPackSummary').textContent = `${formatSubQuizCount(subQuizzes.size)} · ${formatQuestionCount(questions.length)}`;
+        const grid = document.getElementById('quizPackSubQuizzes');
+        grid.replaceChildren();
+        for (const [name, group] of subQuizzes) {
+            renderSubjectCard(grid, { ...subject, name, icon: '📝' }, group.length, () => this.playPack(name));
+        }
+        this.showPack();
+    }
 
+    showPack() {
+        this.showScreen(CONFIG.SCREENS.PACK);
+        document.getElementById('quizPackTitle').focus();
+    }
+
+    playPack(name) {
+        const { subject, questions, subQuizzes } = this.activePack;
+        if (name === undefined) {
+            this.prepareQuiz(subject, questions);
+        } else {
+            this.prepareQuiz(subject, subQuizzes.get(name), `${subject.name} › ${name}`);
+        }
+    }
+
+    leaveSetup() {
+        if (this.activePack) this.showPack();
+        else this.showScreen(CONFIG.SCREENS.HOME);
+    }
+
+    closePack() {
+        const returnScreen = this.activePack.returnScreen;
+        this.activePack = null;
+        this.showScreen(returnScreen);
+    }
+
+    async selectSubject(subjectId, fileId = subjectId) {
         try {
-            const data = this.catalogQuestions.get(fileId) ?? await fetchQuiz(fileId);
+            const data = this.catalogQuestions.get(fileId)
+                ?? Array.from(this.catalogQuestions.values()).find(quiz => quiz.metadata.id === subjectId)
+                ?? await fetchQuiz(fileId);
             if (!data) throw new Error('Failed to load questions');
 
-            const { questions } = parseQuizData(data, fileId);
-            this.state.allQuestions = structuredClone(questions);
-            this.state.questions = [...this.state.allQuestions];
-            this.setupSlider();
-            this.showScreen(CONFIG.SCREENS.COUNT);
+            const { metadata, questions } = parseQuizData(data, fileId);
+            this.openQuiz({ ...metadata, originalFileName: metadata.name }, questions, { subQuizzes: data.subQuizzes });
         } catch (error) {
             console.error('Error selecting subject:', error);
             alert('Failed to load questions for this subject.');
@@ -342,36 +386,7 @@ class QuizApp {
                 multiple: false
             });
 
-            const file = await handle.getFile();
-            const content = (await file.text()).trim();
-            if (!content) throw new Error("The selected file is empty.");
-
-            const data = JSON.parse(content);
-            const questions = validateQuizFile(data);
-            const metadata = data.metadata || null;
-
-            const fileName = (metadata && metadata.name) ? metadata.name : file.name.replace(/\.[^/.]+$/, "");
-            this.state.currentSubject = metadata || {
-                id: 'local',
-                name: fileName,
-                icon: '📁',
-                color: '#3b82f6',
-                bg: '#eff6ff',
-                lang: 'EN',
-                originalFileName: fileName,
-                fileHandle: handle
-            };
-
-            this.state.currentSubject = { ...this.state.currentSubject, originalFileName: file.name, fileHandle: handle };
-            this.state.flaggedQuestions.clear();
-            document.getElementById(CONFIG.SELECTORS.SELECTED_SUBJECT_TITLE).textContent = fileName;
-            document.getElementById(CONFIG.SELECTORS.QUIZ_SUBJECT_TITLE).textContent = fileName;
-
-            this.state.allQuestions = questions;
-            this.state.questions = [...questions];
-
-            this.setupSlider();
-            this.showScreen(CONFIG.SCREENS.COUNT);
+            await this.openQuizFile(await handle.getFile(), handle);
 
         } catch (err) {
             if (err.name === 'AbortError') return;
@@ -380,50 +395,27 @@ class QuizApp {
         }
     }
 
-    handleLocalQuizUpload(event) {
-        const file = event.target.files[0];
+    async handleLocalQuizUpload(event) {
+        const input = event.target;
+        const file = input.files[0];
         if (!file) return;
+        input.value = '';
+        try {
+            await this.openQuizFile(file);
+        } catch (err) {
+            console.error("Local Quiz Upload Error:", err);
+            alert("Invalid Quiz File: " + err.message);
+        }
+    }
 
-        const reader = new FileReader();
-        reader.onload = (e) => {
-            try {
-                const content = (e.target.result || "").trim();
-                if (!content) throw new Error("File is empty.");
-                const data = JSON.parse(content);
-
-                const questions = validateQuizFile(data);
-                const metadata = data.metadata || null;
-
-                event.target.value = '';
-
-                const fileName = (metadata && metadata.name) ? metadata.name : file.name.replace(/\.[^/.]+$/, "");
-                this.state.currentSubject = metadata || {
-                    id: 'local',
-                    name: fileName,
-                    icon: '📁',
-                    color: '#3b82f6',
-                    bg: '#eff6ff',
-                    lang: 'EN',
-                    originalFileName: file.name
-                };
-
-                this.state.flaggedQuestions.clear();
-                document.getElementById(CONFIG.SELECTORS.SELECTED_SUBJECT_TITLE).textContent = fileName;
-                document.getElementById(CONFIG.SELECTORS.QUIZ_SUBJECT_TITLE).textContent = fileName;
-
-                this.state.allQuestions = questions;
-                this.state.questions = [...questions];
-
-                this.setupSlider();
-                this.showScreen(CONFIG.SCREENS.COUNT);
-
-            } catch (err) {
-                console.error("Local Quiz Upload Error:", err);
-                alert("Invalid Quiz File: " + err.message);
-                event.target.value = '';
-            }
-        };
-        reader.readAsText(file);
+    async openQuizFile(file, fileHandle = null) {
+        const content = (await file.text()).trim();
+        if (!content) throw new Error('The selected file is empty.');
+        const data = JSON.parse(content);
+        const questions = validateQuizFile(data);
+        const name = data.metadata?.name || file.name.replace(/\.[^/.]+$/, '');
+        const subject = data.metadata ?? { id: 'local', icon: '📁', color: '#3b82f6', bg: '#eff6ff', lang: 'EN' };
+        this.openQuiz({ ...subject, name, fileHandle, originalFileName: file.name }, questions);
     }
 
     setupSlider() {
@@ -713,7 +705,9 @@ class QuizApp {
         if (question.origin) {
             const origin = document.createElement('div');
             origin.className = 'question-origin';
-            origin.textContent = question.origin.quiz_name;
+            origin.textContent = question.origin.sub_quiz_name
+                ? `${question.origin.quiz_name} › ${question.origin.sub_quiz_name}`
+                : question.origin.quiz_name;
             document.getElementById(CONFIG.SELECTORS.QUESTION_TEXT).prepend(origin);
         }
 

@@ -208,12 +208,22 @@
     align-items: stretch;
 }
 
+#homeScreen .subjects-grid {
+    grid-auto-rows: 1fr;
+}
+
+#homeScreen .subject-card {
+    gap: 10px;
+    padding-inline: 16px;
+}
+
 /* ================================================
    INNER SCREENS  (Setup & Results)
    ================================================ */
 
 /* Full-viewport flex columns */
 #questionCountScreen,
+#quizPackScreen,
 #resultsScreen {
     min-height: 100dvh;
     display: flex;
@@ -286,6 +296,15 @@
     width: 100%;
     display: flex;
     flex-direction: column;
+}
+
+.quiz-pack-content {
+    max-width: 1024px;
+    margin-inline: auto;
+}
+
+.quiz-pack-content .card-title {
+    overflow-wrap: anywhere;
 }
 
 /* ==========================

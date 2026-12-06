@@ -12,12 +12,17 @@ export const showScreen = (screenId) => {
     if (target) target.classList.remove('hidden');
 };
 
-export const renderSubjectCard = (container, subject, count, onClick) => {
-    const icon = subject.icon || '📝';
+export const formatQuestionCount = count => `${count} ${count === 1 ? 'Question' : 'Questions'}`;
+
+export const formatSubQuizCount = count => `${count} ${count === 1 ? 'Sub-quiz' : 'Sub-quizzes'}`;
+
+export const renderSubjectCard = (container, subject, count, onClick, subQuizCount = 0) => {
+    const icon = subQuizCount ? '📁' : subject.icon || '📝';
     const color = subject.color || '#6b7280';
     const bg = subject.bg || '#f3f4f6';
 
-    const card = document.createElement('div');
+    const card = document.createElement('button');
+    card.type = 'button';
     card.className = 'subject-card';
     card.style.setProperty('--card-color', color);
     card.style.setProperty('--card-bg-light', bg);
@@ -25,13 +30,19 @@ export const renderSubjectCard = (container, subject, count, onClick) => {
     card.onclick = onClick;
 
     card.innerHTML = `
-        <div class="card-icon">${icon}</div>
-        <div class="card-content">
-            <h3 class="card-title">${subject.name}</h3>
-            <div class="card-stats"><span>${count} Questions</span></div>
-        </div>
-        <div class="card-action">→</div>
+        <span class="card-icon" aria-hidden="true"></span>
+        <span class="card-content">
+            <span class="card-title"></span>
+            <span class="card-stats"></span>
+        </span>
+        <span class="card-action" aria-hidden="true">→</span>
     `;
+    card.querySelector('.card-icon').textContent = icon;
+    card.querySelector('.card-title').textContent = subject.name;
+    card.querySelector('.card-stats').textContent = subQuizCount
+        ? `${subQuizCount} ${subQuizCount === 1 ? 'Quiz' : 'Quizzes'}`
+        : formatQuestionCount(count);
+    if (subQuizCount) card.classList.add('subject-card-pack');
     container.appendChild(card);
     return card;
 };

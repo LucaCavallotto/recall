@@ -42,7 +42,7 @@ export const getInitialWorkshopState = () => ({
     alertDismissed: false,
     originalFileName: null,
     currentFileHandle: null,
-    lastSavedJSON: null,
+    lastSavedQuestions: null,
     lastSavedFileName: null,
     lastSavedStartId: null
 });

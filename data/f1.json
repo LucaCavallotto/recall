@@ -14,6 +14,7 @@
       "id": 1950,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1950?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Luigi Fagioli",
         "Louis Rosier",
@@ -31,6 +32,7 @@
       "id": 1951,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1951?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Nino Farina",
         "Juan Manuel Fangio",
@@ -48,6 +50,7 @@
       "id": 118,
       "type": "multiple",
       "question": "Chi regalò alla Ferrari la prima vittoria in un GP valido per il mondiale, a Silverstone nel 1951?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Juan Manuel Fangio",
         "Luigi Villoresi",
@@ -64,6 +67,7 @@
       "id": 155,
       "type": "multiple",
       "question": "Con chi Juan Manuel Fangio condivise la vittoria del GP di Francia 1951 dopo uno scambio di vetture?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "José Froilán González",
         "Luigi Fagioli",
@@ -81,6 +85,7 @@
       "id": 1952,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1952?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Alberto Ascari",
         "Nino Farina",
@@ -98,6 +103,7 @@
       "id": 119,
       "type": "multiple",
       "question": "Con quale regolamento tecnico si disputarono i GP europei del mondiale piloti nel 1952 e 1953?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Formula Junior",
         "Formula 2",
@@ -115,6 +121,7 @@
       "id": 1953,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1953?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Juan Manuel Fangio",
         "Nino Farina",
@@ -132,6 +139,7 @@
       "id": 1954,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1954?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Mike Hawthorn",
         "Maurice Trintignant",
@@ -149,6 +157,7 @@
       "id": 120,
       "type": "multiple",
       "question": "Con quali due marche Fangio vinse gare valide per il mondiale nella stagione del titolo 1954?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Maserati e Mercedes-Benz",
         "Alfa Romeo e Ferrari",
@@ -166,6 +175,7 @@
       "id": 1955,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1955?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Maurice Trintignant",
         "Juan Manuel Fangio",
@@ -183,6 +193,7 @@
       "id": 1956,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1956?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Juan Manuel Fangio",
         "Stirling Moss",
@@ -200,6 +211,7 @@
       "id": 156,
       "type": "multiple",
       "question": "Chi cedette la propria Ferrari a Fangio durante il GP d’Italia 1956, aiutandolo a conquistare il mondiale?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Peter Collins",
         "Eugenio Castellotti",
@@ -217,6 +229,7 @@
       "id": 1957,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1957?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Stirling Moss",
         "Luigi Musso",
@@ -234,6 +247,7 @@
       "id": 121,
       "type": "multiple",
       "question": "Nel GP di Germania 1957, con quale vettura Fangio rimontò le Ferrari dopo una sosta problematica?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Mercedes W196",
         "Ferrari D50",
@@ -250,6 +264,7 @@
       "id": 157,
       "type": "multiple",
       "question": "Quale circuito usato nel mondiale 1957 superava i 25 km per giro, risultando più lungo anche della Nordschleife?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Spa-Francorchamps",
         "Reims-Gueux",
@@ -267,6 +282,7 @@
       "id": 1958,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1958?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Tony Brooks",
         "Roy Salvadori",
@@ -284,6 +300,7 @@
       "id": 122,
       "type": "multiple",
       "question": "Quale vettura portò Moss alla vittoria in Argentina nel 1958, prima affermazione iridata di un motore posteriore?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Ferrari Dino 246",
         "Maserati 250F",
@@ -300,6 +317,7 @@
       "id": 123,
       "type": "multiple",
       "question": "Chi intervenne in difesa di Hawthorn dopo il GP del Portogallo 1958, aiutandolo a conservare punti poi decisivi?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Jack Brabham",
         "Stirling Moss",
@@ -316,6 +334,7 @@
       "id": 124,
       "type": "multiple",
       "question": "Quale scuderia conquistò nel 1958 la prima Coppa Costruttori di Formula 1?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Vanwall",
         "Ferrari",
@@ -332,6 +351,7 @@
       "id": 158,
       "type": "multiple",
       "question": "Chi divenne la prima donna a prendere il via in un GP del mondiale, in Belgio nel 1958?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Divina Galica",
         "Desiré Wilson",
@@ -348,6 +368,7 @@
       "id": 1959,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1959?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Phil Hill",
         "Jack Brabham",
@@ -365,6 +386,7 @@
       "id": 125,
       "type": "multiple",
       "question": "In quale circuito Brabham spinse la sua Cooper al traguardo nel finale del mondiale 1959?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Watkins Glen",
         "Riverside",
@@ -381,6 +403,7 @@
       "id": 1960,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1960?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Jack Brabham",
         "Bruce McLaren",
@@ -398,6 +421,7 @@
       "id": 1961,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1961?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Wolfgang von Trips",
         "Stirling Moss",
@@ -415,6 +439,7 @@
       "id": 72,
       "type": "multiple",
       "question": "Quale fu l’ultima edizione del GP d’Italia iridato a utilizzare anche la sopraelevata di Monza?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "1961",
         "1956",
@@ -431,6 +456,7 @@
       "id": 159,
       "type": "multiple",
       "question": "Con quale vettura privata Stirling Moss batté le più potenti Ferrari 156 nel GP di Monaco 1961?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Porsche 718",
         "Lotus 18",
@@ -447,6 +473,7 @@
       "id": 160,
       "type": "multiple",
       "question": "Chi vinse il GP di Francia 1961 alla sua prima partecipazione a una gara del mondiale piloti?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Giancarlo Baghetti",
         "Lorenzo Bandini",
@@ -463,6 +490,7 @@
       "id": 1962,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1962?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Bruce McLaren",
         "John Surtees",
@@ -480,6 +508,7 @@
       "id": 126,
       "type": "multiple",
       "question": "Quale soluzione strutturale distingueva la Lotus 25 del 1962 dai tradizionali telai tubolari?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Un telaio a sei ruote",
         "Il motore montato anteriormente",
@@ -496,6 +525,7 @@
       "id": 161,
       "type": "multiple",
       "question": "Quale costruttore vinse il GP di Francia 1962 a Rouen con Dan Gurney e la monoposto 804?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Brabham",
         "Lotus",
@@ -512,6 +542,7 @@
       "id": 1963,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1963?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "John Surtees",
         "Jim Clark",
@@ -529,6 +560,7 @@
       "id": 1964,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1964?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "John Surtees",
         "Graham Hill",
@@ -546,6 +578,7 @@
       "id": 127,
       "type": "multiple",
       "question": "Quale campione F1 del 1964 aveva già conquistato titoli mondiali nel motociclismo?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Dan Gurney",
         "John Surtees",
@@ -562,6 +595,7 @@
       "id": 1965,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1965?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Graham Hill",
         "Jackie Stewart",
@@ -579,6 +613,7 @@
       "id": 128,
       "type": "multiple",
       "question": "Quale pilota vinse sia la 500 Miglia di Indianapolis sia il mondiale piloti F1 nel 1965?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Jim Clark",
         "Graham Hill",
@@ -595,6 +630,7 @@
       "id": 1966,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1966?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Jochen Rindt",
         "Denny Hulme",
@@ -612,6 +648,7 @@
       "id": 129,
       "type": "multiple",
       "question": "Quale caratteristica rese speciale il terzo titolo mondiale di Jack Brabham, nel 1966?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Lo vinse senza ottenere vittorie",
         "Lo vinse passando da Ferrari a Lotus",
@@ -628,6 +665,7 @@
       "id": 1967,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1967?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "John Surtees",
         "Denny Hulme",
@@ -645,6 +683,7 @@
       "id": 130,
       "type": "multiple",
       "question": "Quale motore debuttò vincendo con la Lotus 49 di Jim Clark nel GP d’Olanda 1967?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Ferrari V12",
         "Honda V12",
@@ -661,6 +700,7 @@
       "id": 162,
       "type": "multiple",
       "question": "Con quale marca Dan Gurney vinse a Spa nel 1967, guidando una monoposto della propria squadra?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Brabham",
         "Cooper",
@@ -678,6 +718,7 @@
       "id": 1968,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1968?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Graham Hill",
         "Jackie Stewart",
@@ -695,6 +736,7 @@
       "id": 163,
       "type": "multiple",
       "question": "Chi dominò il GP di Germania 1968 nella pioggia e nella nebbia del Nürburgring, vincendo con oltre quattro minuti di vantaggio?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Jochen Rindt",
         "Jackie Stewart",
@@ -711,6 +753,7 @@
       "id": 1969,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1969?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Jacky Ickx",
         "Bruce McLaren",
@@ -728,6 +771,7 @@
       "id": 1970,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1970?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Clay Regazzoni",
         "Denny Hulme",
@@ -745,6 +789,7 @@
       "id": 131,
       "type": "multiple",
       "question": "Quale pilota conquistò postumo il titolo mondiale F1 del 1970?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Bruce McLaren",
         "Jochen Rindt",
@@ -761,6 +806,7 @@
       "id": 164,
       "type": "multiple",
       "question": "Quale errore di Jack Brabham consegnò a Rindt la vittoria del GP di Monaco 1970?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Finì contro le barriere all’ultima curva dell’ultimo giro",
         "Rientrò ai box per rifornire dopo il traguardo",
@@ -777,6 +823,7 @@
       "id": 1971,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1971?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Jacky Ickx",
         "Jackie Stewart",
@@ -794,6 +841,7 @@
       "id": 132,
       "type": "multiple",
       "question": "Chi vinse il GP d’Italia 1971 per appena un centesimo su Ronnie Peterson?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Peter Gethin",
         "Jackie Stewart",
@@ -811,6 +859,7 @@
       "id": 1972,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1972?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Emerson Fittipaldi",
         "Jackie Stewart",
@@ -828,6 +877,7 @@
       "id": 20,
       "type": "multiple",
       "question": "Quale vittoria completò nel 1972 la Triple Crown di Graham Hill, intesa come Monaco, Indy 500 e Le Mans?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "La 24 Ore di Le Mans",
         "Il GP di Monaco",
@@ -844,6 +894,7 @@
       "id": 1973,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1973?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Emerson Fittipaldi",
         "Ronnie Peterson",
@@ -861,6 +912,7 @@
       "id": 165,
       "type": "multiple",
       "question": "Quale pilota aiutò a estrarre Clay Regazzoni dalla sua BRM in fiamme nel GP del Sudafrica 1973?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Jackie Stewart",
         "Peter Revson",
@@ -877,6 +929,7 @@
       "id": 1974,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1974?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Jody Scheckter",
         "Niki Lauda",
@@ -894,6 +947,7 @@
       "id": 1975,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1975?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "James Hunt",
         "Niki Lauda",
@@ -911,6 +965,7 @@
       "id": 133,
       "type": "multiple",
       "question": "Chi ottenne mezzo punto nel GP di Spagna 1975, prima donna a segnare nel mondiale piloti?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Maria Teresa de Filippis",
         "Divina Galica",
@@ -927,6 +982,7 @@
       "id": 166,
       "type": "multiple",
       "question": "Per quale squadra James Hunt ottenne la sua prima vittoria mondiale, a Zandvoort nel 1975?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "March",
         "Surtees",
@@ -943,6 +999,7 @@
       "id": 167,
       "type": "multiple",
       "question": "Quale pilota, a cui è intitolato Interlagos, ottenne lì la sua unica vittoria mondiale nel 1975?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Wilson Fittipaldi",
         "José Carlos Pace",
@@ -959,6 +1016,7 @@
       "id": 1976,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1976?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "James Hunt",
         "Niki Lauda",
@@ -976,6 +1034,7 @@
       "id": 78,
       "type": "multiple",
       "question": "Chi vinse il GP del Giappone al Fuji nel 1976, mentre Hunt conquistava il titolo arrivando terzo?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "James Hunt",
         "Patrick Depailler",
@@ -992,6 +1051,7 @@
       "id": 134,
       "type": "multiple",
       "question": "Quale vettura a sei ruote vinse il GP di Svezia 1976 con Jody Scheckter?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Williams FW08B",
         "Brabham BT46B",
@@ -1008,6 +1068,7 @@
       "id": 168,
       "type": "multiple",
       "question": "In quale GP Niki Lauda tornò a correre circa sei settimane dopo il grave incidente del Nürburgring del 1976?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Il GP d’Italia a Monza",
         "Il GP d’Olanda a Zandvoort",
@@ -1024,6 +1085,7 @@
       "id": 1977,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1977?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Jody Scheckter",
         "Mario Andretti",
@@ -1041,6 +1103,7 @@
       "id": 114,
       "type": "multiple",
       "question": "Quale costruttore debuttò con la RS01 turbo al GP di Gran Bretagna 1977?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Honda",
         "Porsche",
@@ -1058,6 +1121,7 @@
       "id": 169,
       "type": "multiple",
       "question": "Quale innovazione nei pneumatici Michelin accompagnò il debutto della Renault turbo a Silverstone nel 1977?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "I solchi obbligatori nelle gomme da asciutto",
         "La mescola unica per tutta la stagione",
@@ -1075,6 +1139,7 @@
       "id": 1978,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1978?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Carlos Reutemann",
         "Niki Lauda",
@@ -1092,6 +1157,7 @@
       "id": 13,
       "type": "multiple",
       "question": "Quale principio aerodinamico fu perfezionato dalla Lotus 79 con cui Andretti vinse il mondiale 1978?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "L’ala posteriore mobile azionata dal pilota",
         "Il fondo completamente piatto senza minigonne",
@@ -1108,6 +1174,7 @@
       "id": 135,
       "type": "multiple",
       "question": "Quale GP mondiale vinse Lauda con la Brabham BT46B, la celebre fan car, nel 1978?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Il GP di Gran Bretagna a Brands Hatch",
         "Il GP di Svezia ad Anderstorp",
@@ -1124,6 +1191,7 @@
       "id": 170,
       "type": "multiple",
       "question": "Quale futuro campione vinse con Theodore l’International Trophy di Silverstone 1978, gara di F1 fuori dal mondiale?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Alan Jones",
         "Elio de Angelis",
@@ -1140,6 +1208,7 @@
       "id": 1979,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1979?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Jacques Laffite",
         "Jody Scheckter",
@@ -1157,6 +1226,7 @@
       "id": 136,
       "type": "multiple",
       "question": "Per quale posizione lottarono Villeneuve e Arnoux nel celebre duello del GP di Francia 1979 a Digione?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Il secondo posto",
         "La vittoria",
@@ -1174,6 +1244,7 @@
       "id": 1980,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1980?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Alan Jones",
         "Nelson Piquet",
@@ -1191,6 +1262,7 @@
       "id": 1981,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1981?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Carlos Reutemann",
         "Alan Jones",
@@ -1208,6 +1280,7 @@
       "id": 171,
       "type": "multiple",
       "question": "Quale materiale caratterizzava la monoscocca della McLaren MP4/1 introdotta nel 1981?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Composito in fibra di carbonio",
         "Pannelli in alluminio rivettati",
@@ -1224,6 +1297,7 @@
       "id": 1982,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1982?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "John Watson",
         "Alain Prost",
@@ -1241,6 +1315,7 @@
       "id": 137,
       "type": "multiple",
       "question": "Dove vinse Keke Rosberg il GP di Svizzera 1982, sua unica vittoria nell’anno del titolo?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "A Bremgarten, in Svizzera",
         "A Paul Ricard, in Francia",
@@ -1258,6 +1333,7 @@
       "id": 172,
       "type": "multiple",
       "question": "Chi vinse il GP di Monaco 1982 dopo un finale in cui diversi possibili vincitori persero la loro occasione?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Riccardo Patrese",
         "Didier Pironi",
@@ -1274,6 +1350,7 @@
       "id": 173,
       "type": "multiple",
       "question": "Quale episodio del GP di San Marino 1982 ruppe il rapporto fra Villeneuve e Pironi?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Pironi cedette volontariamente la vittoria a Villeneuve",
         "Villeneuve rifiutò di schierarsi sulla griglia",
@@ -1290,6 +1367,7 @@
       "id": 1983,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1983?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Patrick Tambay",
         "Nelson Piquet",
@@ -1307,6 +1385,7 @@
       "id": 33,
       "type": "multiple",
       "question": "Con quale combinazione Piquet vinse nel 1983 il primo mondiale piloti conquistato con un motore turbo?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Brabham-Ford Cosworth",
         "Renault-Renault",
@@ -1325,6 +1404,7 @@
       "id": 138,
       "type": "multiple",
       "question": "Quale prescrizione del 1983 contrastò le wing car a effetto suolo sviluppate negli anni precedenti?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Il divieto di tutti i motori turbo",
         "L’obbligo delle sospensioni attive",
@@ -1341,6 +1421,7 @@
       "id": 1984,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1984?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Niki Lauda",
         "Alain Prost",
@@ -1358,6 +1439,7 @@
       "id": 139,
       "type": "multiple",
       "question": "Quale fu il distacco finale fra Lauda e Prost nel mondiale piloti 1984?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Tre punti",
         "Mezzo punto",
@@ -1374,6 +1456,7 @@
       "id": 174,
       "type": "multiple",
       "question": "Con quale scuderia Senna arrivò secondo sotto la pioggia nel GP di Monaco 1984?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Tyrrell",
         "Brabham",
@@ -1390,6 +1473,7 @@
       "id": 1985,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1985?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Michele Alboreto",
         "Keke Rosberg",
@@ -1407,6 +1491,7 @@
       "id": 175,
       "type": "multiple",
       "question": "Su quale circuito Ayrton Senna vinse il suo primo GP mondiale, sotto una pioggia battente nel 1985?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Jacarepaguá",
         "Estoril",
@@ -1423,6 +1508,7 @@
       "id": 1986,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1986?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Nelson Piquet",
         "Ayrton Senna",
@@ -1440,6 +1526,7 @@
       "id": 140,
       "type": "multiple",
       "question": "Quale episodio compromise il titolo di Nigel Mansell nel GP d’Australia 1986 ad Adelaide?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Lo scoppio di uno pneumatico mentre era in corsa per il titolo",
         "Una squalifica per carburante irregolare",
@@ -1456,6 +1543,7 @@
       "id": 176,
       "type": "multiple",
       "question": "Quale squadra ottenne la prima vittoria mondiale con Gerhard Berger nel GP del Messico 1986?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Benetton",
         "Arrows",
@@ -1473,6 +1561,7 @@
       "id": 1987,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1987?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Alain Prost",
         "Nelson Piquet",
@@ -1490,6 +1579,7 @@
       "id": 1988,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1988?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Ayrton Senna",
         "Alain Prost",
@@ -1507,6 +1597,7 @@
       "id": 141,
       "type": "multiple",
       "question": "Quale coppia firmò la doppietta Ferrari a Monza nel 1988, nell’unico GP stagionale non vinto da McLaren?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Michele Alboreto e Stefan Johansson",
         "Gerhard Berger e Nigel Mansell",
@@ -1523,6 +1614,7 @@
       "id": 177,
       "type": "multiple",
       "question": "Perché nel 1988 Prost perse il titolo contro Senna pur avendo raccolto più punti lordi nell’arco della stagione?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Senna ricevette punti doppi in Brasile",
         "Prost perse tutti i punti per una squalifica stagionale",
@@ -1540,6 +1632,7 @@
       "id": 1989,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1989?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Ayrton Senna",
         "Riccardo Patrese",
@@ -1557,6 +1650,7 @@
       "id": 178,
       "type": "multiple",
       "question": "Quale innovazione della Ferrari 640 accompagnò la vittoria di Mansell al GP del Brasile 1989?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "La trazione integrale permanente",
         "Il fondo con doppio diffusore",
@@ -1573,6 +1667,7 @@
       "id": 179,
       "type": "multiple",
       "question": "Quale decisione tolse a Senna la vittoria del GP del Giappone 1989 dopo il contatto con Prost?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Una penalità per eccesso di velocità ai box",
         "La squalifica per aver saltato la chicane nel rientro in pista",
@@ -1589,6 +1684,7 @@
       "id": 1990,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1990?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Nelson Piquet",
         "Gerhard Berger",
@@ -1606,6 +1702,7 @@
       "id": 180,
       "type": "multiple",
       "question": "Dove Mansell superò Berger all’esterno per il secondo posto nel finale del GP del Messico 1990?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Alla Peraltada",
         "Alla curva Tarzan",
@@ -1623,6 +1720,7 @@
       "id": 1991,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1991?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Gerhard Berger",
         "Ayrton Senna",
@@ -1640,6 +1738,7 @@
       "id": 142,
       "type": "multiple",
       "question": "Con quale scuderia Michael Schumacher disputò il suo primo GP mondiale, a Spa nel 1991?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Sauber",
         "Tyrrell",
@@ -1656,6 +1755,7 @@
       "id": 181,
       "type": "multiple",
       "question": "Quale problema dovette gestire Senna nel finale della sua prima vittoria in Brasile, a Interlagos nel 1991?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "La rottura completa dell’ala anteriore",
         "Un pit stop obbligatorio all’ultimo giro",
@@ -1672,6 +1772,7 @@
       "id": 1992,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1992?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Nigel Mansell",
         "Riccardo Patrese",
@@ -1689,6 +1790,7 @@
       "id": 143,
       "type": "multiple",
       "question": "Quale sistema era centrale nel vantaggio tecnico della Williams FW14B del 1992?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Il doppio diffusore",
         "Le sospensioni attive",
@@ -1705,6 +1807,7 @@
       "id": 1993,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1993?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Ayrton Senna",
         "Damon Hill",
@@ -1722,6 +1825,7 @@
       "id": 144,
       "type": "multiple",
       "question": "Su quale circuito Senna compì il celebre primo giro sul bagnato del GP d’Europa 1993?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Donington Park",
         "Brands Hatch",
@@ -1738,6 +1842,7 @@
       "id": 1994,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1994?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Gerhard Berger",
         "Mika Häkkinen",
@@ -1755,6 +1860,7 @@
       "id": 182,
       "type": "multiple",
       "question": "Con quale limitazione Michael Schumacher riuscì ad arrivare secondo nel GP di Spagna 1994?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Aveva percorso l’intera gara senza ala posteriore",
         "Aveva un motore limitato a quattro cilindri",
@@ -1772,6 +1878,7 @@
       "id": 1995,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1995?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Johnny Herbert",
         "Michael Schumacher",
@@ -1789,6 +1896,7 @@
       "id": 183,
       "type": "multiple",
       "question": "Chi ottenne la sua unica vittoria mondiale nel GP del Canada 1995, proprio il giorno del compleanno?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Rubens Barrichello",
         "Jean Alesi",
@@ -1805,6 +1913,7 @@
       "id": 1996,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1996?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Damon Hill",
         "Jacques Villeneuve",
@@ -1822,6 +1931,7 @@
       "id": 145,
       "type": "multiple",
       "question": "Chi ottenne a Monaco nel 1996 una vittoria inattesa per Ligier, partendo quattordicesimo?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Jean Alesi",
         "Heinz-Harald Frentzen",
@@ -1838,6 +1948,7 @@
       "id": 1997,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1997?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Michael Schumacher",
         "Heinz-Harald Frentzen",
@@ -1855,6 +1966,7 @@
       "id": 146,
       "type": "multiple",
       "question": "Perché Villeneuve ebbe la pole a Jerez nel 1997 pur con lo stesso tempo di Schumacher e Frentzen?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Era davanti nel mondiale prima della gara",
         "La Williams aveva vinto il titolo costruttori",
@@ -1871,6 +1983,7 @@
       "id": 184,
       "type": "multiple",
       "question": "Con quale scuderia Damon Hill sfiorò la vittoria nel GP d’Ungheria 1997 prima di essere superato da Villeneuve nel finale?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Arrows",
         "Jordan",
@@ -1887,6 +2000,7 @@
       "id": 1998,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1998?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "David Coulthard",
         "Eddie Irvine",
@@ -1904,6 +2018,7 @@
       "id": 147,
       "type": "multiple",
       "question": "Quale coppia regalò alla Jordan la prima vittoria e una doppietta nel GP del Belgio 1998?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Giancarlo Fisichella e Ralf Schumacher",
         "Damon Hill e Ralf Schumacher",
@@ -1920,6 +2035,7 @@
       "id": 185,
       "type": "multiple",
       "question": "Che cosa consentiva il brake-steer usato da McLaren fra il 1997 e l’inizio del 1998?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Sterzare entrambe le ruote posteriori con un secondo volante",
         "Azionare un’ala mobile premendo il freno",
@@ -1937,6 +2053,7 @@
       "id": 1999,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 1999?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "David Coulthard",
         "Mika Häkkinen",
@@ -1954,6 +2071,7 @@
       "id": 148,
       "type": "multiple",
       "question": "Quale team ottenne con Johnny Herbert la vittoria nel GP d’Europa 1999 al Nürburgring?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Stewart",
         "Prost",
@@ -1970,6 +2088,7 @@
       "id": 186,
       "type": "multiple",
       "question": "Quale titolo conquistò Ferrari nel 1999, mentre il mondiale piloti andava a Häkkinen?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Soltanto il mondiale piloti",
         "Nessuno dei due mondiali",
@@ -1987,6 +2106,7 @@
       "id": 2000,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 2000?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Michael Schumacher",
         "Mika Häkkinen",
@@ -2004,6 +2124,7 @@
       "id": 187,
       "type": "multiple",
       "question": "Quale doppiato si trovò fra Häkkinen e Schumacher durante il celebre sorpasso decisivo di Spa 2000?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Pedro de la Rosa",
         "Ricardo Zonta",
@@ -2020,6 +2141,7 @@
       "id": 2001,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 2001?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "David Coulthard",
         "Rubens Barrichello",
@@ -2037,6 +2159,7 @@
       "id": 2002,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 2002?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Juan Pablo Montoya",
         "Ralf Schumacher",
@@ -2054,6 +2177,7 @@
       "id": 188,
       "type": "multiple",
       "question": "Quale risultato ottenne Michael Schumacher in ognuno dei diciassette GP del mondiale 2002?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Salì sul podio",
         "Ottenne la pole position",
@@ -2070,6 +2194,7 @@
       "id": 2003,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 2003?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Rubens Barrichello",
         "Michael Schumacher",
@@ -2087,6 +2212,7 @@
       "id": 149,
       "type": "multiple",
       "question": "A chi fu attribuita la vittoria del GP del Brasile 2003 dopo la revisione del conteggio dei giri?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Kimi Räikkönen",
         "Fernando Alonso",
@@ -2103,6 +2229,7 @@
       "id": 2004,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 2004?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Michael Schumacher",
         "Rubens Barrichello",
@@ -2120,6 +2247,7 @@
       "id": 189,
       "type": "multiple",
       "question": "Quante soste programmò infine Ferrari per battere Alonso con Schumacher nel GP di Francia 2004?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Due",
         "Tre",
@@ -2136,6 +2264,7 @@
       "id": 2005,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 2005?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Kimi Räikkönen",
         "Michael Schumacher",
@@ -2153,6 +2282,7 @@
       "id": 37,
       "type": "boolean",
       "question": "Il Gran Premio degli Stati Uniti del 2005 a Indianapolis vide gareggiare solo sei auto a causa di problemi di sicurezza dei pneumatici.",
+      "pack": "Altre domande di Formula 1",
       "answer": 1,
       "explanation": "Nel GP degli Stati Uniti del 2005 solo le sei auto che utilizzavano pneumatici Bridgestone gareggiarono dopo che Michelin avvertì di problemi di sicurezza.",
       "sources": [
@@ -2163,6 +2293,7 @@
       "id": 190,
       "type": "multiple",
       "question": "Chi resistette agli attacchi di Michael Schumacher negli ultimi giri del GP di San Marino 2005 a Imola?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Jenson Button",
         "Juan Pablo Montoya",
@@ -2179,6 +2310,7 @@
       "id": 2006,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 2006?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Felipe Massa",
         "Giancarlo Fisichella",
@@ -2196,6 +2328,7 @@
       "id": 191,
       "type": "multiple",
       "question": "Con quale squadra Jenson Button vinse il suo primo GP mondiale, in Ungheria nel 2006?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "McLaren",
         "Honda",
@@ -2212,6 +2345,7 @@
       "id": 2007,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 2007?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Felipe Massa",
         "Kimi Räikkönen",
@@ -2229,6 +2363,7 @@
       "id": 2008,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 2008?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Lewis Hamilton",
         "Felipe Massa",
@@ -2246,6 +2381,7 @@
       "id": 42,
       "type": "multiple",
       "question": "Quale sede ospitò nel 2008 il primo GP notturno del mondiale di Formula 1?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Yas Marina, Abu Dhabi",
         "Losail, Qatar",
@@ -2262,6 +2398,7 @@
       "id": 150,
       "type": "multiple",
       "question": "Quale pilota su gomme slick Hamilton superò nel giro finale di Interlagos 2008 per ottenere il quinto posto decisivo?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Sebastian Vettel",
         "Heikki Kovalainen",
@@ -2278,6 +2415,7 @@
       "id": 192,
       "type": "multiple",
       "question": "Con quale squadra Vettel ottenne a Monza nel 2008 la prima vittoria mondiale sia per sé sia per il team?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Toro Rosso",
         "Red Bull Racing",
@@ -2294,6 +2432,7 @@
       "id": 2009,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 2009?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Sebastian Vettel",
         "Rubens Barrichello",
@@ -2311,6 +2450,7 @@
       "id": 100,
       "type": "multiple",
       "question": "Quale GP fu vinto nel 2009 dalla McLaren di Hamilton dotata di KERS, prima vittoria iridata di una F1 ibrida?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Il GP d’Ungheria",
         "Il GP d’Australia",
@@ -2327,6 +2467,7 @@
       "id": 151,
       "type": "multiple",
       "question": "Quale soluzione aerodinamica caratterizzò la Brawn BGP001 campione nel 2009?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "La ventola posteriore",
         "Il doppio diffusore",
@@ -2343,6 +2484,7 @@
       "id": 193,
       "type": "multiple",
       "question": "Perché nel GP della Malesia 2009 furono assegnati punti dimezzati?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Tutti i piloti avevano superato il limite di motori",
         "Il GP faceva parte di un weekend Sprint",
@@ -2360,6 +2502,7 @@
       "id": 2010,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 2010?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Mark Webber",
         "Lewis Hamilton",
@@ -2377,6 +2520,7 @@
       "id": 49,
       "type": "multiple",
       "question": "Quale cambiamento al punteggio fu introdotto nel mondiale 2010?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "10 punti al vincitore e punti ai primi otto",
         "12 punti al vincitore e punti ai primi sei",
@@ -2394,6 +2538,7 @@
       "id": 55,
       "type": "multiple",
       "question": "Quale operazione ai box fu vietata nuovamente dalla stagione 2010, dopo il periodo 1994–2009?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Il cambio del volante",
         "Il rifornimento di carburante durante la gara",
@@ -2410,6 +2555,7 @@
       "id": 194,
       "type": "multiple",
       "question": "Qual era lo scopo principale dell’F-duct della McLaren MP4-25 del 2010?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Recuperare elettricità dalla turbina",
         "Aumentare il carico mediante una ventola posteriore",
@@ -2426,6 +2572,7 @@
       "id": 2011,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 2011?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Fernando Alonso",
         "Sebastian Vettel",
@@ -2443,6 +2590,7 @@
       "id": 152,
       "type": "multiple",
       "question": "Chi vinse il GP del Canada 2011 superando Vettel nell’ultimo giro dopo una lunga rimonta?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Jenson Button",
         "Lewis Hamilton",
@@ -2459,6 +2607,7 @@
       "id": 2012,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 2012?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Sebastian Vettel",
         "Fernando Alonso",
@@ -2476,6 +2625,7 @@
       "id": 83,
       "type": "multiple",
       "question": "Quale risultato permise a Vettel di difendere il titolo nel GP del Brasile 2012, nonostante Alonso fosse secondo?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Il decimo posto",
         "Il sesto posto",
@@ -2492,6 +2642,7 @@
       "id": 195,
       "type": "multiple",
       "question": "Quale pilota riportò Williams alla vittoria nel GP di Spagna 2012, resistendo ad Alonso?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Valtteri Bottas",
         "Pastor Maldonado",
@@ -2508,6 +2659,7 @@
       "id": 2013,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 2013?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Fernando Alonso",
         "Mark Webber",
@@ -2525,6 +2677,7 @@
       "id": 2014,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 2014?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Daniel Ricciardo",
         "Valtteri Bottas",
@@ -2542,6 +2695,7 @@
       "id": 77,
       "type": "multiple",
       "question": "Quale architettura di motore termico accompagnò la nuova era turbo-ibrida F1 del 2014?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "V8 aspirato da 2,4 litri",
         "V10 aspirato da 3 litri",
@@ -2559,6 +2713,7 @@
       "id": 153,
       "type": "multiple",
       "question": "Quale particolarità del punteggio distingueva il GP di Abu Dhabi 2014 dagli altri GP di quella stagione?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Assegnava metà punti",
         "Assegnava punti soltanto ai primi sei",
@@ -2575,6 +2730,7 @@
       "id": 196,
       "type": "multiple",
       "question": "Chi interruppe nel GP del Canada 2014 la serie di vittorie Mercedes iniziata con la nuova era turbo-ibrida?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Daniel Ricciardo",
         "Sebastian Vettel",
@@ -2591,6 +2747,7 @@
       "id": 2015,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 2015?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Kimi Räikkönen",
         "Lewis Hamilton",
@@ -2608,6 +2765,7 @@
       "id": 2016,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 2016?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Nico Rosberg",
         "Lewis Hamilton",
@@ -2625,6 +2783,7 @@
       "id": 197,
       "type": "multiple",
       "question": "Quale pilota vinse il GP di Spagna 2016 alla sua prima gara con Red Bull Racing?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Daniel Ricciardo",
         "Carlos Sainz",
@@ -2641,6 +2800,7 @@
       "id": 2017,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 2017?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Sebastian Vettel",
         "Valtteri Bottas",
@@ -2658,6 +2818,7 @@
       "id": 2018,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 2018?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Kimi Räikkönen",
         "Max Verstappen",
@@ -2675,6 +2836,7 @@
       "id": 79,
       "type": "boolean",
       "question": "La FIA ha introdotto il dispositivo di protezione dell'abitacolo 'halo' in F1 a partire dal 2018.",
+      "pack": "Altre domande di Formula 1",
       "answer": 1,
       "explanation": "L'halo è stato reso obbligatorio dalla stagione 2018 in poi.",
       "sources": [
@@ -2685,6 +2847,7 @@
       "id": 198,
       "type": "multiple",
       "question": "Da quale posizione in griglia Hamilton vinse il GP di Germania 2018 a Hockenheim?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Decimo",
         "Ventesimo",
@@ -2701,6 +2864,7 @@
       "id": 2019,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 2019?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Charles Leclerc",
         "Lewis Hamilton",
@@ -2718,6 +2882,7 @@
       "id": 2020,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 2020?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Lewis Hamilton",
         "Valtteri Bottas",
@@ -2735,6 +2900,7 @@
       "id": 154,
       "type": "multiple",
       "question": "Chi vinse con AlphaTauri il GP d’Italia 2020 davanti a Carlos Sainz?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Lance Stroll",
         "Sergio Pérez",
@@ -2751,6 +2917,7 @@
       "id": 199,
       "type": "multiple",
       "question": "Che cosa variava il sistema DAS della Mercedes W11 del 2020 quando il pilota spostava longitudinalmente il volante?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "La distanza fra i due assi",
         "La convergenza delle ruote anteriori",
@@ -2768,6 +2935,7 @@
       "id": 200,
       "type": "multiple",
       "question": "Chi vinse il GP di Sakhir 2020 dopo essere precipitato in ultima posizione nel primo giro?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Sergio Pérez",
         "Esteban Ocon",
@@ -2784,6 +2952,7 @@
       "id": 2021,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 2021?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Lewis Hamilton",
         "Valtteri Bottas",
@@ -2801,6 +2970,7 @@
       "id": 97,
       "type": "multiple",
       "question": "Quale novità regolamentare entrò in vigore nel 2021 per limitare alcune spese delle squadre F1?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Un tetto agli stipendi di tutti i piloti",
         "Un limite al prezzo dei biglietti dei GP",
@@ -2817,6 +2987,7 @@
       "id": 201,
       "type": "multiple",
       "question": "Quale circostanza rese particolare il GP del Belgio 2021, concluso con punti dimezzati?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "La gara fu divisa in due Sprint a punti pieni",
         "Tutti i sorpassi furono cancellati per un errore di cronometraggio",
@@ -2833,6 +3004,7 @@
       "id": 202,
       "type": "multiple",
       "question": "Quale coppia firmò la doppietta McLaren nel GP d’Italia 2021 a Monza?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Daniel Ricciardo e Oscar Piastri",
         "Jenson Button e Fernando Alonso",
@@ -2850,6 +3022,7 @@
       "id": 2022,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 2022?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Sergio Perez",
         "George Russell",
@@ -2867,6 +3040,7 @@
       "id": 203,
       "type": "multiple",
       "question": "Chi ottenne con Haas il miglior tempo nelle qualifiche del venerdì a San Paolo nel 2022, guadagnando la partenza davanti a tutti nella Sprint?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Romain Grosjean",
         "Kevin Magnussen",
@@ -2883,6 +3057,7 @@
       "id": 2023,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 2023?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Fernando Alonso",
         "Max Verstappen",
@@ -2900,6 +3075,7 @@
       "id": 22,
       "type": "multiple",
       "question": "Chi vinse il GP di Singapore 2023, unica vittoria stagionale di una squadra diversa da Red Bull?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Lando Norris",
         "Lewis Hamilton",
@@ -2916,6 +3092,7 @@
       "id": 2024,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 2024?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Max Verstappen",
         "Lando Norris",
@@ -2933,6 +3110,7 @@
       "id": 204,
       "type": "multiple",
       "question": "Chi vinse per la prima volta il proprio GP di casa a Monaco nel 2024?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Charles Leclerc",
         "Oscar Piastri",
@@ -2949,6 +3127,7 @@
       "id": 2025,
       "type": "multiple",
       "question": "Chi vinse il campionato mondiale piloti di Formula 1 nella stagione 2025?",
+      "pack": "Campioni del mondo piloti",
       "options": [
         "Max Verstappen",
         "Oscar Piastri",
@@ -2966,6 +3145,7 @@
       "id": 2026,
       "type": "multiple",
       "question": "Chi ha conquistato il campionato mondiale piloti di Formula 1 della stagione 2026?",
+      "pack": "Altre domande di Formula 1",
       "options": [
         "Lando Norris",
         "George Russell",

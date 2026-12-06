@@ -9,11 +9,19 @@ Practice quizzes across different subjects, mix questions with Shuffle, or creat
 3. Leave **Shuffle Questions** enabled for a random question order, or turn it off to follow the quiz order.
 4. Choose a time mode and correction mode, then select **Start Quiz**.
 
+### Quiz packs
+
+A quiz pack is a single JSON file with named sub-quizzes. Open a pack from Home or with **Load Quiz**, then select **Play All Questions** or choose a sub-quiz. Each choice opens the usual quiz setup with its own question count. The back arrow in setup returns to the pack.
+
+On Home, a folder icon and a quiz count identify the pack. **Formula 1** is an example with two sub-quizzes and 180 questions.
+
+Select **Edit** in the pack or in setup to edit the entire file in Quiz Workshop. The Preview labels each question with its sub-quiz, and **Play** opens the same pack view so you can test the whole file or one group.
+
 ### Shuffle across subjects
 
 Select **Shuffle** in the Home banner to practice questions from all quizzes available on Home. Choose your question count and settings as usual.
 
-Shuffle randomly selects individual questions without repeating a question within the session. Larger quizzes contribute more questions to the pool; selection is not balanced by subject. Each question shows its source quiz. This mode always selects randomly, even with **Shuffle Questions** turned off.
+Shuffle randomly selects individual questions without repeating a question within the session. Larger quizzes contribute more questions to the pool; selection is not balanced by subject. Each question shows its source quiz and, for packs, its sub-quiz. This mode always selects randomly, even with **Shuffle Questions** turned off.
 
 New quizzes available on Home are included when you reload the site. Files opened with **Load Quiz** and unsaved Workshop quizzes are not included.
 
@@ -89,7 +97,7 @@ If the Workshop shows an error, fix the indicated question before playing, copyi
 
 Load your file with **Load Quiz**, then select **Edit** in setup. You can also select a quiz from Home and choose **Edit** to make your own version.
 
-Imported questions appear in the Editor as blocks starting with `@json`. Enable **JSON View** in the Preview panel to edit the question wording, options, and explanations in the existing structure. Keep quotation marks, commas, and brackets in place, then check the Preview and use Play to test your changes.
+Imported questions use `@json` blocks, optionally preceded by a sub-quiz directive. Enable **JSON View** in the Preview panel to edit the question wording, options, explanations, or the `pack` field. Keep quotation marks, commas, and brackets in place, then check the Preview and use Play to test your changes.
 
 **Start ID** sets the starting question number for newly written questions. Imported questions keep their numbers; use **Reorder IDs**, when offered, if you want to renumber them in order.
 
@@ -98,6 +106,19 @@ Imported questions appear in the Editor as blocks starting with `@json`. Enable 
 Copy an example into the Workshop Editor and replace its content. Separate questions with a blank line. Add an optional explanation after the answer so learners can review it later.
 
 For answers written as numbers, counting starts at **0**: the first option is `0`, the second is `1`, and so on.
+
+### Assign a question to a sub-quiz
+
+Put `@pack Sub-quiz name` on the first line of the question block, immediately above the question text. It works with every question type.
+
+```text
+@pack Astronomy
+Earth orbits the Sun.
+b
+1
+```
+
+In JSON View, the same tag is a string field on the question, such as `"pack": "Astronomy"`. A single tag turns the file into a pack. Questions without a tag appear under **General** in that pack. A file with no tags opens as a regular quiz.
 
 ### Single choice
 

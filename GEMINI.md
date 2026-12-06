@@ -157,6 +157,8 @@ The engine supports exactly five question types: `multiple`, `boolean`, `open`, 
 
 There is no five-option limit in the engine or Workshop parser. Prefer distinct option text because the engine maps shuffled choices back by their text. Question text and explanations can contain newlines and fenced code; use JSON for faithful multiline editing. No extra grading fields are required for these types.
 
+An optional non-empty string `pack` on a question assigns it to a sub-quiz. One tagged question makes the file a pack. Names are grouped by their trimmed, case-sensitive values in order of first appearance. Untagged questions are grouped under `General` in a pack.
+
 For catalog metadata, use `id` matching the filename, `name`, `icon`, `color`, `bg`, `language` (`EN` or `IT`) and `category`. Legacy arrays get fallback metadata from the filename. Imported metadata is retained on export; editing the filename does not rewrite its identity or display name. Edit metadata by pasting the complete object into the JSON editor.
 
 
@@ -170,11 +172,13 @@ Home fetches the manifest, then loads its quiz files in parallel. Each card appe
 
 Adding a file without updating the manifest does not register it. Local imports and Workshop exports do not modify the manifest or the catalog cache.
 
+Packs use a single catalog file. The pack screen opens before setup and offers the full file or a named group. Edit always loads the complete pack. Global Shuffle includes every question from catalog packs and shows both the pack and sub-quiz name as the source.
+
 # Workshop Format and File Lifecycle
 
 ## Short text parser
 
-Separate questions with blank lines. The first line is question text. An optional case-insensitive marker on the second line selects the type:
+Separate questions with blank lines. A block can start with `@pack Sub-quiz name` immediately before the question text. An optional case-insensitive marker below the question text selects the type.
 
 | Type | Marker and remaining lines |
 | --- | --- |
@@ -188,7 +192,7 @@ The first numeric answer line after at least two options ends choice options. Us
 
 ## Lossless editing
 
-`serializeWorkshop()` emits each question as an `@json` line followed by its JSON, with blank lines between blocks. Explicit IDs, additional fields, and exact strings survive round trips. Use escaped newlines within JSON strings. Short blocks and `@json` blocks can be mixed; Start ID does not overwrite explicit IDs.
+`serializeWorkshop()` emits each question as an `@json` line followed by its JSON, with blank lines between blocks. A single-line, trimmed pack name is emitted as an `@pack` directive before `@json`. Other pack strings stay in the JSON so the exact value survives. Explicit IDs and additional fields survive round trips. Use escaped newlines within JSON strings. Short blocks and `@json` blocks can be mixed. Start ID applies to short blocks, and Reorder IDs applies to the whole file.
 
 JSON View accepts a question array or a complete `{metadata, questions}` object. A complete object also updates retained metadata. Switching views must not renumber questions or discard fields. Reorder IDs is an explicit action. Changing the filename does not rewrite metadata identity or display name.
 
@@ -196,7 +200,7 @@ The visual preview supports all five types and shows correct answers; Play uses 
 
 ## Import and export
 
-Home's Load Quiz opens a local file and prepares quiz setup; Edit transfers it to Workshop. Workshop also supports file drops. `wrapQuestionsWithMetadata()` packages exports and preserves explicit imported metadata. Copy exports the complete quiz object through the clipboard. Save uses an existing file handle when available, otherwise `showSaveFilePicker` when supported, with a download fallback. File picker and clipboard behavior depend on browser capabilities and permissions; test the fallback paths too.
+Load Quiz opens a local single quiz in setup and a local pack in the pack screen. Edit transfers the file to Workshop, which also supports file drops. `wrapQuestionsWithMetadata()` packages exports and preserves explicit imported metadata. Copy exports the complete quiz object through the clipboard. Save uses an existing file handle when available, otherwise `showSaveFilePicker` when supported, with a download fallback. File picker and clipboard behavior depend on browser capabilities and permissions. Test the fallback paths too.
 
 Quiz progress and Workshop content are held in memory, without persistent session storage or a server database. The `beforeunload` guard covers active unfinished quizzes and Workshop work; it is not an autosave mechanism.
 
