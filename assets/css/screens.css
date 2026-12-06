@@ -110,7 +110,6 @@
     /* Align the brand and actions with the centered catalog on wide displays. */
     padding: 0 max(32px, calc((100% - var(--home-max-width)) / 2 + 32px));
     min-height: 64px;
-    flex-wrap: wrap;
     padding-block: 10px;
     background: rgba(248, 250, 252, 0.85);
     backdrop-filter: blur(20px);
@@ -1073,6 +1072,27 @@
     }
 }
 
+@media (max-width: 400px) {
+    .home-navbar {
+        padding-inline: 8px;
+        gap: 6px;
+    }
+
+    .home-navbar-brand,
+    .home-navbar-actions {
+        gap: 6px;
+    }
+
+    .home-navbar .logo-circle {
+        width: 32px;
+        height: 32px;
+    }
+
+    .home-navbar .navbar-action-btn {
+        padding-inline: 8px;
+    }
+}
+
 @media (max-width: 1023px) {
     .setup-grid {
         grid-template-columns: 1fr;
@@ -1684,12 +1704,6 @@
         box-shadow: none;
     }
 }
-/* Let the action group move together to a second row at narrow widths. */
-.home-navbar-actions {
-    flex-wrap: wrap;
-    max-width: 100%;
-}
-
 .inner-navbar .btn-icon-back {
     min-width: 44px;
     min-height: 44px;
