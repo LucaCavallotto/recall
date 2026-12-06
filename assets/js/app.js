@@ -377,14 +377,15 @@ class QuizApp {
         this.state.questions = [...this.state.allQuestions];
         this.state.flaggedQuestions.clear();
         const detail = subQuizName ? ` › ${subQuizName}` : '';
-        document.getElementById(CONFIG.SELECTORS.SELECTED_SUBJECT_TITLE).textContent = subject.name + detail;
-        const quizTitle = document.getElementById(CONFIG.SELECTORS.QUIZ_SUBJECT_TITLE);
-        quizTitle.textContent = subject.name;
-        if (detail) {
-            const subQuizTitle = document.createElement('span');
-            subQuizTitle.className = 'quiz-subject-detail';
-            subQuizTitle.textContent = detail;
-            quizTitle.append(subQuizTitle);
+        for (const id of [CONFIG.SELECTORS.SELECTED_SUBJECT_TITLE, CONFIG.SELECTORS.QUIZ_SUBJECT_TITLE]) {
+            const title = document.getElementById(id);
+            title.textContent = subject.name;
+            if (detail) {
+                const subQuizTitle = document.createElement('span');
+                subQuizTitle.className = 'sub-quiz-title-detail';
+                subQuizTitle.textContent = detail;
+                title.append(subQuizTitle);
+            }
         }
         this.setupSlider();
         this.showScreen(CONFIG.SCREENS.COUNT);
