@@ -1137,7 +1137,7 @@
     }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 600px), (max-width: 1023px) and (max-height: 600px) and (pointer: coarse) {
     .quiz-header-top {
         padding: 0 12px;
     }
@@ -1152,8 +1152,13 @@
         max-width: 120px;
     }
 
+    .quiz-subject-detail {
+        display: none;
+    }
+
     .quiz-timer-display {
         position: static;
+        flex-shrink: 0;
         transform: none;
         left: auto;
         font-size: 0.9rem;
@@ -1168,7 +1173,9 @@
     .quiz-stats {
         gap: 8px;
     }
+}
 
+@media (max-width: 600px) {
     .page-title {
         font-size: 1.75rem;
     }

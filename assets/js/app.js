@@ -364,7 +364,7 @@ class QuizApp {
         this.prepareQuiz({ id: 'shuffle', name: 'Shuffle', icon: '🔀', language: 'EN', lang: 'EN', category: 'Mixed' }, questions);
     }
 
-    prepareQuiz(subject, questions, { title = subject.name, setupHash = '' } = {}) {
+    prepareQuiz(subject, questions, { subQuizName, setupHash = '' } = {}) {
         this.setupHash = setupHash;
         for (const button of document.querySelectorAll('.setup-share-button')) {
             button.classList.toggle('hidden', !this.setupHash);
@@ -376,8 +376,16 @@ class QuizApp {
         this.state.allQuestions = structuredClone(questions);
         this.state.questions = [...this.state.allQuestions];
         this.state.flaggedQuestions.clear();
-        document.getElementById(CONFIG.SELECTORS.SELECTED_SUBJECT_TITLE).textContent = title;
-        document.getElementById(CONFIG.SELECTORS.QUIZ_SUBJECT_TITLE).textContent = title;
+        const detail = subQuizName ? ` › ${subQuizName}` : '';
+        document.getElementById(CONFIG.SELECTORS.SELECTED_SUBJECT_TITLE).textContent = subject.name + detail;
+        const quizTitle = document.getElementById(CONFIG.SELECTORS.QUIZ_SUBJECT_TITLE);
+        quizTitle.textContent = subject.name;
+        if (detail) {
+            const subQuizTitle = document.createElement('span');
+            subQuizTitle.className = 'quiz-subject-detail';
+            subQuizTitle.textContent = detail;
+            quizTitle.append(subQuizTitle);
+        }
         this.setupSlider();
         this.showScreen(CONFIG.SCREENS.COUNT);
     }
@@ -439,7 +447,7 @@ class QuizApp {
         const subQuizSlug = name ? subQuizLinks?.get(name) : ALL_PACK_QUESTIONS;
         const setupHash = fileId ? makeQuizHash(fileId, { pack: true, subQuizSlug }) : '';
         this.prepareQuiz(subject, name ? subQuizzes.get(name) : questions, {
-            title: name ? `${subject.name} › ${name}` : subject.name,
+            subQuizName: name,
             setupHash
         });
     }
