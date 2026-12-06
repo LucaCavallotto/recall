@@ -166,7 +166,7 @@ For catalog metadata, use `id` matching the filename, `name`, `icon`, `color`, `
 2. Add `"example"` to the array in `data/quizzes.json`.
 3. Serve the site and reload. Check the quiz card, setup, question rendering, and Shuffle inclusion.
 
-Home fetches the manifest, then loads its quiz files sequentially to read metadata and question counts. `fetchManifest()` falls back to `['f1', 'cs', 'cnts', 'pds']` if the manifest request fails; `fetchQuiz()` logs failed loads and returns `null`. Successfully fetched files populate `catalogQuestions`; Shuffle is enabled after catalog loading when the cache is nonempty. Catalog parsing reads metadata and questions; it does not run the full import validator, so validate datasets before publishing.
+Home fetches the manifest, then loads its quiz files in parallel. Each card appears as soon as its quiz is available, and the manifest determines the order within and across categories. `fetchManifest()` falls back to `['f1', 'cs', 'cnts', 'pds']` if the manifest request fails; `fetchQuiz()` logs failed loads and returns `null`. Successfully fetched files populate `catalogQuestions`; Shuffle is enabled after catalog loading when the cache is nonempty. Catalog parsing reads metadata and questions; it does not run the full import validator, so validate datasets before publishing.
 
 Adding a file without updating the manifest does not register it. Local imports and Workshop exports do not modify the manifest or the catalog cache.
 

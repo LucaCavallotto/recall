@@ -19,7 +19,6 @@ class QuizApp {
      * Initialize the application
      */
     async init() {
-        await this.loadSubjects();
         this.bindGlobalEvents();
         this.setupTimerInput();
         this.setupKeyboardSupport();
@@ -30,6 +29,7 @@ class QuizApp {
         if (window.WorkshopManager) {
             window.WorkshopManager.init();
         }
+        await this.loadSubjects();
     }
 
     initGrillResizer() {
@@ -206,62 +206,70 @@ class QuizApp {
     async loadSubjects() {
         const container = document.getElementById(CONFIG.SELECTORS.SUBJECT_CONTAINER);
         container.innerHTML = `
-            <div id="loadingSpinner" style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; padding: 3rem 0; grid-column: 1 / -1;">
-                <div class="spinner-border" role="status">
-                    <span class="visually-hidden">Loading...</span>
-                </div>
-                <div style="margin-top: 12px; color: var(--text-secondary); font-weight: 600;">Loading JSON files...</div>
+            <div id="loadingSpinner" class="catalog-status" role="status">
+                <div class="spinner-border" aria-hidden="true"></div>
+                <div>Loading quizzes…</div>
             </div>
         `;
 
-        const subjectCardsCache = [];
+        const status = container.querySelector('#loadingSpinner');
+        const categoryGrids = new Map();
         const quizFiles = await fetchManifest();
 
-        for (const fileId of quizFiles) {
+        await Promise.all(quizFiles.map(async (fileId, index) => {
             const data = await fetchQuiz(fileId);
-            if (data) {
-                const { metadata, questions } = parseQuizData(data, fileId);
-                this.catalogQuestions.set(fileId, { metadata, questions });
+            if (!data) return;
 
-                // Add to state if not already there
-                if (!this.state.subjects.find(s => s.id === metadata.id)) {
-                    this.state.subjects.push(metadata);
-                }
-
-                this.state.subjectQuestionsCount[metadata.id] = questions.length;
-                subjectCardsCache.push({ subject: metadata, count: questions.length });
+            const { metadata, questions } = parseQuizData(data, fileId);
+            if (!Array.isArray(questions)) {
+                console.error(`Invalid question list in quiz file ${fileId}`);
+                return;
             }
-        }
 
-        container.innerHTML = '';
+            this.catalogQuestions.set(fileId, { metadata, questions });
+            if (!this.state.subjects.find(subject => subject.id === metadata.id)) {
+                this.state.subjects.push(metadata);
+            }
+            this.state.subjectQuestionsCount[metadata.id] = questions.length;
+
+            const category = metadata.category || 'Other';
+            let grid = categoryGrids.get(category);
+            if (!grid) {
+                const section = document.createElement('div');
+                section.className = 'category-section';
+
+                const header = document.createElement('div');
+                header.className = 'category-header';
+                header.innerHTML = '<span class="category-title"></span><span class="section-line"></span>';
+                header.firstElementChild.textContent = category;
+
+                grid = document.createElement('div');
+                grid.className = 'subjects-grid';
+                section.append(header, grid);
+                categoryGrids.set(category, grid);
+            }
+
+            // Keep the manifest order even when downloads finish out of order.
+            const nextCard = Array.from(grid.children).find(card => Number(card.dataset.catalogIndex) > index);
+            const card = renderSubjectCard(grid, metadata, questions.length, () => this.selectSubject(metadata.id, fileId));
+            card.dataset.catalogIndex = index;
+            if (nextCard) grid.insertBefore(card, nextCard);
+
+            const section = grid.parentElement;
+            if (grid.firstElementChild === card) {
+                section.dataset.catalogIndex = index;
+                const nextSection = Array.from(container.children)
+                    .find(element => Number(element.dataset.catalogIndex) > index);
+                container.insertBefore(section, nextSection ?? status);
+            }
+        }));
+
         const shuffleButton = document.getElementById('btn-shuffle');
-        if (shuffleButton) shuffleButton.disabled = this.catalogQuestions.size === 0;
-
-        // Group subjects by category
-        const categoryMap = {};
-        for (const item of subjectCardsCache) {
-            const cat = item.subject.category || 'Other';
-            if (!categoryMap[cat]) categoryMap[cat] = [];
-            categoryMap[cat].push(item);
-        }
-
-        // Render each category section
-        for (const [category, items] of Object.entries(categoryMap)) {
-            const section = document.createElement('div');
-            section.className = 'category-section';
-
-            const header = document.createElement('div');
-            header.className = 'category-header';
-            header.innerHTML = `<span class="category-title">${category}</span><span class="section-line"></span>`;
-            section.appendChild(header);
-
-            const grid = document.createElement('div');
-            grid.className = 'subjects-grid';
-            for (const item of items) {
-                renderSubjectCard(grid, item.subject, item.count, () => this.selectSubject(item.subject.id));
-            }
-            section.appendChild(grid);
-            container.appendChild(section);
+        if (this.catalogQuestions.size > 0) {
+            status.remove();
+            if (shuffleButton) shuffleButton.disabled = false;
+        } else {
+            status.textContent = 'No quizzes could be loaded.';
         }
     }
 
@@ -293,7 +301,7 @@ class QuizApp {
         this.showScreen(CONFIG.SCREENS.COUNT);
     }
 
-    async selectSubject(subjectId) {
+    async selectSubject(subjectId, fileId = subjectId) {
         this.state.currentSubject = this.state.subjects.find(s => s.id === subjectId);
         if (this.state.currentSubject) {
             this.state.currentSubject.originalFileName = this.state.currentSubject.name;
@@ -305,11 +313,11 @@ class QuizApp {
         document.getElementById(CONFIG.SELECTORS.QUIZ_SUBJECT_TITLE).textContent = this.state.currentSubject.name;
 
         try {
-            const data = await fetchQuiz(subjectId);
+            const data = this.catalogQuestions.get(fileId) ?? await fetchQuiz(fileId);
             if (!data) throw new Error('Failed to load questions');
 
-            const { questions } = parseQuizData(data, subjectId);
-            this.state.allQuestions = questions;
+            const { questions } = parseQuizData(data, fileId);
+            this.state.allQuestions = structuredClone(questions);
             this.state.questions = [...this.state.allQuestions];
             this.setupSlider();
             this.showScreen(CONFIG.SCREENS.COUNT);

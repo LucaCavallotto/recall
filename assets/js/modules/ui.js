@@ -33,6 +33,7 @@ export const renderSubjectCard = (container, subject, count, onClick) => {
         <div class="card-action">→</div>
     `;
     container.appendChild(card);
+    return card;
 };
 
 export const updateProgressBar = (answeredCount, total) => {

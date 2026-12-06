@@ -167,6 +167,16 @@
     margin-inline: auto;
 }
 
+.catalog-status {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 1rem 0;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
 /* Category section */
 .category-section {
     margin-bottom: 40px;
