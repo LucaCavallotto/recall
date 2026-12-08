@@ -159,7 +159,6 @@ class QuizApp {
         window.goHome = () => this.showScreen(CONFIG.SCREENS.HOME);
         window.backToSetup = () => this.showScreen(CONFIG.SCREENS.COUNT);
         window.attemptCloseQuiz = () => this.attemptCloseQuiz();
-        window.setSliderValue = (val) => this.setSliderValue(val);
         window.startQuizFromSlider = () => this.startQuizFromSlider();
         window.previousQuestion = () => this.navigateQuestion(-1);
         window.nextQuestion = () => this.navigateQuestion(1);
@@ -635,6 +634,16 @@ class QuizApp {
         input.value = defaultVal;
         maxLabel.textContent = total;
 
+        const presetCounts = { all: total, thirty: 30, half: Math.round(total / 2) };
+        const shownCounts = new Set();
+        for (const [preset, count] of Object.entries(presetCounts)) {
+            const button = document.querySelector(`[data-count-preset="${preset}"]`);
+            const available = count <= total && !shownCounts.has(count);
+            button.classList.toggle('hidden', !available);
+            button.value = count;
+            button.onclick = () => this.setSliderValue(count);
+            if (available) shownCounts.add(count);
+        }
         this.updateSliderUI(defaultVal);
 
         slider.oninput = (e) => this.updateSliderUI(e.target.value);
@@ -642,7 +651,7 @@ class QuizApp {
         input.oninput = (e) => {
             if (e.target.value !== '') {
                 slider.value = e.target.value;
-                this.updateSliderUI(e.target.value, false);
+                this.updateSliderUI(slider.value, false);
             }
         };
 
@@ -662,30 +671,22 @@ class QuizApp {
 
     updateSliderUI(value, updateInput = true) {
         const val = parseInt(value);
-        const total = this.state.questions.length;
 
         if (updateInput) {
             document.getElementById(CONFIG.SELECTORS.SLIDER_VALUE).value = val;
         }
 
-        const minutes = Math.ceil((val * 90) / 60);
-        const timeText = minutes < 1 ? "< 1 min" : `${minutes} min`;
-        document.getElementById(CONFIG.SELECTORS.TIME_ESTIMATE).innerHTML = `⏱️ ~${timeText}`;
-
-        const countBtns = document.querySelector('.slider-wrapper .preset-buttons').querySelectorAll('.preset-btn');
-        countBtns.forEach(btn => btn.classList.remove('active'));
-
-        if (val === 10 && countBtns[0]) countBtns[0].classList.add('active');
-        else if (val === 50 && countBtns[1]) countBtns[1].classList.add('active');
-        else if (val === total && val !== 10 && val !== 50 && countBtns[2]) countBtns[2].classList.add('active');
+        for (const button of document.querySelectorAll('#questionCountPresets button')) {
+            const active = !button.classList.contains('hidden') && Number(button.value) === val;
+            button.classList.toggle('active', active);
+            button.setAttribute('aria-pressed', String(active));
+        }
     }
 
-    setSliderValue(preset) {
-        const total = this.state.questions.length;
-        const val = (preset === 'max') ? total : Math.min(preset, total);
+    setSliderValue(count) {
         const slider = document.getElementById(CONFIG.SELECTORS.SLIDER);
-        slider.value = val;
-        this.updateSliderUI(val);
+        slider.value = count;
+        this.updateSliderUI(slider.value);
     }
 
     selectTimeMode(mode) {

@@ -132,13 +132,12 @@
                             <div class="slider-value-display">
                                 <input type="number" id="sliderValue" class="slider-value-input" value="10" min="1">
                             </div>
-                            <div class="time-estimate-pill" id="timeEstimate">⏱️ ~3 min</div>
                         </div>
 
-                        <div class="preset-buttons">
-                            <button class="preset-btn" onclick="setSliderValue(10)">Short</button>
-                            <button class="preset-btn" onclick="setSliderValue(50)">Normal</button>
-                            <button class="preset-btn" onclick="setSliderValue('max')">Max</button>
+                        <div class="preset-buttons" id="questionCountPresets">
+                            <button class="preset-btn" type="button" data-count-preset="thirty" aria-pressed="false">30 questions</button>
+                            <button class="preset-btn" type="button" data-count-preset="half" aria-pressed="false">50%</button>
+                            <button class="preset-btn" type="button" data-count-preset="all" aria-pressed="true">100%</button>
                         </div>
 
                         <div class="range-container">

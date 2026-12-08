@@ -5,7 +5,7 @@ Practice quizzes across different subjects, mix questions with Shuffle, or creat
 ## Start a quiz
 
 1. Choose a quiz on Home, where quizzes are grouped by category. To use your own JSON file, select **Load Quiz**.
-2. Choose the number of questions with the slider or the **Short**, **Normal**, and **Max** presets. The default includes all available questions.
+2. Choose the number of questions with the slider or the **30 questions**, **50%**, and **100%** presets. The percentages use the available questions in the quiz or selected chapters. **50%** rounds up when the total is odd, and **100%** is the default. Presets that exceed the total or give the same question count are hidden.
 3. Leave **Shuffle Questions** enabled for a random question order, or turn it off to follow the quiz order.
 4. Choose a time mode and correction mode, then select **Start Quiz**.
 

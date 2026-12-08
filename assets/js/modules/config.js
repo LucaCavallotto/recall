@@ -17,7 +17,6 @@ export const CONFIG = {
         SUBJECT_CONTAINER: 'subjectContainer',
         SLIDER: 'questionSlider',
         SLIDER_VALUE: 'sliderValue',
-        TIME_ESTIMATE: 'timeEstimate',
         MAX_QUESTIONS_LABEL: 'maxQuestionsLabel',
         PRESET_BTNS: '.preset-btn',
         SELECTED_SUBJECT_TITLE: 'selectedSubjectTitle',
