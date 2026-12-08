@@ -189,6 +189,13 @@
                         <div class="mt-16 text-sm text-secondary text-center">
                             <span id="correctionModeDesc">Instant feedback after each answer.</span>
                         </div>
+                        <div class="toggle-wrapper hidden" id="selfAssessmentOption">
+                            <label class="toggle-label" for="selfAssessmentToggle">Self-assess open answers</label>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="selfAssessmentToggle" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
                     </div>
                 </div>
 
@@ -276,6 +283,7 @@
                             <h2 class="question-text" id="questionText">Loading...</h2>
 
                             <div class="answer-options" id="optionsContainer"></div>
+                            <p class="open-answer-status hidden" id="openAnswerStatus" role="status"></p>
                             <div id="explanationCallout" class="callout hidden"></div>
                         </div>
                     </div>
@@ -330,7 +338,7 @@
                             </svg>
                             <div class="score-text-center">
                                 <span class="score-big" id="scorePercentage">0%</span>
-                                <span class="score-label">Score</span>
+                                <span class="score-label" id="scoreLabel">Score</span>
                             </div>
                         </div>
                         <h2 class="result-title" id="resultTitle">Great Job!</h2>
@@ -354,6 +362,9 @@
                             <div class="stat-box total">
                                 <span class="stat-val" id="totalQuestionsResult">0</span><span
                                     class="stat-lbl">Total</span>
+                            </div>
+                            <div class="stat-box ungraded hidden" id="ungradedStat">
+                                <span class="stat-val" id="ungradedResult">0</span><span class="stat-lbl">Not graded</span>
                             </div>
                         </div>
 

@@ -582,6 +582,25 @@ input[type=range]::-moz-range-track {
     border-bottom: 4px solid var(--text-tertiary);
 }
 
+.stat-box.ungraded,
+.open-answer-status {
+    background: var(--bg-body);
+    color: var(--text-secondary);
+}
+
+.stat-box.ungraded {
+    grid-column: 1 / -1;
+    border-bottom: 4px solid var(--text-secondary);
+}
+
+.open-answer-status {
+    margin-top: 12px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-m);
+    font-weight: 600;
+}
+
 .stat-box.total .stat-val {
     color: var(--primary);
 }

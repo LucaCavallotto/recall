@@ -25,6 +25,7 @@ export const getInitialAppState = () => ({
     timerInterval: null,
     // Correction Mode State
     correctionMode: 'instant', // 'instant' or 'final'
+    selfAssessment: true,
     isReviewing: false,
     flaggedQuestions: new Set(),
     shuffleQuestions: true, // Default to true

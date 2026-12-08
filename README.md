@@ -50,6 +50,8 @@ If you finish a timed quiz early, results show the time you actually used.
 | **Instant** (default) | Shows feedback after you submit an answer, then locks it. Explanations appear immediately when available. |
 | **Final** | Lets you change answers during the quiz. Feedback and scores appear after finishing. Open responses are self-assessed during review. |
 
+**Self-assess open answers** appears when the quiz or selected chapters include open questions. It is on by default. Turn it off to read the explanations and leave open responses **Not graded**. Open questions then stay outside the score calculation, and an entirely open-ended quiz shows **No score**. Unanswered questions still count as skipped.
+
 ## Answer and navigate
 
 Follow the instructions shown for each question:
@@ -84,7 +86,7 @@ Shortcuts apply while taking or reviewing a quiz and are ignored while typing in
 
 Results show your score, question counts, and time when enabled. Select **Review All** to inspect your answers and available explanations, or **Review Wrong** to focus on missed and skipped questions.
 
-If you used Final mode with open responses, self-assess them during review to complete your score. Leaving review recalculates the results. Select **Try Again** to repeat the quiz or **Home** to choose another.
+If you used Final mode with self-assessment enabled, assess your open responses during review to complete your score. Leaving review recalculates the results. Select **Try Again** to repeat the quiz or **Home** to choose another.
 
 The site follows your system's light or dark appearance automatically.
 

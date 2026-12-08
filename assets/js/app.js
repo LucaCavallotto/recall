@@ -29,6 +29,10 @@ class QuizApp {
         this.setupKeyboardSupport();
         this.setupNavigationProtection();
         this.initGrillResizer();
+        const selfAssessmentToggle = document.getElementById('selfAssessmentToggle');
+        selfAssessmentToggle.addEventListener('change', () => {
+            this.state.selfAssessment = selfAssessmentToggle.checked;
+        });
 
         // Initialize WorkshopManager early for global Drag & Drop
         if (window.WorkshopManager) {
@@ -375,6 +379,9 @@ class QuizApp {
         this.state.currentSubject = { ...subject };
         this.state.allQuestions = structuredClone(questions);
         this.state.questions = [...this.state.allQuestions];
+        document.getElementById('selfAssessmentOption').classList.toggle(
+            'hidden', !questions.some(question => question.type === 'open')
+        );
         this.state.flaggedQuestions.clear();
         const detail = subQuizName ? ` › ${subQuizName}` : '';
         for (const id of [CONFIG.SELECTORS.SELECTED_SUBJECT_TITLE, CONFIG.SELECTORS.QUIZ_SUBJECT_TITLE]) {
@@ -822,6 +829,7 @@ class QuizApp {
         }
 
         this.renderOptions(question);
+        document.getElementById('openAnswerStatus').classList.add('hidden');
 
         document.getElementById(CONFIG.SELECTORS.PREV_BTN).disabled = (this.state.currentQuestionIndex === 0);
 
@@ -1040,7 +1048,7 @@ class QuizApp {
         const realIndex = this.getRealQuestionIndex();
         const answer = this.state.allAnswers[realIndex];
         const question = this.state.questions[realIndex];
-        if (!answer) return;
+        if (!answer || this.isUngradedQuestion(question)) return;
 
         answer.evaluating = false;
         answer.confirmed = true;
@@ -1068,10 +1076,11 @@ class QuizApp {
             alert(alertMsg);
             return;
         }
-        answer.evaluating = true;
-        answer.confirmed = false;
+        answer.evaluating = this.state.selfAssessment;
+        answer.confirmed = !this.state.selfAssessment;
         this.showAnswerState(answer, question, false);
         this.updateNavigator();
+        this.updateProgressBar();
     }
 
     arraysEqualAsSets(a, b) {
@@ -1236,6 +1245,11 @@ class QuizApp {
                 }
             }
             if (confirmBtn && answerData && (answerData.confirmed || answerData.evaluating)) confirmBtn.classList.add('hidden');
+            const status = document.getElementById('openAnswerStatus');
+            const ungraded = showFeedback && this.isUngradedQuestion(question)
+                && this.isQuestionAnswered(this.getRealQuestionIndex());
+            status.classList.toggle('hidden', !ungraded);
+            status.textContent = ungraded ? (this.isItalian() ? 'Non valutato' : 'Not graded') : '';
         } else if (question.type === 'match') {
             const selects = container.querySelectorAll('.match-select');
             const confirmBtn = container.querySelector('#btnConfirmMatch');
@@ -1344,7 +1358,7 @@ class QuizApp {
         }
         const exp = document.getElementById(CONFIG.SELECTORS.EXPLANATION);
         if (exp) {
-            let isEvaluating = answerData && (
+            const isEvaluating = this.state.selfAssessment && answerData && (
                 answerData.evaluating || 
                 (this.state.isReviewing && question.type === 'open' && !answerData.confirmed && answerData.selectedValue && typeof answerData.selectedValue === 'string' && answerData.selectedValue.trim() !== '')
             );
@@ -1399,6 +1413,10 @@ class QuizApp {
             return;
         }
         this.showConfirmation('exit');
+    }
+
+    isUngradedQuestion(question) {
+        return !this.state.selfAssessment && question.type === 'open';
     }
 
     isQuestionAnswered(index) {
@@ -1529,9 +1547,14 @@ class QuizApp {
             dot.className = 'nav-dot';
             dot.removeAttribute('style');
             if (i === this.state.currentQuestionIndex) dot.classList.add('current');
-            const ans = this.state.allAnswers[realIndex];
+            const ungradedQuestion = this.isUngradedQuestion(this.state.questions[realIndex]);
+            const ungraded = ungradedQuestion && this.isQuestionAnswered(realIndex);
+            const ans = ungradedQuestion && !ungraded ? null : this.state.allAnswers[realIndex];
+            const label = `Go to question ${dot.textContent}`;
+            dot.setAttribute('aria-label', ungraded ? `${label}, not graded` : label);
             if (ans) {
-                if (this.state.correctionMode === 'final' && !this.state.quizCompleted && !this.state.isReviewing) dot.classList.add('answered-neutral');
+                if (ungraded) dot.classList.add('answered-neutral');
+                else if (this.state.correctionMode === 'final' && !this.state.quizCompleted && !this.state.isReviewing) dot.classList.add('answered-neutral');
                 else if (this.state.questions[realIndex].type === 'open' && ans.evaluating) dot.classList.add('answered-neutral');
                 else if (this.state.questions[realIndex].type === 'open' && !ans.confirmed) dot.classList.add('answered-neutral');
                 else { if (ans.isCorrect) dot.classList.add('answered-correct'); else if (ans.isPartiallyCorrect) dot.classList.add('answered-partial'); else dot.classList.add('answered-wrong'); }
@@ -1584,12 +1607,17 @@ class QuizApp {
             const dot = document.getElementById(`grill-dot-${i}`);
             if (!dot) continue;
             const realIndex = this.getRealQuestionIndex(i);
-            const ans = this.state.allAnswers[realIndex];
+            const ungradedQuestion = this.isUngradedQuestion(this.state.questions[realIndex]);
+            const ungraded = ungradedQuestion && this.isQuestionAnswered(realIndex);
+            const ans = ungradedQuestion && !ungraded ? null : this.state.allAnswers[realIndex];
             dot.className = 'grill-dot';
             if (i === this.state.currentQuestionIndex) dot.classList.add('grill-dot-current');
+            const label = `Go to question ${dot.textContent}`;
+            dot.setAttribute('aria-label', ungraded ? `${label}, not graded` : label);
             if (ans) {
                 answeredCount++;
-                if (this.state.correctionMode === 'final' && !this.state.quizCompleted && !this.state.isReviewing) dot.classList.add('grill-dot-answered');
+                if (ungraded) dot.classList.add('grill-dot-answered');
+                else if (this.state.correctionMode === 'final' && !this.state.quizCompleted && !this.state.isReviewing) dot.classList.add('grill-dot-answered');
                 else if (this.state.questions[realIndex].type === 'open' && (ans.evaluating || !ans.confirmed)) dot.classList.add('grill-dot-answered');
                 else { if (ans.isCorrect) dot.classList.add('grill-dot-correct'); else if (ans.isPartiallyCorrect) dot.classList.add('grill-dot-partial'); else dot.classList.add('grill-dot-wrong'); }
             }
@@ -1630,11 +1658,17 @@ class QuizApp {
         let correctCount = 0;
         let wrongCount = 0;
         let skippedCount = 0;
+        let ungradedCount = 0;
+        let gradableCount = 0;
 
         for (let i = 0; i < this.state.totalQuestions; i++) {
+            const ungraded = this.isUngradedQuestion(this.state.questions[i]);
+            if (!ungraded) gradableCount++;
             if (this.isQuestionAnswered(i)) {
                 const ans = this.state.allAnswers[i];
-                if (ans && ans.isCorrect) {
+                if (ungraded) {
+                    ungradedCount++;
+                } else if (ans && ans.isCorrect) {
                     correctCount++;
                 } else {
                     wrongCount++;
@@ -1648,8 +1682,11 @@ class QuizApp {
         this.state.wrongAnswers = wrongCount;
         this.state.skippedAnswers = skippedCount;
 
-        const percent = Math.round((this.state.correctAnswers / this.state.totalQuestions) * 100);
-        document.getElementById('scorePercentage').textContent = `${percent}%`;
+        const percent = gradableCount ? Math.round((this.state.correctAnswers / gradableCount) * 100) : null;
+        document.getElementById('scorePercentage').textContent = percent === null ? '—' : `${percent}%`;
+        document.getElementById('scoreLabel').textContent = percent === null ? 'No score' : 'Score';
+        document.getElementById('ungradedStat').classList.toggle('hidden', !ungradedCount);
+        document.getElementById('ungradedResult').textContent = ungradedCount;
         document.getElementById('totalQuestionsResult').textContent = this.state.totalQuestions;
         document.getElementById('correctResult').textContent = this.state.correctAnswers;
         document.getElementById('wrongResult').textContent = this.state.wrongAnswers;
@@ -1657,7 +1694,7 @@ class QuizApp {
         const skippedEl = document.getElementById('skippedResult');
         if (skippedEl) skippedEl.textContent = this.state.skippedAnswers;
 
-        const hasPendingOpen = this.state.questions.some((q, idx) => {
+        const hasPendingOpen = this.state.selfAssessment && this.state.questions.some((q, idx) => {
             if (q.type !== 'open') return false;
             const ans = this.state.allAnswers[idx];
             return !ans || !ans.confirmed;
@@ -1692,6 +1729,10 @@ class QuizApp {
             title.textContent = "Time's Up!";
             msg.textContent = "You ran out of time.";
             color = 'var(--error)';
+        } else if (percent === null) {
+            title.textContent = 'Quiz complete';
+            msg.textContent = 'This session had no graded questions.';
+            color = 'var(--border)';
         } else if (percent === 100) {
             title.textContent = "Perfect Score!";
             msg.textContent = "Incredible! You didn't miss a single question.";
@@ -1711,7 +1752,7 @@ class QuizApp {
         }
 
         const circumference = 440;
-        const offset = circumference - (percent / 100 * circumference);
+        const offset = circumference - ((percent ?? 0) / 100 * circumference);
         ring.style.strokeDashoffset = circumference;
         ring.style.stroke = color;
 
@@ -1748,6 +1789,7 @@ class QuizApp {
         if (filter === 'wrong') {
             this.state.reviewIndices = this.state.allAnswers
                 .map((ans, idx) => {
+                    if (this.isUngradedQuestion(this.state.questions[idx])) return this.isQuestionAnswered(idx) ? -1 : idx;
                     const isOpen = this.state.questions[idx].type === 'open';
                     if (isOpen) {
                         if (ans && ans.confirmed) return ans.isCorrect ? -1 : idx;
