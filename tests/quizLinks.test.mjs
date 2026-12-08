@@ -36,3 +36,14 @@ test('sub-quiz links keep unique slugs across punctuation, accents, and collisio
     }
     assert.equal(getSubQuizLinks(new Map([['All', []]]), { legacy: true }).get('All'), 'all');
 });
+
+test('pack links can restore a set of selected chapters', () => {
+    const subQuizSlugs = ['api', '~C++ & Rust', 'reti/sistemi'];
+    const hash = makeQuizHash('pds', { pack: true, subQuizSlugs });
+    assert.equal(hash, '#/pack/pds?chapter=api&chapter=%7EC%2B%2B+%26+Rust&chapter=reti%2Fsistemi');
+    assert.deepEqual(parseQuizHash(hash), { fileId: 'pds', pack: true, subQuizSlug: null, subQuizSlugs });
+    assert.deepEqual(parseQuizHash('#/pack/pds?chapter=api&chapter=api').subQuizSlugs, ['api']);
+    for (const invalid of ['#/quiz/pds?chapter=api', '#/pack/pds/api?chapter=api', '#/pack/pds?chapter=', '#/pack/pds?other=api']) {
+        assert.equal(parseQuizHash(invalid), null);
+    }
+});

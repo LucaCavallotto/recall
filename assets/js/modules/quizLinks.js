@@ -3,22 +3,34 @@ const quizHashPrefix = /^#\/(?:quiz|pack)(?:\/|$)/;
 export const isQuizHash = hash => quizHashPrefix.test(hash);
 export const ALL_PACK_QUESTIONS = 'all';
 
-export function makeQuizHash(fileId, { pack = false, subQuizSlug } = {}) {
+export function makeQuizHash(fileId, { pack = false, subQuizSlug, subQuizSlugs } = {}) {
     const root = `#/${pack ? 'pack' : 'quiz'}/${encodeURIComponent(fileId)}`;
+    if (subQuizSlugs?.length) {
+        const query = new URLSearchParams(subQuizSlugs.map(slug => ['chapter', slug]));
+        return `${root}?${query}`;
+    }
     return subQuizSlug ? `${root}/${encodeURIComponent(subQuizSlug)}` : root;
 }
 
 export function parseQuizHash(hash) {
-    const match = hash.match(/^#\/(quiz|pack)\/([^/]+)(?:\/([^/]+))?$/);
+    const match = hash.match(/^#\/(quiz|pack)\/([^/?]+)(?:\/([^/?]+))?(?:\?(.+))?$/);
     if (!match) return null;
 
-    const [, kind, fileId, subQuizSlug] = match;
+    const [, kind, fileId, subQuizSlug, query] = match;
     try {
-        return {
+        const route = {
             fileId: decodeURIComponent(fileId),
             pack: kind === 'pack',
             subQuizSlug: subQuizSlug ? decodeURIComponent(subQuizSlug) : null
         };
+        if (query) {
+            const params = [...new URLSearchParams(query)];
+            if (!route.pack || route.subQuizSlug || !params.length || params.some(([key, value]) => key !== 'chapter' || !value)) {
+                return null;
+            }
+            route.subQuizSlugs = [...new Set(params.map(([, slug]) => slug))];
+        }
+        return route;
     } catch {
         return null;
     }

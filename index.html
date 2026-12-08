@@ -72,16 +72,23 @@
                 <button class="btn btn-secondary" onclick="quizApp.editWorkshop()">Edit</button>
             </nav>
             <div class="inner-content quiz-pack-content">
-                <section class="shuffle-banner" aria-labelledby="quizPackAllTitle">
-                    <div>
-                        <h2 id="quizPackAllTitle">All Sub-quizzes</h2>
-                        <p id="quizPackSummary"></p>
-                    </div>
-                    <button class="btn btn-primary navbar-action-btn" onclick="quizApp.playPack()">Play All Questions</button>
-                </section>
                 <div class="category-header">
                     <h2 class="category-title">Sub-quizzes</h2>
                     <span class="section-line"></span>
+                </div>
+                <div class="pack-selection">
+                    <button class="btn btn-secondary navbar-action-btn" type="button" id="btnTogglePackSelection"
+                        aria-expanded="false" aria-controls="packSelectionControls quizPackSubQuizzes"
+                        onclick="quizApp.togglePackSelection()">Select chapters</button>
+                    <div class="pack-selection-controls hidden" id="packSelectionControls">
+                        <span class="pack-selection-count" id="packSelectionCount" role="status">0 Questions selected</span>
+                        <div class="pack-selection-actions">
+                            <button class="btn btn-secondary navbar-action-btn" type="button" id="btnSelectPackChapters"
+                                onclick="quizApp.togglePackChapters()">Select all</button>
+                            <button class="btn btn-primary navbar-action-btn" type="button" id="btnPlaySelected"
+                                onclick="quizApp.playSelectedPackChapters()" disabled>Play selected</button>
+                        </div>
+                    </div>
                 </div>
                 <div class="subjects-grid" id="quizPackSubQuizzes"></div>
             </div>

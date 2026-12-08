@@ -205,12 +205,13 @@ class QuizApp {
 
         const slug = route?.subQuizSlug;
         const isSubQuiz = slug && (!route.pack || slug !== ALL_PACK_QUESTIONS);
-        let subQuizName;
-        if (quiz && isSubQuiz) {
+        const requestedSlugs = route?.subQuizSlugs ?? (isSubQuiz ? [slug] : []);
+        let selection = [];
+        if (quiz && requestedSlugs.length) {
             const links = route.pack ? quiz.subQuizLinks : getSubQuizLinks(quiz.subQuizzes, { legacy: true });
-            subQuizName = [...links].find(([, candidate]) => candidate === slug)?.[0];
+            selection = [...links].filter(([, candidate]) => requestedSlugs.includes(candidate)).map(([name]) => name);
         }
-        if (!quiz || (route.pack && !quiz.subQuizzes.size) || (isSubQuiz && !subQuizName)) {
+        if (!quiz || (route.pack && !quiz.subQuizzes.size) || requestedSlugs.length !== selection.length) {
             this.showScreen(CONFIG.SCREENS.HOME);
             document.getElementById('quiz-link-status').textContent = 'This quiz link is unavailable.';
             return;
@@ -223,7 +224,7 @@ class QuizApp {
                 fileId: route.fileId,
                 subQuizzes: quiz.subQuizzes,
                 subQuizLinks: quiz.subQuizLinks,
-                selection: route.pack && !slug ? null : { subQuizName }
+                selection: route.pack && !slug && !route.subQuizSlugs ? null : selection
             }
         );
     }
@@ -433,16 +434,74 @@ class QuizApp {
             return;
         }
 
-        this.activePack = { subject, questions, fileId, subQuizzes, subQuizLinks, returnScreen };
+        const selected = new Set(selection ?? []);
+        this.activePack = { subject, questions, fileId, subQuizzes, subQuizLinks, returnScreen, selected, selecting: false };
         document.getElementById('quizPackTitle').textContent = subject.name;
-        document.getElementById('quizPackSummary').textContent = `${formatSubQuizCount(subQuizzes.size)} · ${formatQuestionCount(questions.length)}`;
         const grid = document.getElementById('quizPackSubQuizzes');
         grid.replaceChildren();
         for (const [name, group] of subQuizzes) {
-            renderSubjectCard(grid, { ...subject, name, icon: '📝' }, group.length, () => this.playPack(name));
+            const chapter = document.createElement('div');
+            chapter.className = 'pack-chapter';
+            const selectionLabel = document.createElement('label');
+            selectionLabel.className = 'pack-chapter-selector';
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.value = name;
+            checkbox.setAttribute('aria-label', `Select ${name}`);
+            checkbox.addEventListener('change', () => {
+                if (checkbox.checked) selected.add(name);
+                else selected.delete(name);
+                this.updatePackSelection();
+            });
+            selectionLabel.append(checkbox);
+            chapter.append(selectionLabel);
+            renderSubjectCard(chapter, { ...subject, name, icon: '📝' }, group.length, () => this.setupPackQuiz([name]));
+            grid.append(chapter);
         }
-        if (selection) this.playPack(selection.subQuizName);
+        this.updatePackSelectionVisibility();
+        this.updatePackSelection();
+        if (selection) this.setupPackQuiz(selection);
         else this.showPack();
+    }
+
+    togglePackSelection() {
+        this.activePack.selecting = !this.activePack.selecting;
+        this.updatePackSelectionVisibility();
+    }
+
+    updatePackSelectionVisibility() {
+        const { selecting } = this.activePack;
+        const button = document.getElementById('btnTogglePackSelection');
+        button.textContent = selecting ? 'Hide selection' : 'Select chapters';
+        button.setAttribute('aria-expanded', String(selecting));
+        document.getElementById('packSelectionControls').classList.toggle('hidden', !selecting);
+        document.getElementById('quizPackSubQuizzes').classList.toggle('pack-selection-active', selecting);
+    }
+
+    updatePackSelection() {
+        const { selected, subQuizzes } = this.activePack;
+        const count = [...selected].reduce((total, name) => total + subQuizzes.get(name).length, 0);
+        document.getElementById('packSelectionCount').textContent = `${formatQuestionCount(count)} selected`;
+        document.getElementById('btnPlaySelected').disabled = !count;
+        document.getElementById('btnSelectPackChapters').textContent =
+            selected.size === subQuizzes.size ? 'Clear selection' : 'Select all';
+        for (const checkbox of document.querySelectorAll('#quizPackSubQuizzes input')) {
+            checkbox.checked = selected.has(checkbox.value);
+        }
+    }
+
+    togglePackChapters() {
+        const { selected, subQuizzes } = this.activePack;
+        const allSelected = selected.size === subQuizzes.size;
+        selected.clear();
+        if (!allSelected) for (const name of subQuizzes.keys()) selected.add(name);
+        this.updatePackSelection();
+    }
+
+    playSelectedPackChapters() {
+        const { selected, subQuizzes } = this.activePack;
+        if (!selected.size) return;
+        this.setupPackQuiz([...subQuizzes.keys()].filter(name => selected.has(name)));
     }
 
     showPack() {
@@ -450,12 +509,20 @@ class QuizApp {
         document.getElementById('quizPackTitle').focus();
     }
 
-    playPack(name) {
+    setupPackQuiz(names) {
         const { subject, questions, fileId, subQuizzes, subQuizLinks } = this.activePack;
-        const subQuizSlug = name ? subQuizLinks?.get(name) : ALL_PACK_QUESTIONS;
-        const setupHash = fileId ? makeQuizHash(fileId, { pack: true, subQuizSlug }) : '';
-        this.prepareQuiz(subject, name ? subQuizzes.get(name) : questions, {
-            subQuizName: name,
+        const [name] = names;
+        const single = names.length === 1;
+        const subset = names.length > 1 && names.length < subQuizzes.size;
+        const selected = new Set(names);
+        const selectedQuestions = subset ? questions.filter(question => selected.has(getSubQuizName(question))) : questions;
+        const setupHash = fileId ? makeQuizHash(fileId, {
+            pack: true,
+            subQuizSlug: single ? subQuizLinks.get(name) : ALL_PACK_QUESTIONS,
+            subQuizSlugs: subset ? names.map(chapter => subQuizLinks.get(chapter)) : undefined
+        }) : '';
+        this.prepareQuiz(subject, single ? subQuizzes.get(name) : selectedQuestions, {
+            subQuizName: single ? name : subset ? formatSubQuizCount(names.length) : undefined,
             setupHash
         });
     }

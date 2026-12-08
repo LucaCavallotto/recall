@@ -11,7 +11,9 @@ Practice quizzes across different subjects, mix questions with Shuffle, or creat
 
 ### Quiz packs
 
-A quiz pack is a single JSON file with named sub-quizzes. Open a pack from Home or with **Load Quiz**, then select **Play All Questions** or choose a sub-quiz. Each choice opens the usual quiz setup with its own question count. The back arrow in setup returns to the pack.
+A quiz pack is a single JSON file with named sub-quizzes. Open a pack from Home or with **Load Quiz**, then choose a sub-quiz to open its setup and see its question count. The back arrow in setup returns to the pack.
+
+To practice several chapters together, choose **Select chapters**, check the chapters you want, then choose **Play selected**. Use **Select all** to include every chapter in the pack. The setup shows the question count for your selection.
 
 When at least one question has a tag, the pack groups every untagged question under **General**. You can play or share **General** like any other sub-quiz in the Home catalog. During play and Shuffle, the source label identifies the pack and its sub-quiz, including **General**.
 
@@ -21,7 +23,7 @@ Select **Edit** in the pack or in setup to edit the entire file in Quiz Workshop
 
 ### Share a quiz
 
-Select **Copy quiz link** in the setup header on desktop or above **Edit Questions** and **Start Quiz** at the bottom of setup on mobile. You can also copy the browser address. For a pack, first choose **Play All Questions** or the sub-quiz you want to share. The link opens that setup directly, where the recipient can choose their settings and start. Share links are available for the Home catalog. For a local quiz or a Workshop draft, send the JSON file.
+Select **Copy quiz link** in the setup header on desktop or above **Edit Questions** and **Start Quiz** at the bottom of setup on mobile. You can also copy the browser address. For a pack, first open setup for the chapter or selection you want to share. The link opens that setup directly, where the recipient can choose their settings and start. Share links are available for the Home catalog. For a local quiz or a Workshop draft, send the JSON file.
 
 Pack links use the same path for all views. For example, `#/pack/f1` opens the Formula 1 pack, `#/pack/f1/all` opens setup for the whole pack, and `#/pack/f1/campioni-del-mondo-piloti` opens setup for that sub-quiz. Single quizzes use links such as `#/quiz/james-bond`.
 
