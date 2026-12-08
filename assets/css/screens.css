@@ -32,10 +32,11 @@
 #quizScreen {
     display: block;
     position: fixed;
-    top: 0;
+    top: var(--quiz-viewport-top, 0px);
     left: 0;
     width: 100%;
     height: 100%;
+    height: var(--quiz-viewport-height, 100dvh);
     z-index: 50;
     background: var(--bg-body);
     overflow: hidden;
@@ -553,7 +554,7 @@
 
 /* --- Quiz Screen --- */
 .quiz-header {
-    position: fixed;
+    position: absolute;
     top: 0;
     left: 0;
     right: 0;
@@ -848,6 +849,7 @@
     z-index: 100;
     display: flex;
     flex-direction: column;
+    flex-shrink: 0;
     background: rgba(255, 255, 255, 0.85);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
@@ -1442,7 +1444,7 @@
     width: 100%;
     overflow: hidden;
     position: relative;
-    /* Correctly offset for the fixed header */
+    /* Reserve space for the quiz header. */
     padding-top: var(--header-height);
 }
 
@@ -1453,6 +1455,7 @@
     flex-direction: column;
     overflow: hidden;
     min-width: 0;
+    min-height: 0;
 }
 
 /* --- Mobile: grill and toggle are hidden entirely --- */

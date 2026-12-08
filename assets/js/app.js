@@ -29,6 +29,7 @@ class QuizApp {
         this.setupKeyboardSupport();
         this.setupNavigationProtection();
         this.initGrillResizer();
+        this.setupQuizViewport();
         const selfAssessmentToggle = document.getElementById('selfAssessmentToggle');
         selfAssessmentToggle.addEventListener('change', () => {
             this.state.selfAssessment = selfAssessmentToggle.checked;
@@ -48,6 +49,24 @@ class QuizApp {
         const grill = document.getElementById('quizGrill');
         const resizer = document.getElementById('quizGrillResizer');
         initGrillResizer(grill, resizer);
+    }
+
+    setupQuizViewport() {
+        const viewport = window.visualViewport;
+        if (!viewport) return;
+        const screen = document.getElementById(CONFIG.SCREENS.QUIZ);
+        const update = () => {
+            if (viewport.scale !== 1) {
+                screen.style.removeProperty('--quiz-viewport-height');
+                screen.style.removeProperty('--quiz-viewport-top');
+                return;
+            }
+            screen.style.setProperty('--quiz-viewport-height', `${viewport.height}px`);
+            screen.style.setProperty('--quiz-viewport-top', `${viewport.offsetTop}px`);
+        };
+        viewport.addEventListener('resize', update);
+        viewport.addEventListener('scroll', update);
+        update();
     }
 
     setupNavigationProtection() {
@@ -837,7 +856,8 @@ class QuizApp {
         return viewIndex;
     }
 
-    loadQuestion() {
+    loadQuestion({ resetScroll = true } = {}) {
+        if (resetScroll) document.querySelector('.quiz-scroll-area').scrollTop = 0;
         const realIndex = this.getRealQuestionIndex();
         const question = this.state.questions[realIndex];
         const savedAnswer = this.state.allAnswers[realIndex];
@@ -1585,7 +1605,7 @@ class QuizApp {
         const idx = this.getRealQuestionIndex();
         if (this.state.flaggedQuestions.has(idx)) this.state.flaggedQuestions.delete(idx);
         else this.state.flaggedQuestions.add(idx);
-        this.loadQuestion();
+        this.loadQuestion({ resetScroll: false });
         this.updateNavigator();
     }
 
