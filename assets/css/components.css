@@ -504,7 +504,13 @@ input[type=range]::-moz-range-track {
 
 .stat-pill .icon {
     margin-right: 6px;
+}
+
+.stat-pill .icon,
+.btn-eval .icon {
     font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
     line-height: 1;
 }
 

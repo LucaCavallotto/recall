@@ -796,19 +796,18 @@
     animation: pop 0.3s;
 }
 
-.answer-option.correct::before {
-    background: var(--success);
-    border-color: var(--success);
-    box-shadow: none;
-    content: '✓';
-    color: white;
-    font-size: 14px;
-    font-weight: 700;
-    font-family: system-ui, -apple-system, sans-serif;
-    line-height: 20px;
-    display: block;
-    text-align: center;
+.answer-option.correct::before,
+.answer-option.wrong::before {
     border: none;
+    box-shadow: none;
+    background-position: center;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+
+.answer-option.correct::before {
+    background-color: var(--success);
+    background-image: url("../img/answer-correct.svg");
 }
 
 .answer-option.wrong {
@@ -820,17 +819,8 @@
 }
 
 .answer-option.wrong::before {
-    background: var(--error);
-    border-color: var(--error);
-    content: '✗';
-    color: white;
-    font-size: 14px;
-    font-weight: 700;
-    font-family: system-ui, -apple-system, sans-serif;
-    line-height: 20px;
-    display: block;
-    text-align: center;
-    border: none;
+    background-color: var(--error);
+    background-image: url("../img/answer-wrong.svg");
 }
 
 .answer-option:disabled {
