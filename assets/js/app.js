@@ -879,23 +879,22 @@ class QuizApp {
             return `<div class="code-block">${p1}</div>`;
         });
 
-        const isItalian = this.isItalian();
         let hintText = '';
         switch (question.type) {
             case 'multiple':
-                hintText = isItalian ? 'Seleziona UNA risposta:' : 'Select ONE answer:';
+                hintText = 'Select ONE answer:';
                 break;
             case 'multiselect':
-                hintText = isItalian ? 'Seleziona UNA o PIÙ risposte:' : 'Select ONE or MORE answers:';
+                hintText = 'Select ONE or MORE answers:';
                 break;
             case 'boolean':
-                hintText = isItalian ? 'Seleziona Vero o Falso:' : 'Select True or False:';
+                hintText = 'Select True or False:';
                 break;
             case 'match':
-                hintText = isItalian ? 'Collega le coppie:' : 'Match the pairs:';
+                hintText = 'Match the pairs:';
                 break;
             case 'open':
-                hintText = isItalian ? 'Scrivi la tua risposta:' : 'Type your answer and then click on "Confirm Answer":';
+                hintText = 'Type your answer and then click on "Confirm Answer":';
                 break;
         }
         if (hintText) {
@@ -1065,12 +1064,9 @@ class QuizApp {
             }
             options = question._shuffledOptions;
         } else if (question.type === 'boolean') {
-            const isItalian = this.isItalian();
-            const labels = isItalian ? ['Vero', 'Falso'] : ['True', 'False'];
-
             options = [
-                { text: labels[0], value: 1 },
-                { text: labels[1], value: 0 }
+                { text: 'True', value: 1 },
+                { text: 'False', value: 0 }
             ];
         }
 
@@ -1153,11 +1149,7 @@ class QuizApp {
         const index = this.state.currentQuestionIndex;
         const answer = this.state.allAnswers[index];
         if (!answer || (!answer.selectedValue || !answer.selectedValue.trim())) {
-            const isItalian = this.isItalian();
-            const alertMsg = isItalian
-                ? "Per favore, inserisci almeno una lettera prima di confermare."
-                : "Please type at least one letter before confirming.";
-            alert(alertMsg);
+            alert("Please type at least one letter before confirming.");
             return;
         }
         answer.evaluating = this.state.selfAssessment;
@@ -1452,21 +1444,16 @@ class QuizApp {
                 exp.innerHTML = expText;
                 
                 if (isEvaluating) {
-                    const isItalian = this.isItalian();
-                    const promptText = isItalian ? 'In base alla spiegazione sopra, come valuti la tua risposta?' : 'Based on the explanation above, how did you do?';
-                    const correctLabel = isItalian ? 'Corretta' : 'Correct';
-                    const incorrectLabel = isItalian ? 'Errata' : 'Incorrect';
-
                     const evalUI = document.createElement('div');
                     evalUI.className = 'self-eval-container';
                     evalUI.innerHTML = `
-                        <div class="self-eval-prompt">${promptText}</div>
+                        <div class="self-eval-prompt">Based on the explanation above, how did you do?</div>
                         <div class="self-eval-buttons">
                             <button class="btn-eval btn-eval-incorrect" onclick="evaluateOpenAnswer(0)">
-                                <span class="icon">✗</span> ${incorrectLabel}
+                                <span class="icon">✗</span> Incorrect
                             </button>
                             <button class="btn-eval btn-eval-correct" onclick="evaluateOpenAnswer(1)">
-                                <span class="icon">✓</span> ${correctLabel}
+                                <span class="icon">✓</span> Correct
                             </button>
                         </div>
                     `;
