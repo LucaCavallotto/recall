@@ -298,9 +298,10 @@ class QuizApp {
 
         const status = container.querySelector('#loadingSpinner');
         const categoryGrids = new Map();
+        const byName = new Intl.Collator('en', { sensitivity: 'base', numeric: true });
         const quizFiles = await fetchManifest();
 
-        await Promise.all(quizFiles.map(async (fileId, index) => {
+        await Promise.all(quizFiles.map(async fileId => {
             const data = await fetchQuiz(fileId);
             if (!data) return;
 
@@ -331,22 +332,17 @@ class QuizApp {
                 grid = document.createElement('div');
                 grid.className = 'subjects-grid';
                 section.append(header, grid);
+                const nextSection = Array.from(container.querySelectorAll('.category-section'))
+                    .find(item => byName.compare(item.querySelector('.category-title').textContent, category) > 0);
+                container.insertBefore(section, nextSection ?? status);
                 categoryGrids.set(category, grid);
             }
 
-            // Keep the manifest order even when downloads finish out of order.
-            const nextCard = Array.from(grid.children).find(card => Number(card.dataset.catalogIndex) > index);
+            const nextCard = Array.from(grid.children)
+                .find(card => byName.compare(card.querySelector('.card-title').textContent, metadata.name) > 0);
             const card = renderSubjectCard(grid, metadata, questions.length, () => this.selectSubject(metadata.id, fileId), subQuizzes.size);
-            card.dataset.catalogIndex = index;
             if (nextCard) grid.insertBefore(card, nextCard);
 
-            const section = grid.parentElement;
-            if (grid.firstElementChild === card) {
-                section.dataset.catalogIndex = index;
-                const nextSection = Array.from(container.children)
-                    .find(element => Number(element.dataset.catalogIndex) > index);
-                container.insertBefore(section, nextSection ?? status);
-            }
             if (parseQuizHash(window.location.hash)?.fileId === fileId) this.openLinkedQuiz();
         }));
 
